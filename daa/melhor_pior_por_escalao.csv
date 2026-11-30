@@ -1,0 +1,17 @@
+,Melhor modelo,F1 melhor,Pior modelo,F1 pior,F1 médio (todos)
+15-17,XGBoost,0.865,MLP,0.747,0.809
+18-19,Stacking (LR),0.44,Random Forest (afinado),0.264,0.344
+20-24,Voting (top-3),0.591,Random Forest,0.434,0.52
+25-29,MLP,0.399,Decision Tree,0.28,0.36
+30-34,MLP,0.3,Random Forest,0.209,0.254
+35-39,Random Forest,0.373,Decision Tree,0.306,0.344
+40-44,XGBoost,0.35,Decision Tree,0.272,0.323
+45-49,Voting (top-3),0.423,Decision Tree,0.323,0.375
+50-54,MLP,0.646,Decision Tree,0.507,0.618
+55-59,HistGradientBoosting (afinado),0.681,Decision Tree,0.636,0.661
+60-64,Stacking (LR),0.658,Decision Tree,0.56,0.615
+65-69,Stacking (LR),0.551,Decision Tree,0.433,0.494
+70-74,Random Forest (afinado),0.403,Decision Tree,0.327,0.361
+75-79,Stacking (LR),0.298,Decision Tree,0.212,0.271
+80-84,HistGradientBoosting (afinado),0.342,Bagging (DT),0.271,0.309
+85+,MLP,0.502,Decision Tree,0.336,0.452
