@@ -12,11 +12,11 @@ Os commits mostram quem submeteu cada alteração, não necessariamente quem a e
 
 | Data | Commit | Autor | Fase | O que entrou |
 | --- | --- | --- | --- | --- |
-| 03/11/2026 | `d4aaec0` | Ivo Sousa | 1 | Primeira versão do projeto: proposta (`doc/proposta.tex`), topologia (`topologia.py`), imagem Docker (`docker/Dockerfile`), cenários de tráfego (`trafego/run_cenario.sh`, `campanha.sh`, `resumo.py`) e `README.md` |
-| 13/11/2026 | `c96b372` | João Neiva | 1 | `sysctls` dos contentores na topologia, instalação da VM (`instalar_vm.sh`), `README.md`, `.gitignore` e limpeza dos ficheiros auxiliares do LaTeX |
-| 13/11/2026 | `510aa0d` | João Neiva | 1 | Revisão final da proposta entregue |
-| 20/11/2026 | `14abc20` | João Neiva | 2 | As quatro VNFs (`vnfs/fw`, `cls`, `tc`, `mon`), o marcador Scapy, o exporter Prometheus, o dashboard Grafana, a orquestração (`vnfs/cadeia.sh`), os testes isolados (`vnfs/testar.sh`) e a agregação estatística (`trafego/agregar.py`) |
-| 04/12/2026 | por submeter | **[a preencher]** | 3 e 4 | Cadeia `input` da firewall e monitorização de r1/r2; misturas de carga, abuso EF, pps e falhas; `trafego/experiencias.sh` e `graficos.py`; execução das experiências na VM; relatório final (`doc/relatorio.tex`) |
+| 03/11/2026 | `38db2cd` | Ivo Sousa | 1 | Primeira versão do projeto: proposta (`doc/proposta.tex`), topologia (`topologia.py`), imagem Docker (`docker/Dockerfile`), cenários de tráfego (`trafego/run_cenario.sh`, `campanha.sh`, `resumo.py`) e `README.md` |
+| 13/11/2026 | `abea689` | João Neiva | 1 | `sysctls` dos contentores na topologia, instalação da VM (`instalar_vm.sh`), `README.md`, `.gitignore` e limpeza dos ficheiros auxiliares do LaTeX |
+| 13/11/2026 | `fa4fa17` | João Neiva | 1 | Revisão final da proposta entregue |
+| 20/11/2026 | `d374c25` | João Neiva | 2 | As quatro VNFs (`vnfs/fw`, `cls`, `tc`, `mon`), o marcador Scapy, o exporter Prometheus, o dashboard Grafana, a orquestração (`vnfs/cadeia.sh`), os testes isolados (`vnfs/testar.sh`) e a agregação estatística (`trafego/agregar.py`) |
+| 04/12/2026 | `5e5d84f` | João Neiva | 3 e 4 | Cadeia `input` da firewall e monitorização de r1/r2; misturas de carga, abuso EF, pps e falhas; `trafego/experiencias.sh` e `graficos.py`; execução das experiências na VM; relatório final (`doc/relatorio.tex`) |
 
 ## Por membro
 

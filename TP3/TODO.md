@@ -26,9 +26,9 @@ Estado a 04/12/2026: experiências todas corridas e validadas, resultados e grá
 ## 4. Repositório
 
 - [ ] Decidir o que fica de fora do repositório: `Changed.md` (notas internas) e `doc/relatorio.pdf`.
-- [ ] Renomear os commits antigos, como planeado. Reescreve o histórico: avisar o grupo antes e fazer `push --force` só depois de todos terem o trabalho guardado.
-- [ ] Commit de tudo o que está por submeter: código, `trafego/experiencias.sh`, `graficos.py`, `teste_resumo.py`, `resultados/` (~25 MB, sem os registos binários do D-ITG, já excluídos pelo `.gitignore`), relatório, guião, `CONTRIBUICOES.md` e este ficheiro.
-- [ ] Push, e confirmar que o docente tem acesso a `https://github.com/icsousa/QoSI` (público ou convidado).
+- [x] Renomear os commits antigos (feito localmente a 04/12; cópia do histórico antigo no ramo local `backup-antes-renomear`).
+- [x] Commit de tudo o que estava por submeter (`5e5d84f`): código, `trafego/experiencias.sh`, `graficos.py`, `teste_resumo.py`, `resultados/` (~25 MB, sem os registos binários do D-ITG, já excluídos pelo `.gitignore`), relatório, guião, `CONTRIBUICOES.md` e este ficheiro.
+- [ ] Avisar o grupo e fazer `git push --force-with-lease origin main` (o histórico foi reescrito; quem tiver cópia local tem de voltar a clonar ou fazer `git fetch && git reset --hard origin/main` depois de guardar o que tiver por submeter). Confirmar que o docente tem acesso a `https://github.com/icsousa/QoSI` (público ou convidado).
 - [ ] Opcional, mas boa prova de reprodutibilidade: clonar o repositório limpo na VM e correr `sudo ./vnfs/testar.sh todas`.
 
 ## 5. Entrega
