@@ -1,0 +1,182 @@
+mistura=base
+etiqueta=custo-fwcls-r3
+duracao_s=20
+inicio=2026-12-04T16:46:34+00:00
+ditg=1
+--- vnf_tc tc-out (antes)
+qdisc tbf 8013: root refcnt 5 rate 10Mbit burst 4Kb lat 100ms 
+ Sent 1731602 bytes 8579 pkt (dropped 0, overlimits 0 requeues 0) 
+ backlog 0b 0p requeues 0
+--- vnf_fw nftables (antes)
+table inet fw {
+	counter voip {
+		packets 1929 bytes 385520
+	}
+
+	counter video {
+		packets 0 bytes 0
+	}
+
+	counter dados {
+		packets 0 bytes 0
+	}
+
+	counter ping {
+		packets 2 bytes 168
+	}
+
+	counter respostas {
+		packets 436 bytes 35520
+	}
+
+	counter bloqueado {
+		packets 0 bytes 0
+	}
+
+	counter acesso_vnf {
+		packets 0 bytes 0
+	}
+
+	chain forward {
+		type filter hook forward priority filter; policy drop;
+		ct state established,related counter name "respostas" accept
+		ct state invalid counter name "bloqueado" drop
+		iifname "fw-lan" jump lista_branca
+		counter name "bloqueado" drop
+	}
+
+	chain input {
+		type filter hook input priority filter; policy accept;
+		iifname != "fw-lan" accept
+		ct state established,related accept
+		ip saddr { 10.0.1.11, 10.0.1.12, 10.0.1.13 } ip daddr 10.0.1.1 icmp type echo-request accept
+		counter name "acesso_vnf" drop
+	}
+
+	chain lista_branca {
+		ip saddr 10.0.1.11 ip daddr 10.0.2.11 udp dport 10000-10099 counter name "voip" accept
+		ip saddr 10.0.1.11 ip daddr 10.0.2.11 tcp dport { 9000, 10000 } counter name "voip" accept
+		ip saddr 10.0.1.12 ip daddr 10.0.2.12 udp dport 5004 counter name "video" accept
+		ip saddr 10.0.1.12 ip daddr 10.0.2.12 tcp dport 5004 counter name "video" accept
+		ip saddr 10.0.1.13 ip daddr 10.0.2.13 tcp dport 5201 counter name "dados" accept
+		ip saddr 10.0.1.13 ip daddr 10.0.2.13 udp dport 5201 counter name "dados" accept
+		ip saddr { 10.0.1.11, 10.0.1.12, 10.0.1.13 } ip daddr 10.0.2.0/24 icmp type echo-request counter name "ping" accept
+		counter name "bloqueado" drop
+	}
+}
+--- vnf_cls nftables (antes)
+table inet cls {
+	counter ef {
+		packets 1927 bytes 385400
+	}
+
+	counter af41 {
+		packets 0 bytes 0
+	}
+
+	counter be {
+		packets 220 bytes 17924
+	}
+
+	chain marcar {
+		type filter hook forward priority mangle; policy accept;
+		iifname != "cls-in" return
+		udp dport 10000-10099 meta length < 300 ip dscp set ef counter name "ef" accept
+		udp dport 5004 ip dscp set af41 counter name "af41" accept
+		ip dscp set cs0 counter name "be"
+	}
+}
+--- vnf_tc config
+sem QoS
+--- núcleo
+r1: delay 10ms rate 100Mbit
+r2: delay 10ms rate 100Mbit
+--- vnf_tc tc-out (depois)
+qdisc tbf 8013: root refcnt 5 rate 10Mbit burst 4Kb lat 100ms 
+ Sent 1947758 bytes 9650 pkt (dropped 0, overlimits 0 requeues 0) 
+ backlog 0b 0p requeues 0
+class tbf 8013:1 parent 8013: 
+
+--- vnf_tc policiamento (depois)
+--- vnf_fw nftables (depois)
+table inet fw {
+	counter voip {
+		packets 2891 bytes 577780
+	}
+
+	counter video {
+		packets 0 bytes 0
+	}
+
+	counter dados {
+		packets 0 bytes 0
+	}
+
+	counter ping {
+		packets 3 bytes 252
+	}
+
+	counter respostas {
+		packets 654 bytes 53280
+	}
+
+	counter bloqueado {
+		packets 0 bytes 0
+	}
+
+	counter acesso_vnf {
+		packets 0 bytes 0
+	}
+
+	chain forward {
+		type filter hook forward priority filter; policy drop;
+		ct state established,related counter name "respostas" accept
+		ct state invalid counter name "bloqueado" drop
+		iifname "fw-lan" jump lista_branca
+		counter name "bloqueado" drop
+	}
+
+	chain input {
+		type filter hook input priority filter; policy accept;
+		iifname != "fw-lan" accept
+		ct state established,related accept
+		ip saddr { 10.0.1.11, 10.0.1.12, 10.0.1.13 } ip daddr 10.0.1.1 icmp type echo-request accept
+		counter name "acesso_vnf" drop
+	}
+
+	chain lista_branca {
+		ip saddr 10.0.1.11 ip daddr 10.0.2.11 udp dport 10000-10099 counter name "voip" accept
+		ip saddr 10.0.1.11 ip daddr 10.0.2.11 tcp dport { 9000, 10000 } counter name "voip" accept
+		ip saddr 10.0.1.12 ip daddr 10.0.2.12 udp dport 5004 counter name "video" accept
+		ip saddr 10.0.1.12 ip daddr 10.0.2.12 tcp dport 5004 counter name "video" accept
+		ip saddr 10.0.1.13 ip daddr 10.0.2.13 tcp dport 5201 counter name "dados" accept
+		ip saddr 10.0.1.13 ip daddr 10.0.2.13 udp dport 5201 counter name "dados" accept
+		ip saddr { 10.0.1.11, 10.0.1.12, 10.0.1.13 } ip daddr 10.0.2.0/24 icmp type echo-request counter name "ping" accept
+		counter name "bloqueado" drop
+	}
+}
+--- vnf_cls nftables (depois)
+table inet cls {
+	counter ef {
+		packets 2888 bytes 577600
+	}
+
+	counter af41 {
+		packets 0 bytes 0
+	}
+
+	counter be {
+		packets 330 bytes 26886
+	}
+
+	chain marcar {
+		type filter hook forward priority mangle; policy accept;
+		iifname != "cls-in" return
+		udp dport 10000-10099 meta length < 300 ip dscp set ef counter name "ef" accept
+		udp dport 5004 ip dscp set af41 counter name "af41" accept
+		ip dscp set cs0 counter name "be"
+	}
+}
+--- vnf_cls marcador (depois)
+{"rtp_ef": 0, "perfil_ef": 595, "nao_voz": 4, "proc_ns": 579206178}
+fim=2026-12-04T16:47:01+00:00

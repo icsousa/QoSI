@@ -1,0 +1,12 @@
+execucao,fluxo,debito_mbps,atraso_ms,jitter_ms,perdas_pct,retransmissoes,rtt_medio_ms,rtt_max_ms,cpu_pct
+misto_falha-ligacao-r1_20261204-164021,voip,0.056,10.251,0.099,16.72,,,,
+misto_falha-ligacao-r1_20261204-164021,video,3.326,,0.068,16.836,,,,
+misto_falha-ligacao-r1_20261204-164021,dados,4.322,,,,375,,,
+misto_falha-ligacao-r1_20261204-164021,ping,,,,16.667,,21.647,25.614,
+misto_falha-ligacao-r1_20261204-164021,cpu_vnf_fw,,,,,,,,1.575
+misto_falha-ligacao-r1_20261204-164021,cpu_vnf_cls,,,,,,,,1.991
+misto_falha-ligacao-r1_20261204-164021,cpu_vnf_tc,,,,,,,,1.865
+misto_falha-ligacao-r1_20261204-164021,cpu_r1,,,,,,,,1.678
+misto_falha-ligacao-r1_20261204-164021,cpu_r2,,,,,,,,1.499
+misto_falha-ligacao-r1_20261204-164021,cpu_vm,,,,,,,,4.384
+misto_falha-ligacao-r1_20261204-164021,cpu_vm_softirq,,,,,,,,1.096

@@ -1,0 +1,785 @@
+
+################ E0/E1: sem QoS (18:49:40)
+=== base (semqos) repetição 1/5
+>> já feita: base_semqos-r1_20261204-142339 (REFAZER=1 para repetir)
+=== misto (semqos) repetição 1/5
+>> já feita: misto_semqos-r1_20261204-142452 (REFAZER=1 para repetir)
+=== ataque (semqos) repetição 1/5
+>> já feita: ataque_semqos-r1_20261204-142610 (REFAZER=1 para repetir)
+=== degradado (semqos) repetição 1/5
+>> já feita: degradado_semqos-r1_20261204-142727 (REFAZER=1 para repetir)
+=== base (semqos) repetição 2/5
+>> já feita: base_semqos-r2_20261204-142846 (REFAZER=1 para repetir)
+=== misto (semqos) repetição 2/5
+>> já feita: misto_semqos-r2_20261204-142959 (REFAZER=1 para repetir)
+=== ataque (semqos) repetição 2/5
+>> já feita: ataque_semqos-r2_20261204-143116 (REFAZER=1 para repetir)
+=== degradado (semqos) repetição 2/5
+>> já feita: degradado_semqos-r2_20261204-143233 (REFAZER=1 para repetir)
+=== base (semqos) repetição 3/5
+>> já feita: base_semqos-r3_20261204-143658 (REFAZER=1 para repetir)
+=== misto (semqos) repetição 3/5
+>> já feita: misto_semqos-r3_20261204-143807 (REFAZER=1 para repetir)
+=== ataque (semqos) repetição 3/5
+>> já feita: ataque_semqos-r3_20261204-143922 (REFAZER=1 para repetir)
+=== degradado (semqos) repetição 3/5
+>> já feita: degradado_semqos-r3_20261204-144036 (REFAZER=1 para repetir)
+=== base (semqos) repetição 4/5
+>> já feita: base_semqos-r4_20261204-144152 (REFAZER=1 para repetir)
+=== misto (semqos) repetição 4/5
+>> já feita: misto_semqos-r4_20261204-144302 (REFAZER=1 para repetir)
+=== ataque (semqos) repetição 4/5
+>> já feita: ataque_semqos-r4_20261204-144416 (REFAZER=1 para repetir)
+=== degradado (semqos) repetição 4/5
+>> já feita: degradado_semqos-r4_20261204-144530 (REFAZER=1 para repetir)
+=== base (semqos) repetição 5/5
+>> já feita: base_semqos-r5_20261204-144646 (REFAZER=1 para repetir)
+=== misto (semqos) repetição 5/5
+>> já feita: misto_semqos-r5_20261204-144756 (REFAZER=1 para repetir)
+=== ataque (semqos) repetição 5/5
+>> já feita: ataque_semqos-r5_20261204-144910 (REFAZER=1 para repetir)
+=== degradado (semqos) repetição 5/5
+>> já feita: degradado_semqos-r5_20261204-145025 (REFAZER=1 para repetir)
+  fluxo=voip  atraso_ms=112.1  jitter_ms=0.623  debito_mbps=0.058  perdas_pct=15.03
+  fluxo=video  debito_mbps=0.983  jitter_ms=0.159  perdas_pct=75.435
+  fluxo=dados  debito_mbps=0.439  retransmissoes=166
+  fluxo=intruso  debito_mbps=4.45  perdas_pct=100.0
+  fluxo=ping  rtt_medio_ms=122.471  rtt_max_ms=137.594  perdas_pct=6.333
+  fluxo=cpu_vnf_fw  cpu_pct=0.022
+  fluxo=cpu_vnf_cls  cpu_pct=0.02
+  fluxo=cpu_vnf_tc  cpu_pct=0.021
+  fluxo=cpu_r1  cpu_pct=0.022
+  fluxo=cpu_r2  cpu_pct=0.02
+  fluxo=cpu_vm  cpu_pct=5.687
+  fluxo=cpu_vm_softirq  cpu_pct=3.886
+  fluxo=voip  atraso_ms=112.034  jitter_ms=0.626  debito_mbps=0.057  perdas_pct=15.67
+  fluxo=video  debito_mbps=0.948  jitter_ms=0.094  perdas_pct=76.291
+  fluxo=dados  debito_mbps=0.428  retransmissoes=160
+  fluxo=intruso  debito_mbps=2.67  perdas_pct=100.0
+  fluxo=ping  rtt_medio_ms=122.495  rtt_max_ms=132.786  perdas_pct=6.0
+  fluxo=cpu_vnf_fw  cpu_pct=0.023
+  fluxo=cpu_vnf_cls  cpu_pct=0.022
+  fluxo=cpu_vnf_tc  cpu_pct=0.022
+  fluxo=cpu_r1  cpu_pct=0.022
+  fluxo=cpu_r2  cpu_pct=0.022
+  fluxo=cpu_vm  cpu_pct=6.813
+  fluxo=cpu_vm_softirq  cpu_pct=4.683
+  fluxo=voip  atraso_ms=112.047  jitter_ms=0.588  debito_mbps=0.058  perdas_pct=14.9
+  fluxo=video  debito_mbps=0.93  jitter_ms=0.061  perdas_pct=76.76
+  fluxo=dados  debito_mbps=0.427  retransmissoes=180
+  fluxo=intruso  debito_mbps=4.31  perdas_pct=100.0
+  fluxo=ping  rtt_medio_ms=122.445  rtt_max_ms=133.388  perdas_pct=5.667
+  fluxo=cpu_vnf_fw  cpu_pct=0.022
+  fluxo=cpu_vnf_cls  cpu_pct=0.021
+  fluxo=cpu_vnf_tc  cpu_pct=0.022
+  fluxo=cpu_r1  cpu_pct=0.021
+  fluxo=cpu_r2  cpu_pct=0.021
+  fluxo=cpu_vm  cpu_pct=6.2
+  fluxo=cpu_vm_softirq  cpu_pct=4.374
+  fluxo=voip  atraso_ms=111.988  jitter_ms=0.554  debito_mbps=0.06  perdas_pct=11.42
+  fluxo=video  debito_mbps=0.9  jitter_ms=0.086  perdas_pct=77.493
+  fluxo=dados  debito_mbps=0.42  retransmissoes=138
+  fluxo=intruso  debito_mbps=5.29  perdas_pct=100.0
+  fluxo=ping  rtt_medio_ms=122.379  rtt_max_ms=135.097  perdas_pct=3.333
+  fluxo=cpu_vnf_fw  cpu_pct=0.023
+  fluxo=cpu_vnf_cls  cpu_pct=0.021
+  fluxo=cpu_vnf_tc  cpu_pct=0.021
+  fluxo=cpu_r1  cpu_pct=0.021
+  fluxo=cpu_r2  cpu_pct=0.022
+  fluxo=cpu_vm  cpu_pct=6.373
+  fluxo=cpu_vm_softirq  cpu_pct=4.308
+  fluxo=voip  atraso_ms=112.066  jitter_ms=0.619  debito_mbps=0.059  perdas_pct=13.51
+  fluxo=video  debito_mbps=0.922  jitter_ms=1.007  perdas_pct=76.949
+  fluxo=dados  debito_mbps=0.633  retransmissoes=166
+  fluxo=intruso  debito_mbps=4.13  perdas_pct=100.0
+  fluxo=ping  rtt_medio_ms=122.49  rtt_max_ms=136.99  perdas_pct=4.333
+  fluxo=cpu_vnf_fw  cpu_pct=0.024
+  fluxo=cpu_vnf_cls  cpu_pct=0.021
+  fluxo=cpu_vnf_tc  cpu_pct=0.021
+  fluxo=cpu_r1  cpu_pct=0.02
+  fluxo=cpu_r2  cpu_pct=0.034
+  fluxo=cpu_vm  cpu_pct=5.357
+  fluxo=cpu_vm_softirq  cpu_pct=3.788
+  fluxo=voip  atraso_ms=10.921  jitter_ms=0.34  debito_mbps=0.066  perdas_pct=0.0
+  fluxo=ping  rtt_medio_ms=21.234  rtt_max_ms=27.777  perdas_pct=0.0
+  fluxo=cpu_vnf_fw  cpu_pct=0.024
+  fluxo=cpu_vnf_cls  cpu_pct=0.022
+  fluxo=cpu_vnf_tc  cpu_pct=0.024
+  fluxo=cpu_r1  cpu_pct=0.025
+  fluxo=cpu_r2  cpu_pct=0.023
+  fluxo=cpu_vm  cpu_pct=0.901
+  fluxo=cpu_vm_softirq  cpu_pct=0.168
+  fluxo=voip  atraso_ms=10.932  jitter_ms=0.328  debito_mbps=0.066  perdas_pct=0.0
+  fluxo=ping  rtt_medio_ms=21.256  rtt_max_ms=32.63  perdas_pct=0.0
+  fluxo=cpu_vnf_fw  cpu_pct=0.024
+  fluxo=cpu_vnf_cls  cpu_pct=0.022
+  fluxo=cpu_vnf_tc  cpu_pct=0.023
+  fluxo=cpu_r1  cpu_pct=0.023
+  fluxo=cpu_r2  cpu_pct=0.022
+  fluxo=cpu_vm  cpu_pct=0.774
+  fluxo=cpu_vm_softirq  cpu_pct=0.152
+  fluxo=voip  atraso_ms=10.949  jitter_ms=0.321  debito_mbps=0.066  perdas_pct=0.0
+  fluxo=ping  rtt_medio_ms=21.147  rtt_max_ms=22.225  perdas_pct=0.0
+  fluxo=cpu_vnf_fw  cpu_pct=0.024
+  fluxo=cpu_vnf_cls  cpu_pct=0.023
+  fluxo=cpu_vnf_tc  cpu_pct=0.022
+  fluxo=cpu_r1  cpu_pct=0.024
+  fluxo=cpu_r2  cpu_pct=0.022
+  fluxo=cpu_vm  cpu_pct=0.819
+  fluxo=cpu_vm_softirq  cpu_pct=0.156
+  fluxo=voip  atraso_ms=10.93  jitter_ms=0.309  debito_mbps=0.066  perdas_pct=0.0
+  fluxo=ping  rtt_medio_ms=21.138  rtt_max_ms=22.361  perdas_pct=0.0
+  fluxo=cpu_vnf_fw  cpu_pct=0.024
+  fluxo=cpu_vnf_cls  cpu_pct=0.024
+  fluxo=cpu_vnf_tc  cpu_pct=0.022
+  fluxo=cpu_r1  cpu_pct=0.023
+  fluxo=cpu_r2  cpu_pct=0.022
+  fluxo=cpu_vm  cpu_pct=0.893
+  fluxo=cpu_vm_softirq  cpu_pct=0.147
+  fluxo=voip  atraso_ms=10.988  jitter_ms=0.357  debito_mbps=0.066  perdas_pct=0.0
+  fluxo=ping  rtt_medio_ms=21.2  rtt_max_ms=26.586  perdas_pct=0.0
+  fluxo=cpu_vnf_fw  cpu_pct=0.025
+  fluxo=cpu_vnf_cls  cpu_pct=0.023
+  fluxo=cpu_vnf_tc  cpu_pct=0.023
+  fluxo=cpu_r1  cpu_pct=0.023
+  fluxo=cpu_r2  cpu_pct=0.023
+  fluxo=cpu_vm  cpu_pct=0.819
+  fluxo=cpu_vm_softirq  cpu_pct=0.172
+  fluxo=voip  atraso_ms=67.207  jitter_ms=9.532  debito_mbps=0.067  perdas_pct=0.65
+  fluxo=video  debito_mbps=3.959  jitter_ms=3.184  perdas_pct=1.018
+  fluxo=dados  debito_mbps=3.774  retransmissoes=236
+  fluxo=ping  rtt_medio_ms=121.519  rtt_max_ms=203.359  perdas_pct=2.667
+  fluxo=cpu_vnf_fw  cpu_pct=0.022
+  fluxo=cpu_vnf_cls  cpu_pct=0.021
+  fluxo=cpu_vnf_tc  cpu_pct=0.021
+  fluxo=cpu_r1  cpu_pct=0.022
+  fluxo=cpu_r2  cpu_pct=0.022
+  fluxo=cpu_vm  cpu_pct=2.327
+  fluxo=cpu_vm_softirq  cpu_pct=0.971
+  fluxo=voip  atraso_ms=68.816  jitter_ms=9.962  debito_mbps=0.067  perdas_pct=0.82
+  fluxo=video  debito_mbps=3.962  jitter_ms=4.177  perdas_pct=0.961
+  fluxo=dados  debito_mbps=3.928  retransmissoes=215
+  fluxo=ping  rtt_medio_ms=123.107  rtt_max_ms=187.121  perdas_pct=1.333
+  fluxo=cpu_vnf_fw  cpu_pct=0.023
+  fluxo=cpu_vnf_cls  cpu_pct=0.02
+  fluxo=cpu_vnf_tc  cpu_pct=0.021
+  fluxo=cpu_r1  cpu_pct=0.021
+  fluxo=cpu_r2  cpu_pct=0.021
+  fluxo=cpu_vm  cpu_pct=2.174
+  fluxo=cpu_vm_softirq  cpu_pct=1.048
+  fluxo=voip  atraso_ms=67.618  jitter_ms=9.452  debito_mbps=0.066  perdas_pct=1.09
+  fluxo=video  debito_mbps=3.957  jitter_ms=3.601  perdas_pct=1.083
+  fluxo=dados  debito_mbps=3.73  retransmissoes=225
+  fluxo=ping  rtt_medio_ms=121.465  rtt_max_ms=173.103  perdas_pct=1.667
+  fluxo=cpu_vnf_fw  cpu_pct=0.024
+  fluxo=cpu_vnf_cls  cpu_pct=0.021
+  fluxo=cpu_vnf_tc  cpu_pct=0.022
+  fluxo=cpu_r1  cpu_pct=0.02
+  fluxo=cpu_r2  cpu_pct=0.021
+  fluxo=cpu_vm  cpu_pct=2.498
+  fluxo=cpu_vm_softirq  cpu_pct=1.105
+  fluxo=voip  atraso_ms=70.822  jitter_ms=9.907  debito_mbps=0.066  perdas_pct=0.99
+  fluxo=video  debito_mbps=3.966  jitter_ms=3.328  perdas_pct=0.855
+  fluxo=dados  debito_mbps=3.706  retransmissoes=223
+  fluxo=ping  rtt_medio_ms=124.652  rtt_max_ms=175.372  perdas_pct=1.667
+  fluxo=cpu_vnf_fw  cpu_pct=0.023
+  fluxo=cpu_vnf_cls  cpu_pct=0.02
+  fluxo=cpu_vnf_tc  cpu_pct=0.021
+  fluxo=cpu_r1  cpu_pct=0.02
+  fluxo=cpu_r2  cpu_pct=0.02
+  fluxo=cpu_vm  cpu_pct=2.395
+  fluxo=cpu_vm_softirq  cpu_pct=1.112
+  fluxo=voip  atraso_ms=70.41  jitter_ms=9.904  debito_mbps=0.066  perdas_pct=1.03
+  fluxo=video  debito_mbps=3.963  jitter_ms=3.876  perdas_pct=0.93
+  fluxo=dados  debito_mbps=4.303  retransmissoes=213
+  fluxo=ping  rtt_medio_ms=124.586  rtt_max_ms=169.012  perdas_pct=3.0
+  fluxo=cpu_vnf_fw  cpu_pct=0.021
+  fluxo=cpu_vnf_cls  cpu_pct=0.02
+  fluxo=cpu_vnf_tc  cpu_pct=0.022
+  fluxo=cpu_r1  cpu_pct=0.021
+  fluxo=cpu_r2  cpu_pct=0.022
+  fluxo=cpu_vm  cpu_pct=2.25
+  fluxo=cpu_vm_softirq  cpu_pct=1.156
+  fluxo=voip  atraso_ms=98.126  jitter_ms=5.302  debito_mbps=0.067  perdas_pct=0.2
+  fluxo=video  debito_mbps=3.987  jitter_ms=1.76  perdas_pct=0.329
+  fluxo=dados  debito_mbps=5.814  retransmissoes=525
+  fluxo=ping  rtt_medio_ms=108.347  rtt_max_ms=125.067  perdas_pct=0.0
+  fluxo=cpu_vnf_fw  cpu_pct=0.021
+  fluxo=cpu_vnf_cls  cpu_pct=0.022
+  fluxo=cpu_vnf_tc  cpu_pct=0.022
+  fluxo=cpu_r1  cpu_pct=0.021
+  fluxo=cpu_r2  cpu_pct=0.021
+  fluxo=cpu_vm  cpu_pct=2.343
+  fluxo=cpu_vm_softirq  cpu_pct=1.351
+  fluxo=voip  atraso_ms=95.949  jitter_ms=6.134  debito_mbps=0.067  perdas_pct=0.1
+  fluxo=video  debito_mbps=3.988  jitter_ms=2.129  perdas_pct=0.294
+  fluxo=dados  debito_mbps=5.813  retransmissoes=511
+  fluxo=ping  rtt_medio_ms=105.469  rtt_max_ms=122.469  perdas_pct=0.0
+  fluxo=cpu_vnf_fw  cpu_pct=0.022
+  fluxo=cpu_vnf_cls  cpu_pct=0.021
+  fluxo=cpu_vnf_tc  cpu_pct=0.022
+  fluxo=cpu_r1  cpu_pct=0.021
+  fluxo=cpu_r2  cpu_pct=0.022
+  fluxo=cpu_vm  cpu_pct=2.531
+  fluxo=cpu_vm_softirq  cpu_pct=1.464
+  fluxo=voip  atraso_ms=98.302  jitter_ms=5.358  debito_mbps=0.067  perdas_pct=0.07
+  fluxo=video  debito_mbps=3.99  jitter_ms=1.639  perdas_pct=0.254
+  fluxo=dados  debito_mbps=5.795  retransmissoes=522
+  fluxo=ping  rtt_medio_ms=108.498  rtt_max_ms=122.038  perdas_pct=0.333
+  fluxo=cpu_vnf_fw  cpu_pct=0.021
+  fluxo=cpu_vnf_cls  cpu_pct=0.022
+  fluxo=cpu_vnf_tc  cpu_pct=0.021
+  fluxo=cpu_r1  cpu_pct=0.021
+  fluxo=cpu_r2  cpu_pct=0.021
+  fluxo=cpu_vm  cpu_pct=2.616
+  fluxo=cpu_vm_softirq  cpu_pct=1.532
+  fluxo=voip  atraso_ms=97.863  jitter_ms=5.242  debito_mbps=0.067  perdas_pct=0.1
+  fluxo=video  debito_mbps=3.99  jitter_ms=2.372  perdas_pct=0.241
+  fluxo=dados  debito_mbps=5.665  retransmissoes=515
+  fluxo=ping  rtt_medio_ms=108.036  rtt_max_ms=122.748  perdas_pct=0.0
+  fluxo=cpu_vnf_fw  cpu_pct=0.02
+  fluxo=cpu_vnf_cls  cpu_pct=0.021
+  fluxo=cpu_vnf_tc  cpu_pct=0.022
+  fluxo=cpu_r1  cpu_pct=0.021
+  fluxo=cpu_r2  cpu_pct=0.021
+  fluxo=cpu_vm  cpu_pct=2.328
+  fluxo=cpu_vm_softirq  cpu_pct=1.265
+  fluxo=voip  atraso_ms=97.761  jitter_ms=5.539  debito_mbps=0.067  perdas_pct=0.17
+  fluxo=video  debito_mbps=3.99  jitter_ms=2.77  perdas_pct=0.254
+  fluxo=dados  debito_mbps=5.671  retransmissoes=480
+  fluxo=ping  rtt_medio_ms=107.794  rtt_max_ms=127.181  perdas_pct=0.0
+  fluxo=cpu_vnf_fw  cpu_pct=0.023
+  fluxo=cpu_vnf_cls  cpu_pct=0.022
+  fluxo=cpu_vnf_tc  cpu_pct=0.022
+  fluxo=cpu_r1  cpu_pct=0.022
+  fluxo=cpu_r2  cpu_pct=0.021
+  fluxo=cpu_vm  cpu_pct=2.276
+  fluxo=cpu_vm_softirq  cpu_pct=1.284
+>> 215 linhas em /home/joao/QoSI/TP3/trafego/../resultados/todos_semqos.csv
+  ataque    semqos     cpu_r1   cpu_pct             0.0212 ± 0.001    (n=5)
+  ataque    semqos     cpu_r2   cpu_pct             0.0238 ± 0.0072   (n=5)
+  ataque    semqos     cpu_vm   cpu_pct              6.086 ± 0.7117   (n=5)
+  ataque    semqos     cpu_vm_softirq cpu_pct             4.2078 ± 0.4575   (n=5)
+  ataque    semqos     cpu_vnf_cls cpu_pct              0.021 ± 0.0009   (n=5)
+  ataque    semqos     cpu_vnf_fw cpu_pct             0.0228 ± 0.001    (n=5)
+  ataque    semqos     cpu_vnf_tc cpu_pct             0.0214 ± 0.0007   (n=5)
+  ataque    semqos     dados    debito_mbps         0.4694 ± 0.1139   (n=5)
+  ataque    semqos     dados    retransmissoes       162.0 ± 18.9908  (n=5)
+  ataque    semqos     intruso  debito_mbps           4.17 ± 1.1784   (n=5)
+  ataque    semqos     intruso  perdas_pct           100.0 ± 0.0      (n=5)
+  ataque    semqos     ping     perdas_pct          5.1332 ± 1.565    (n=5)
+  ataque    semqos     ping     rtt_medio_ms       122.456 ± 0.0587   (n=5)
+  ataque    semqos     ping     rtt_max_ms         135.171 ± 2.6374   (n=5)
+  ataque    semqos     video    debito_mbps         0.9366 ± 0.0387   (n=5)
+  ataque    semqos     video    jitter_ms           0.2814 ± 0.5056   (n=5)
+  ataque    semqos     video    perdas_pct         76.5856 ± 0.9609   (n=5)
+  ataque    semqos     voip     debito_mbps         0.0584 ± 0.0014   (n=5)
+  ataque    semqos     voip     atraso_ms          112.047 ± 0.0513   (n=5)
+  ataque    semqos     voip     jitter_ms            0.602 ± 0.0383   (n=5)
+  ataque    semqos     voip     perdas_pct          14.106 ± 2.105    (n=5)
+  base      semqos     cpu_r1   cpu_pct             0.0236 ± 0.0011   (n=5)
+  base      semqos     cpu_r2   cpu_pct             0.0224 ± 0.0007   (n=5)
+  base      semqos     cpu_vm   cpu_pct             0.8412 ± 0.0673   (n=5)
+  base      semqos     cpu_vm_softirq cpu_pct              0.159 ± 0.0132   (n=5)
+  base      semqos     cpu_vnf_cls cpu_pct             0.0228 ± 0.001    (n=5)
+  base      semqos     cpu_vnf_fw cpu_pct             0.0242 ± 0.0006   (n=5)
+  base      semqos     cpu_vnf_tc cpu_pct             0.0228 ± 0.001    (n=5)
+  base      semqos     ping     perdas_pct             0.0 ± 0.0      (n=5)
+  base      semqos     ping     rtt_medio_ms        21.195 ± 0.0646   (n=5)
+  base      semqos     ping     rtt_max_ms         26.3158 ± 5.356    (n=5)
+  base      semqos     voip     debito_mbps          0.066 ± 0.0      (n=5)
+  base      semqos     voip     atraso_ms           10.944 ± 0.033    (n=5)
+  base      semqos     voip     jitter_ms            0.331 ± 0.0228   (n=5)
+  base      semqos     voip     perdas_pct             0.0 ± 0.0      (n=5)
+  degradado semqos     cpu_r1   cpu_pct             0.0208 ± 0.001    (n=5)
+  degradado semqos     cpu_r2   cpu_pct             0.0212 ± 0.001    (n=5)
+  degradado semqos     cpu_vm   cpu_pct             2.3288 ± 0.156    (n=5)
+  degradado semqos     cpu_vm_softirq cpu_pct             1.0784 ± 0.0885   (n=5)
+  degradado semqos     cpu_vnf_cls cpu_pct             0.0204 ± 0.0007   (n=5)
+  degradado semqos     cpu_vnf_fw cpu_pct             0.0226 ± 0.0014   (n=5)
+  degradado semqos     cpu_vnf_tc cpu_pct             0.0214 ± 0.0007   (n=5)
+  degradado semqos     dados    debito_mbps         3.8882 ± 0.3072   (n=5)
+  degradado semqos     dados    retransmissoes       222.4 ± 11.3647  (n=5)
+  degradado semqos     ping     perdas_pct          2.0668 ± 0.8972   (n=5)
+  degradado semqos     ping     rtt_medio_ms      123.0658 ± 1.9416   (n=5)
+  degradado semqos     ping     rtt_max_ms        181.5934 ± 17.2624  (n=5)
+  degradado semqos     video    debito_mbps         3.9614 ± 0.0044   (n=5)
+  degradado semqos     video    jitter_ms           3.6332 ± 0.5007   (n=5)
+  degradado semqos     video    perdas_pct          0.9694 ± 0.1075   (n=5)
+  degradado semqos     voip     debito_mbps         0.0664 ± 0.0007   (n=5)
+  degradado semqos     voip     atraso_ms          68.9746 ± 2.0079   (n=5)
+  degradado semqos     voip     jitter_ms           9.7514 ± 0.2975   (n=5)
+  degradado semqos     voip     perdas_pct           0.916 ± 0.2227   (n=5)
+  misto     semqos     cpu_r1   cpu_pct             0.0212 ± 0.0006   (n=5)
+  misto     semqos     cpu_r2   cpu_pct             0.0212 ± 0.0006   (n=5)
+  misto     semqos     cpu_vm   cpu_pct             2.4188 ± 0.1819   (n=5)
+  misto     semqos     cpu_vm_softirq cpu_pct             1.3792 ± 0.1435   (n=5)
+  misto     semqos     cpu_vnf_cls cpu_pct             0.0216 ± 0.0007   (n=5)
+  misto     semqos     cpu_vnf_fw cpu_pct             0.0214 ± 0.0014   (n=5)
+  misto     semqos     cpu_vnf_tc cpu_pct             0.0218 ± 0.0006   (n=5)
+  misto     semqos     dados    debito_mbps         5.7516 ± 0.0952   (n=5)
+  misto     semqos     dados    retransmissoes       510.6 ± 22.3222  (n=5)
+  misto     semqos     ping     perdas_pct          0.0666 ± 0.1849   (n=5)
+  misto     semqos     ping     rtt_medio_ms      107.6288 ± 1.5368   (n=5)
+  misto     semqos     ping     rtt_max_ms        123.9006 ± 2.7035   (n=5)
+  misto     semqos     video    debito_mbps          3.989 ± 0.0018   (n=5)
+  misto     semqos     video    jitter_ms            2.134 ± 0.571    (n=5)
+  misto     semqos     video    perdas_pct          0.2744 ± 0.0452   (n=5)
+  misto     semqos     voip     debito_mbps          0.067 ± 0.0      (n=5)
+  misto     semqos     voip     atraso_ms          97.6002 ± 1.1762   (n=5)
+  misto     semqos     voip     jitter_ms            5.515 ± 0.4512   (n=5)
+  misto     semqos     voip     perdas_pct           0.128 ± 0.0677   (n=5)
+>> 73 linhas em /home/joao/QoSI/TP3/trafego/../resultados/agregado_semqos.csv
+
+################ E2/E3/E4: com QoS (18:50:20)
+=== base (comqos) repetição 1/5
+>> já feita: base_comqos-r1_20261204-145143 (REFAZER=1 para repetir)
+=== misto (comqos) repetição 1/5
+>> já feita: misto_comqos-r1_20261204-145253 (REFAZER=1 para repetir)
+=== ataque (comqos) repetição 1/5
+>> já feita: ataque_comqos-r1_20261204-145407 (REFAZER=1 para repetir)
+=== degradado (comqos) repetição 1/5
+>> já feita: degradado_comqos-r1_20261204-145522 (REFAZER=1 para repetir)
+=== base (comqos) repetição 2/5
+>> já feita: base_comqos-r2_20261204-145638 (REFAZER=1 para repetir)
+=== misto (comqos) repetição 2/5
+>> já feita: misto_comqos-r2_20261204-145748 (REFAZER=1 para repetir)
+=== ataque (comqos) repetição 2/5
+>> já feita: ataque_comqos-r2_20261204-145902 (REFAZER=1 para repetir)
+=== degradado (comqos) repetição 2/5
+>> já feita: degradado_comqos-r2_20261204-150016 (REFAZER=1 para repetir)
+=== base (comqos) repetição 3/5
+>> já feita: base_comqos-r3_20261204-150132 (REFAZER=1 para repetir)
+=== misto (comqos) repetição 3/5
+>> já feita: misto_comqos-r3_20261204-150242 (REFAZER=1 para repetir)
+=== ataque (comqos) repetição 3/5
+>> já feita: ataque_comqos-r3_20261204-150357 (REFAZER=1 para repetir)
+=== degradado (comqos) repetição 3/5
+>> já feita: degradado_comqos-r3_20261204-150511 (REFAZER=1 para repetir)
+=== base (comqos) repetição 4/5
+>> já feita: base_comqos-r4_20261204-150627 (REFAZER=1 para repetir)
+=== misto (comqos) repetição 4/5
+>> já feita: misto_comqos-r4_20261204-150737 (REFAZER=1 para repetir)
+=== ataque (comqos) repetição 4/5
+>> já feita: ataque_comqos-r4_20261204-150851 (REFAZER=1 para repetir)
+=== degradado (comqos) repetição 4/5
+>> já feita: degradado_comqos-r4_20261204-151005 (REFAZER=1 para repetir)
+=== base (comqos) repetição 5/5
+>> a arrancar servidores
+>> VoIP (60s)
+>> à espera dos fluxos...
+  fluxo=voip  atraso_ms=10.836  jitter_ms=0.398  debito_mbps=0.066  perdas_pct=0.0
+  fluxo=ping  rtt_medio_ms=21.115  rtt_max_ms=22.541  perdas_pct=0.0
+  fluxo=cpu_vnf_fw  cpu_pct=1.507
+  fluxo=cpu_vnf_cls  cpu_pct=1.939
+  fluxo=cpu_vnf_tc  cpu_pct=1.967
+  fluxo=cpu_r1  cpu_pct=1.907
+  fluxo=cpu_r2  cpu_pct=1.369
+  fluxo=cpu_vm  cpu_pct=3.338
+  fluxo=cpu_vm_softirq  cpu_pct=0.395
+>> resultados em resultados/base_comqos-r5_20261204-185056
+=== misto (comqos) repetição 5/5
+>> já feita: misto_comqos-r5_20261204-152227 (REFAZER=1 para repetir)
+=== ataque (comqos) repetição 5/5
+>> já feita: ataque_comqos-r5_20261204-152341 (REFAZER=1 para repetir)
+=== degradado (comqos) repetição 5/5
+>> já feita: degradado_comqos-r5_20261204-184314 (REFAZER=1 para repetir)
+  fluxo=voip  atraso_ms=10.2  jitter_ms=0.091  debito_mbps=0.068  perdas_pct=0.0
+  fluxo=video  debito_mbps=4.0  jitter_ms=0.091  perdas_pct=0
+  fluxo=dados  debito_mbps=5.281  retransmissoes=811
+  fluxo=intruso  debito_mbps=0.0  perdas_pct=100.0
+  fluxo=ping  rtt_medio_ms=21.896  rtt_max_ms=31.707  perdas_pct=0.0
+  fluxo=cpu_vnf_fw  cpu_pct=1.336
+  fluxo=cpu_vnf_cls  cpu_pct=1.373
+  fluxo=cpu_vnf_tc  cpu_pct=1.427
+  fluxo=cpu_r1  cpu_pct=1.448
+  fluxo=cpu_r2  cpu_pct=1.047
+  fluxo=cpu_vm  cpu_pct=5.501
+  fluxo=cpu_vm_softirq  cpu_pct=2.566
+  fluxo=voip  atraso_ms=10.217  jitter_ms=0.098  debito_mbps=0.068  perdas_pct=0.0
+  fluxo=video  debito_mbps=4.0  jitter_ms=0.06  perdas_pct=0
+  fluxo=dados  debito_mbps=5.294  retransmissoes=849
+  fluxo=intruso  debito_mbps=0.0  perdas_pct=100.0
+  fluxo=ping  rtt_medio_ms=21.9  rtt_max_ms=30.754  perdas_pct=0.0
+  fluxo=cpu_vnf_fw  cpu_pct=1.46
+  fluxo=cpu_vnf_cls  cpu_pct=1.429
+  fluxo=cpu_vnf_tc  cpu_pct=1.525
+  fluxo=cpu_r1  cpu_pct=1.591
+  fluxo=cpu_r2  cpu_pct=1.17
+  fluxo=cpu_vm  cpu_pct=7.252
+  fluxo=cpu_vm_softirq  cpu_pct=3.74
+  fluxo=voip  atraso_ms=10.25  jitter_ms=0.117  debito_mbps=0.068  perdas_pct=0.0
+  fluxo=video  debito_mbps=4.0  jitter_ms=0.055  perdas_pct=0
+  fluxo=dados  debito_mbps=5.298  retransmissoes=825
+  fluxo=intruso  debito_mbps=0.0  perdas_pct=100.0
+  fluxo=ping  rtt_medio_ms=21.914  rtt_max_ms=25.588  perdas_pct=0.0
+  fluxo=cpu_vnf_fw  cpu_pct=1.501
+  fluxo=cpu_vnf_cls  cpu_pct=1.538
+  fluxo=cpu_vnf_tc  cpu_pct=1.712
+  fluxo=cpu_r1  cpu_pct=1.68
+  fluxo=cpu_r2  cpu_pct=1.373
+  fluxo=cpu_vm  cpu_pct=8.549
+  fluxo=cpu_vm_softirq  cpu_pct=3.999
+  fluxo=voip  atraso_ms=10.2  jitter_ms=0.085  debito_mbps=0.068  perdas_pct=0.0
+  fluxo=video  debito_mbps=4.0  jitter_ms=0.082  perdas_pct=0
+  fluxo=dados  debito_mbps=5.297  retransmissoes=830
+  fluxo=intruso  debito_mbps=0.0  perdas_pct=100.0
+  fluxo=ping  rtt_medio_ms=21.803  rtt_max_ms=25.607  perdas_pct=0.0
+  fluxo=cpu_vnf_fw  cpu_pct=1.134
+  fluxo=cpu_vnf_cls  cpu_pct=1.31
+  fluxo=cpu_vnf_tc  cpu_pct=1.482
+  fluxo=cpu_r1  cpu_pct=1.417
+  fluxo=cpu_r2  cpu_pct=1.059
+  fluxo=cpu_vm  cpu_pct=14.2
+  fluxo=cpu_vm_softirq  cpu_pct=4.059
+  fluxo=voip  atraso_ms=10.194  jitter_ms=0.085  debito_mbps=0.068  perdas_pct=0.0
+  fluxo=video  debito_mbps=4.0  jitter_ms=0.058  perdas_pct=0
+  fluxo=dados  debito_mbps=5.283  retransmissoes=835
+  fluxo=intruso  debito_mbps=0.0  perdas_pct=100.0
+  fluxo=ping  rtt_medio_ms=21.774  rtt_max_ms=25.682  perdas_pct=0.0
+  fluxo=cpu_vnf_fw  cpu_pct=1.352
+  fluxo=cpu_vnf_cls  cpu_pct=1.352
+  fluxo=cpu_vnf_tc  cpu_pct=1.449
+  fluxo=cpu_r1  cpu_pct=1.468
+  fluxo=cpu_r2  cpu_pct=1.096
+  fluxo=cpu_vm  cpu_pct=5.634
+  fluxo=cpu_vm_softirq  cpu_pct=2.639
+  fluxo=voip  atraso_ms=11.389  jitter_ms=0.999  debito_mbps=0.065  perdas_pct=0.0
+  fluxo=ping  rtt_medio_ms=21.882  rtt_max_ms=27.284  perdas_pct=0.0
+  fluxo=cpu_vnf_fw  cpu_pct=1.368
+  fluxo=cpu_vnf_cls  cpu_pct=1.888
+  fluxo=cpu_vnf_tc  cpu_pct=1.903
+  fluxo=cpu_r1  cpu_pct=1.776
+  fluxo=cpu_r2  cpu_pct=1.352
+  fluxo=cpu_vm  cpu_pct=3.494
+  fluxo=cpu_vm_softirq  cpu_pct=0.401
+  fluxo=voip  atraso_ms=10.863  jitter_ms=0.392  debito_mbps=0.067  perdas_pct=0.0
+  fluxo=ping  rtt_medio_ms=21.091  rtt_max_ms=22.614  perdas_pct=0.0
+  fluxo=cpu_vnf_fw  cpu_pct=1.428
+  fluxo=cpu_vnf_cls  cpu_pct=1.82
+  fluxo=cpu_vnf_tc  cpu_pct=1.863
+  fluxo=cpu_r1  cpu_pct=1.593
+  fluxo=cpu_r2  cpu_pct=1.342
+  fluxo=cpu_vm  cpu_pct=3.095
+  fluxo=cpu_vm_softirq  cpu_pct=0.386
+  fluxo=voip  atraso_ms=10.875  jitter_ms=0.41  debito_mbps=0.066  perdas_pct=0.0
+  fluxo=ping  rtt_medio_ms=21.079  rtt_max_ms=22.495  perdas_pct=0.0
+  fluxo=cpu_vnf_fw  cpu_pct=1.357
+  fluxo=cpu_vnf_cls  cpu_pct=1.795
+  fluxo=cpu_vnf_tc  cpu_pct=1.83
+  fluxo=cpu_r1  cpu_pct=1.719
+  fluxo=cpu_r2  cpu_pct=1.232
+  fluxo=cpu_vm  cpu_pct=3.198
+  fluxo=cpu_vm_softirq  cpu_pct=0.374
+  fluxo=voip  atraso_ms=10.859  jitter_ms=0.436  debito_mbps=0.066  perdas_pct=0.0
+  fluxo=ping  rtt_medio_ms=21.127  rtt_max_ms=23.931  perdas_pct=0.0
+  fluxo=cpu_vnf_fw  cpu_pct=1.351
+  fluxo=cpu_vnf_cls  cpu_pct=1.772
+  fluxo=cpu_vnf_tc  cpu_pct=1.769
+  fluxo=cpu_r1  cpu_pct=1.713
+  fluxo=cpu_r2  cpu_pct=1.302
+  fluxo=cpu_vm  cpu_pct=3.044
+  fluxo=cpu_vm_softirq  cpu_pct=0.362
+  fluxo=voip  atraso_ms=10.836  jitter_ms=0.398  debito_mbps=0.066  perdas_pct=0.0
+  fluxo=ping  rtt_medio_ms=21.115  rtt_max_ms=22.541  perdas_pct=0.0
+  fluxo=cpu_vnf_fw  cpu_pct=1.507
+  fluxo=cpu_vnf_cls  cpu_pct=1.939
+  fluxo=cpu_vnf_tc  cpu_pct=1.967
+  fluxo=cpu_r1  cpu_pct=1.907
+  fluxo=cpu_r2  cpu_pct=1.369
+  fluxo=cpu_vm  cpu_pct=3.338
+  fluxo=cpu_vm_softirq  cpu_pct=0.395
+  fluxo=voip  atraso_ms=61.468  jitter_ms=6.987  debito_mbps=0.067  perdas_pct=0.65
+  fluxo=video  debito_mbps=3.956  jitter_ms=3.147  perdas_pct=1.097
+  fluxo=dados  debito_mbps=3.716  retransmissoes=262
+  fluxo=ping  rtt_medio_ms=115.619  rtt_max_ms=144.972  perdas_pct=1.0
+  fluxo=cpu_vnf_fw  cpu_pct=1.469
+  fluxo=cpu_vnf_cls  cpu_pct=1.774
+  fluxo=cpu_vnf_tc  cpu_pct=1.964
+  fluxo=cpu_r1  cpu_pct=1.85
+  fluxo=cpu_r2  cpu_pct=1.389
+  fluxo=cpu_vm  cpu_pct=5.532
+  fluxo=cpu_vm_softirq  cpu_pct=1.77
+  fluxo=voip  atraso_ms=61.568  jitter_ms=6.651  debito_mbps=0.067  perdas_pct=0.95
+  fluxo=video  debito_mbps=3.959  jitter_ms=3.173  perdas_pct=1.022
+  fluxo=dados  debito_mbps=3.554  retransmissoes=229
+  fluxo=ping  rtt_medio_ms=117.083  rtt_max_ms=142.64  perdas_pct=1.0
+  fluxo=cpu_vnf_fw  cpu_pct=1.389
+  fluxo=cpu_vnf_cls  cpu_pct=1.743
+  fluxo=cpu_vnf_tc  cpu_pct=1.879
+  fluxo=cpu_r1  cpu_pct=1.814
+  fluxo=cpu_r2  cpu_pct=1.343
+  fluxo=cpu_vm  cpu_pct=5.195
+  fluxo=cpu_vm_softirq  cpu_pct=1.464
+  fluxo=voip  atraso_ms=61.688  jitter_ms=6.893  debito_mbps=0.067  perdas_pct=0.75
+  fluxo=video  debito_mbps=3.96  jitter_ms=4.147  perdas_pct=1.0
+  fluxo=dados  debito_mbps=3.569  retransmissoes=250
+  fluxo=ping  rtt_medio_ms=117.541  rtt_max_ms=144.972  perdas_pct=2.333
+  fluxo=cpu_vnf_fw  cpu_pct=1.456
+  fluxo=cpu_vnf_cls  cpu_pct=1.823
+  fluxo=cpu_vnf_tc  cpu_pct=1.875
+  fluxo=cpu_r1  cpu_pct=1.798
+  fluxo=cpu_r2  cpu_pct=1.346
+  fluxo=cpu_vm  cpu_pct=4.904
+  fluxo=cpu_vm_softirq  cpu_pct=1.401
+  fluxo=voip  atraso_ms=61.608  jitter_ms=6.826  debito_mbps=0.067  perdas_pct=0.68
+  fluxo=video  debito_mbps=3.958  jitter_ms=3.752  perdas_pct=1.062
+  fluxo=dados  debito_mbps=3.698  retransmissoes=245
+  fluxo=ping  rtt_medio_ms=118.144  rtt_max_ms=151.963  perdas_pct=4.0
+  fluxo=cpu_vnf_fw  cpu_pct=1.488
+  fluxo=cpu_vnf_cls  cpu_pct=1.951
+  fluxo=cpu_vnf_tc  cpu_pct=1.892
+  fluxo=cpu_r1  cpu_pct=1.928
+  fluxo=cpu_r2  cpu_pct=1.339
+  fluxo=cpu_vm  cpu_pct=8.95
+  fluxo=cpu_vm_softirq  cpu_pct=2.798
+  fluxo=voip  atraso_ms=61.585  jitter_ms=6.866  debito_mbps=0.067  perdas_pct=0.85
+  fluxo=video  debito_mbps=3.965  jitter_ms=3.385  perdas_pct=0.882
+  fluxo=dados  debito_mbps=3.692  retransmissoes=252
+  fluxo=ping  rtt_medio_ms=116.949  rtt_max_ms=150.186  perdas_pct=2.0
+  fluxo=cpu_vnf_fw  cpu_pct=1.268
+  fluxo=cpu_vnf_cls  cpu_pct=1.828
+  fluxo=cpu_vnf_tc  cpu_pct=1.87
+  fluxo=cpu_r1  cpu_pct=1.614
+  fluxo=cpu_r2  cpu_pct=1.434
+  fluxo=cpu_vm  cpu_pct=6.064
+  fluxo=cpu_vm_softirq  cpu_pct=2.064
+  fluxo=voip  atraso_ms=10.306  jitter_ms=0.196  debito_mbps=0.067  perdas_pct=0.0
+  fluxo=video  debito_mbps=4.0  jitter_ms=0.063  perdas_pct=0
+  fluxo=dados  debito_mbps=5.23  retransmissoes=836
+  fluxo=ping  rtt_medio_ms=22.06  rtt_max_ms=37.974  perdas_pct=0.0
+  fluxo=cpu_vnf_fw  cpu_pct=1.464
+  fluxo=cpu_vnf_cls  cpu_pct=1.655
+  fluxo=cpu_vnf_tc  cpu_pct=1.828
+  fluxo=cpu_r1  cpu_pct=1.723
+  fluxo=cpu_r2  cpu_pct=1.332
+  fluxo=cpu_vm  cpu_pct=4.331
+  fluxo=cpu_vm_softirq  cpu_pct=1.323
+  fluxo=voip  atraso_ms=10.255  jitter_ms=0.118  debito_mbps=0.068  perdas_pct=0.0
+  fluxo=video  debito_mbps=4.0  jitter_ms=0.068  perdas_pct=0
+  fluxo=dados  debito_mbps=5.294  retransmissoes=839
+  fluxo=ping  rtt_medio_ms=21.964  rtt_max_ms=31.337  perdas_pct=0.0
+  fluxo=cpu_vnf_fw  cpu_pct=1.432
+  fluxo=cpu_vnf_cls  cpu_pct=1.638
+  fluxo=cpu_vnf_tc  cpu_pct=1.819
+  fluxo=cpu_r1  cpu_pct=1.653
+  fluxo=cpu_r2  cpu_pct=1.414
+  fluxo=cpu_vm  cpu_pct=4.76
+  fluxo=cpu_vm_softirq  cpu_pct=1.634
+  fluxo=voip  atraso_ms=10.245  jitter_ms=0.09  debito_mbps=0.068  perdas_pct=0.0
+  fluxo=video  debito_mbps=4.0  jitter_ms=0.102  perdas_pct=0
+  fluxo=dados  debito_mbps=5.33  retransmissoes=805
+  fluxo=ping  rtt_medio_ms=21.883  rtt_max_ms=27.32  perdas_pct=0.0
+  fluxo=cpu_vnf_fw  cpu_pct=1.458
+  fluxo=cpu_vnf_cls  cpu_pct=1.659
+  fluxo=cpu_vnf_tc  cpu_pct=1.808
+  fluxo=cpu_r1  cpu_pct=1.559
+  fluxo=cpu_r2  cpu_pct=1.297
+  fluxo=cpu_vm  cpu_pct=4.309
+  fluxo=cpu_vm_softirq  cpu_pct=1.319
+  fluxo=voip  atraso_ms=10.27  jitter_ms=0.113  debito_mbps=0.068  perdas_pct=0.0
+  fluxo=video  debito_mbps=4.0  jitter_ms=0.065  perdas_pct=0
+  fluxo=dados  debito_mbps=5.293  retransmissoes=824
+  fluxo=ping  rtt_medio_ms=21.944  rtt_max_ms=32.05  perdas_pct=0.0
+  fluxo=cpu_vnf_fw  cpu_pct=1.452
+  fluxo=cpu_vnf_cls  cpu_pct=1.814
+  fluxo=cpu_vnf_tc  cpu_pct=1.87
+  fluxo=cpu_r1  cpu_pct=1.822
+  fluxo=cpu_r2  cpu_pct=1.382
+  fluxo=cpu_vm  cpu_pct=5.051
+  fluxo=cpu_vm_softirq  cpu_pct=1.48
+  fluxo=voip  atraso_ms=10.246  jitter_ms=0.083  debito_mbps=0.068  perdas_pct=0.0
+  fluxo=video  debito_mbps=4.0  jitter_ms=0.093  perdas_pct=0
+  fluxo=dados  debito_mbps=5.302  retransmissoes=816
+  fluxo=ping  rtt_medio_ms=21.893  rtt_max_ms=26.008  perdas_pct=0.0
+  fluxo=cpu_vnf_fw  cpu_pct=1.563
+  fluxo=cpu_vnf_cls  cpu_pct=1.784
+  fluxo=cpu_vnf_tc  cpu_pct=1.964
+  fluxo=cpu_r1  cpu_pct=1.58
+  fluxo=cpu_r2  cpu_pct=1.446
+  fluxo=cpu_vm  cpu_pct=5.383
+  fluxo=cpu_vm_softirq  cpu_pct=2.205
+>> 215 linhas em /home/joao/QoSI/TP3/trafego/../resultados/todos_comqos.csv
+  ataque    comqos     cpu_r1   cpu_pct             1.5208 ± 0.1376   (n=5)
+  ataque    comqos     cpu_r2   cpu_pct              1.149 ± 0.1665   (n=5)
+  ataque    comqos     cpu_vm   cpu_pct             8.2272 ± 4.4279   (n=5)
+  ataque    comqos     cpu_vm_softirq cpu_pct             3.4006 ± 0.9172   (n=5)
+  ataque    comqos     cpu_vnf_cls cpu_pct             1.4004 ± 0.1093   (n=5)
+  ataque    comqos     cpu_vnf_fw cpu_pct             1.3566 ± 0.1773   (n=5)
+  ataque    comqos     cpu_vnf_tc cpu_pct              1.519 ± 0.1416   (n=5)
+  ataque    comqos     dados    debito_mbps         5.2906 ± 0.01     (n=5)
+  ataque    comqos     dados    retransmissoes       830.0 ± 17.247   (n=5)
+  ataque    comqos     intruso  debito_mbps            0.0 ± 0.0      (n=5)
+  ataque    comqos     intruso  perdas_pct           100.0 ± 0.0      (n=5)
+  ataque    comqos     ping     perdas_pct             0.0 ± 0.0      (n=5)
+  ataque    comqos     ping     rtt_medio_ms       21.8574 ± 0.0795   (n=5)
+  ataque    comqos     ping     rtt_max_ms         27.8676 ± 3.8343   (n=5)
+  ataque    comqos     video    debito_mbps            4.0 ± 0.0      (n=5)
+  ataque    comqos     video    jitter_ms           0.0692 ± 0.0201   (n=5)
+  ataque    comqos     video    perdas_pct             0.0 ± 0.0      (n=5)
+  ataque    comqos     voip     debito_mbps          0.068 ± 0.0      (n=5)
+  ataque    comqos     voip     atraso_ms          10.2122 ± 0.0283   (n=5)
+  ataque    comqos     voip     jitter_ms           0.0952 ± 0.0165   (n=5)
+  ataque    comqos     voip     perdas_pct             0.0 ± 0.0      (n=5)
+  base      comqos     cpu_r1   cpu_pct             1.7416 ± 0.1415   (n=5)
+  base      comqos     cpu_r2   cpu_pct             1.3194 ± 0.0679   (n=5)
+  base      comqos     cpu_vm   cpu_pct             3.2338 ± 0.2282   (n=5)
+  base      comqos     cpu_vm_softirq cpu_pct             0.3836 ± 0.0196   (n=5)
+  base      comqos     cpu_vnf_cls cpu_pct             1.8428 ± 0.0858   (n=5)
+  base      comqos     cpu_vnf_fw cpu_pct             1.4022 ± 0.0821   (n=5)
+  base      comqos     cpu_vnf_tc cpu_pct             1.8664 ± 0.0927   (n=5)
+  base      comqos     ping     perdas_pct             0.0 ± 0.0      (n=5)
+  base      comqos     ping     rtt_medio_ms       21.2588 ± 0.4331   (n=5)
+  base      comqos     ping     rtt_max_ms          23.773 ± 2.5478   (n=5)
+  base      comqos     voip     debito_mbps          0.066 ± 0.0009   (n=5)
+  base      comqos     voip     atraso_ms          10.9644 ± 0.2952   (n=5)
+  base      comqos     voip     jitter_ms            0.527 ± 0.3282   (n=5)
+  base      comqos     voip     perdas_pct             0.0 ± 0.0      (n=5)
+  degradado comqos     cpu_r1   cpu_pct             1.8008 ± 0.1438   (n=5)
+  degradado comqos     cpu_r2   cpu_pct             1.3702 ± 0.0509   (n=5)
+  degradado comqos     cpu_vm   cpu_pct              6.129 ± 2.0297   (n=5)
+  degradado comqos     cpu_vm_softirq cpu_pct             1.8994 ± 0.7048   (n=5)
+  degradado comqos     cpu_vnf_cls cpu_pct             1.8238 ± 0.0986   (n=5)
+  degradado comqos     cpu_vnf_fw cpu_pct              1.414 ± 0.1114   (n=5)
+  degradado comqos     cpu_vnf_tc cpu_pct              1.896 ± 0.0483   (n=5)
+  degradado comqos     dados    debito_mbps         3.6458 ± 0.0964   (n=5)
+  degradado comqos     dados    retransmissoes       247.6 ± 15.0161  (n=5)
+  degradado comqos     ping     perdas_pct          2.0666 ± 1.5317   (n=5)
+  degradado comqos     ping     rtt_medio_ms      117.0672 ± 1.1605   (n=5)
+  degradado comqos     ping     rtt_max_ms        146.9466 ± 4.8878   (n=5)
+  degradado comqos     video    debito_mbps         3.9596 ± 0.0042   (n=5)
+  degradado comqos     video    jitter_ms           3.5208 ± 0.5284   (n=5)
+  degradado comqos     video    perdas_pct          1.0126 ± 0.1017   (n=5)
+  degradado comqos     voip     debito_mbps          0.067 ± 0.0      (n=5)
+  degradado comqos     voip     atraso_ms          61.5834 ± 0.0983   (n=5)
+  degradado comqos     voip     jitter_ms           6.8446 ± 0.1532   (n=5)
+  degradado comqos     voip     perdas_pct           0.776 ± 0.154    (n=5)
+  misto     comqos     cpu_r1   cpu_pct             1.6674 ± 0.134    (n=5)
+  misto     comqos     cpu_r2   cpu_pct             1.3742 ± 0.0749   (n=5)
+  misto     comqos     cpu_vm   cpu_pct             4.7668 ± 0.5757   (n=5)
+  misto     comqos     cpu_vm_softirq cpu_pct             1.5922 ± 0.4549   (n=5)
+  misto     comqos     cpu_vnf_cls cpu_pct               1.71 ± 0.1022   (n=5)
+  misto     comqos     cpu_vnf_fw cpu_pct             1.4738 ± 0.0637   (n=5)
+  misto     comqos     cpu_vnf_tc cpu_pct             1.8578 ± 0.0793   (n=5)
+  misto     comqos     dados    debito_mbps         5.2898 ± 0.0455   (n=5)
+  misto     comqos     dados    retransmissoes       824.0 ± 17.491   (n=5)
+  misto     comqos     ping     perdas_pct             0.0 ± 0.0      (n=5)
+  misto     comqos     ping     rtt_medio_ms       21.9488 ± 0.0879   (n=5)
+  misto     comqos     ping     rtt_max_ms         30.9378 ± 5.8328   (n=5)
+  misto     comqos     video    debito_mbps            4.0 ± 0.0      (n=5)
+  misto     comqos     video    jitter_ms           0.0782 ± 0.0223   (n=5)
+  misto     comqos     video    perdas_pct             0.0 ± 0.0      (n=5)
+  misto     comqos     voip     debito_mbps         0.0678 ± 0.0006   (n=5)
+  misto     comqos     voip     atraso_ms          10.2644 ± 0.0314   (n=5)
+  misto     comqos     voip     jitter_ms             0.12 ± 0.0559   (n=5)
+  misto     comqos     voip     perdas_pct             0.0 ± 0.0      (n=5)
+>> 73 linhas em /home/joao/QoSI/TP3/trafego/../resultados/agregado_comqos.csv
+
+################ E4: sem firewall (resto da cadeia ativo) (18:52:11)
+=== ataque (semfw) repetição 1/5
+>> já feita: ataque_semfw-r1_20261204-154323 (REFAZER=1 para repetir)
+=== ataque (semfw) repetição 2/5
+>> já feita: ataque_semfw-r2_20261204-154438 (REFAZER=1 para repetir)
+=== ataque (semfw) repetição 3/5
+>> já feita: ataque_semfw-r3_20261204-154552 (REFAZER=1 para repetir)
+=== ataque (semfw) repetição 4/5
+>> já feita: ataque_semfw-r4_20261204-154707 (REFAZER=1 para repetir)
+=== ataque (semfw) repetição 5/5
+>> já feita: ataque_semfw-r5_20261204-154821 (REFAZER=1 para repetir)
+  fluxo=voip  atraso_ms=10.198  jitter_ms=0.089  debito_mbps=0.068  perdas_pct=0.0
+  fluxo=video  debito_mbps=4.0  jitter_ms=0.068  perdas_pct=0
+  fluxo=dados  debito_mbps=4.191  retransmissoes=862
+  fluxo=intruso  debito_mbps=1.26  perdas_pct=93.0
+  fluxo=ping  rtt_medio_ms=21.777  rtt_max_ms=26.555  perdas_pct=0.0
+  fluxo=cpu_vnf_fw  cpu_pct=1.008
+  fluxo=cpu_vnf_cls  cpu_pct=1.457
+  fluxo=cpu_vnf_tc  cpu_pct=1.586
+  fluxo=cpu_r1  cpu_pct=1.39
+  fluxo=cpu_r2  cpu_pct=1.032
+  fluxo=cpu_vm  cpu_pct=5.777
+  fluxo=cpu_vm_softirq  cpu_pct=2.906
+  fluxo=voip  atraso_ms=10.227  jitter_ms=0.127  debito_mbps=0.068  perdas_pct=0.0
+  fluxo=video  debito_mbps=4.0  jitter_ms=0.042  perdas_pct=0
+  fluxo=dados  debito_mbps=4.18  retransmissoes=884
+  fluxo=intruso  debito_mbps=1.26  perdas_pct=93.0
+  fluxo=ping  rtt_medio_ms=21.879  rtt_max_ms=26.01  perdas_pct=0.0
+  fluxo=cpu_vnf_fw  cpu_pct=1.222
+  fluxo=cpu_vnf_cls  cpu_pct=1.451
+  fluxo=cpu_vnf_tc  cpu_pct=1.644
+  fluxo=cpu_r1  cpu_pct=1.438
+  fluxo=cpu_r2  cpu_pct=1.087
+  fluxo=cpu_vm  cpu_pct=5.997
+  fluxo=cpu_vm_softirq  cpu_pct=2.899
+  fluxo=voip  atraso_ms=10.22  jitter_ms=0.094  debito_mbps=0.068  perdas_pct=0.0
+  fluxo=video  debito_mbps=4.0  jitter_ms=0.065  perdas_pct=0
+  fluxo=dados  debito_mbps=4.191  retransmissoes=863
+  fluxo=intruso  debito_mbps=1.26  perdas_pct=93.0
+  fluxo=ping  rtt_medio_ms=21.827  rtt_max_ms=25.553  perdas_pct=0.0
+  fluxo=cpu_vnf_fw  cpu_pct=1.42
+  fluxo=cpu_vnf_cls  cpu_pct=1.615
+  fluxo=cpu_vnf_tc  cpu_pct=1.92
+  fluxo=cpu_r1  cpu_pct=1.523
+  fluxo=cpu_r2  cpu_pct=1.361
+  fluxo=cpu_vm  cpu_pct=6.872
+  fluxo=cpu_vm_softirq  cpu_pct=3.403
+  fluxo=voip  atraso_ms=10.189  jitter_ms=0.077  debito_mbps=0.068  perdas_pct=0.0
+  fluxo=video  debito_mbps=4.0  jitter_ms=0.068  perdas_pct=0
+  fluxo=dados  debito_mbps=4.202  retransmissoes=858
+  fluxo=intruso  debito_mbps=1.25  perdas_pct=93.0
+  fluxo=ping  rtt_medio_ms=21.839  rtt_max_ms=25.358  perdas_pct=0.0
+  fluxo=cpu_vnf_fw  cpu_pct=1.229
+  fluxo=cpu_vnf_cls  cpu_pct=1.382
+  fluxo=cpu_vnf_tc  cpu_pct=1.608
+  fluxo=cpu_r1  cpu_pct=1.36
+  fluxo=cpu_r2  cpu_pct=1.124
+  fluxo=cpu_vm  cpu_pct=6.39
+  fluxo=cpu_vm_softirq  cpu_pct=3.209
+  fluxo=voip  atraso_ms=10.185  jitter_ms=0.079  debito_mbps=0.068  perdas_pct=0.0
+  fluxo=video  debito_mbps=4.0  jitter_ms=0.071  perdas_pct=0
+  fluxo=dados  debito_mbps=4.205  retransmissoes=863
+  fluxo=intruso  debito_mbps=1.25  perdas_pct=93.0
+  fluxo=ping  rtt_medio_ms=21.732  rtt_max_ms=25.399  perdas_pct=0.0
+  fluxo=cpu_vnf_fw  cpu_pct=1.191
+  fluxo=cpu_vnf_cls  cpu_pct=1.415
+  fluxo=cpu_vnf_tc  cpu_pct=1.614
+  fluxo=cpu_r1  cpu_pct=1.386
+  fluxo=cpu_r2  cpu_pct=1.08
+  fluxo=cpu_vm  cpu_pct=5.763
+  fluxo=cpu_vm_softirq  cpu_pct=2.87
+>> 60 linhas em /home/joao/QoSI/TP3/trafego/../resultados/todos_semfw.csv
+  ataque    semfw      cpu_r1   cpu_pct             1.4194 ± 0.0799   (n=5)
+  ataque    semfw      cpu_r2   cpu_pct             1.1368 ± 0.1608   (n=5)
+  ataque    semfw      cpu_vm   cpu_pct             6.1598 ± 0.5858   (n=5)
+  ataque    semfw      cpu_vm_softirq cpu_pct             3.0574 ± 0.2948   (n=5)
+  ataque    semfw      cpu_vnf_cls cpu_pct              1.464 ± 0.1113   (n=5)
+  ataque    semfw      cpu_vnf_fw cpu_pct              1.214 ± 0.1817   (n=5)
+  ataque    semfw      cpu_vnf_tc cpu_pct             1.6744 ± 0.1724   (n=5)
+  ataque    semfw      dados    debito_mbps         4.1938 ± 0.0124   (n=5)
+  ataque    semfw      dados    retransmissoes       866.0 ± 12.7515  (n=5)
+  ataque    semfw      intruso  debito_mbps          1.256 ± 0.0068   (n=5)
+  ataque    semfw      intruso  perdas_pct            93.0 ± 0.0      (n=5)
+  ataque    semfw      ping     perdas_pct             0.0 ± 0.0      (n=5)
+  ataque    semfw      ping     rtt_medio_ms       21.8108 ± 0.0709   (n=5)
+  ataque    semfw      ping     rtt_max_ms          25.775 ± 0.6294   (n=5)
+  ataque    semfw      video    debito_mbps            4.0 ± 0.0      (n=5)
+  ataque    semfw      video    jitter_ms           0.0628 ± 0.0147   (n=5)
+  ataque    semfw      video    perdas_pct             0.0 ± 0.0      (n=5)
+  ataque    semfw      voip     debito_mbps          0.068 ± 0.0      (n=5)
+  ataque    semfw      voip     atraso_ms          10.2038 ± 0.0233   (n=5)
+  ataque    semfw      voip     jitter_ms           0.0932 ± 0.025    (n=5)
+  ataque    semfw      voip     perdas_pct             0.0 ± 0.0      (n=5)
+>> 21 linhas em /home/joao/QoSI/TP3/trafego/../resultados/agregado_semfw.csv
+
+################ Gráficos (18:52:26)
+>> 860 valores agregados lidos de /home/joao/QoSI/TP3/resultados
+  /home/joao/QoSI/TP3/resultados/graficos/comparacao_e0_e4.png
+  /home/joao/QoSI/TP3/resultados/graficos/carga_latencia.png
+  /home/joao/QoSI/TP3/resultados/graficos/e5_agendamento.png
+  /home/joao/QoSI/TP3/resultados/graficos/e6_policiamento.png
+  /home/joao/QoSI/TP3/resultados/graficos/custo_cadeia.png
+  /home/joao/QoSI/TP3/resultados/graficos/custo_classificador.png
+  /home/joao/QoSI/TP3/resultados/graficos/cpu_vnfs.png
+  /home/joao/QoSI/TP3/resultados/graficos/falha_marcador.png
+  /home/joao/QoSI/TP3/resultados/graficos/falha_ligacao.png
+
+################ Fim (2 min). Registo em resultados/experiencias_20261204-184940.log (18:52:29)

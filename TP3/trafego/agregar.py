@@ -18,7 +18,7 @@ from collections import defaultdict
 from pathlib import Path
 
 METRICAS = ['debito_mbps', 'atraso_ms', 'jitter_ms', 'perdas_pct',
-            'retransmissoes', 'rtt_medio_ms', 'rtt_max_ms']
+            'retransmissoes', 'rtt_medio_ms', 'rtt_max_ms', 'cpu_pct']
 # t de Student bilateral a 95 % para n-1 graus de liberdade (1..30)
 T95 = [12.706, 4.303, 3.182, 2.776, 2.571, 2.447, 2.365, 2.306, 2.262, 2.228,
        2.201, 2.179, 2.160, 2.145, 2.131, 2.120, 2.110, 2.101, 2.093, 2.086,

@@ -12,3 +12,11 @@ scrape_configs:
         labels: { funcao: classificacao }
       - targets: ['10.0.100.4:9101']
         labels: { funcao: policiamento_agendamento }
+  # Routers (fora da cadeia): para ver se se forma fila depois da vnf_tc
+  # e os descartes do netem no núcleo (cenário degradado)
+  - job_name: routers
+    static_configs:
+      - targets: ['10.0.100.5:9101']
+        labels: { funcao: router_acesso }
+      - targets: ['10.0.100.6:9101']
+        labels: { funcao: router_servidores }

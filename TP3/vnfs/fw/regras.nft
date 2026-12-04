@@ -6,6 +6,10 @@
 # legítimos e respostas a ligações já aceites. Tudo o resto é descartado e
 # contado. O h_intruso está na mesma LAN que os clientes: é a combinação
 # IP de origem + porta que o bloqueia (só a porta não chegava).
+#
+# A cadeia "input" protege a própria VNF: sem ela, um cliente da LAN chegava
+# aos endereços locais da vnf_fw, incluindo o da rede de gestão (10.0.100.2,
+# onde está o exporter na porta 9101).
 
 table inet fw
 delete table inet fw
@@ -18,6 +22,7 @@ table inet fw {
     counter ping       { }
     counter respostas  { }
     counter bloqueado  { }
+    counter acesso_vnf { }
 
     chain forward {
         type filter hook forward priority filter; policy drop;
@@ -31,6 +36,19 @@ table inet fw {
         counter name bloqueado drop
     }
 
+    chain input {
+        type filter hook input priority filter; policy accept;
+
+        # Rede de gestão e restantes ligações da cadeia: sem restrições
+        iifname != "fw-lan" accept
+        ct state established,related accept
+
+        # Da LAN de clientes só o ping dos clientes legítimos ao gateway
+        ip saddr { 10.0.1.11, 10.0.1.12, 10.0.1.13 } ip daddr 10.0.1.1 \
+            icmp type echo-request accept
+        counter name acesso_vnf drop
+    }
+
     chain lista_branca {
         # VoIP: RTP (UDP 10000-10099) + sinalização D-ITG (TCP 9000)
         #       + controlo do iperf3 quando não há D-ITG (TCP 10000)
@@ -41,8 +59,9 @@ table inet fw {
         ip saddr 10.0.1.12 ip daddr 10.0.2.12 udp dport 5004 counter name video accept
         ip saddr 10.0.1.12 ip daddr 10.0.2.12 tcp dport 5004 counter name video accept
 
-        # Dados (best effort): TCP 5201
+        # Dados (best effort): TCP 5201, e UDP 5201 para o cenário de carga variável
         ip saddr 10.0.1.13 ip daddr 10.0.2.13 tcp dport 5201 counter name dados accept
+        ip saddr 10.0.1.13 ip daddr 10.0.2.13 udp dport 5201 counter name dados accept
 
         # ping dos três clientes legítimos
         ip saddr { 10.0.1.11, 10.0.1.12, 10.0.1.13 } ip daddr 10.0.2.0/24 \

@@ -1,0 +1,10 @@
+ITGSend version 2.8.1 (r1023)
+Compile-time options: sctp dccp bursty multiport
+Voice Codec: G.711	
+Framesize: 80.00	
+Samples:    2	
+Packets per sec.:   50	
+VAD: No
+Started sending packets of flow ID: 1
+Finished sending packets of flow ID: 1
+

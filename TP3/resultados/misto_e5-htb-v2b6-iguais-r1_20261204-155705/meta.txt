@@ -1,0 +1,244 @@
+mistura=misto
+etiqueta=e5-htb-v2b6-iguais-r1
+duracao_s=60
+inicio=2026-12-04T15:57:05+00:00
+ditg=1
+--- vnf_tc tc-out (antes)
+qdisc htb 1: root refcnt 5 r2q 10 default 0x30 direct_packets_stat 0 direct_qlen 1000
+ Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) 
+ backlog 0b 0p requeues 0
+qdisc fq_codel 30: parent 1:30 limit 10240p flows 1024 quantum 1514 target 5ms interval 100ms memory_limit 32Mb ecn drop_batch 64 
+ Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) 
+ backlog 0b 0p requeues 0
+  maxpacket 0 drop_overlimit 0 new_flow_count 0 ecn_mark 0
+  new_flows_len 0 old_flows_len 0
+qdisc pfifo 10: parent 1:10 limit 50p
+ Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) 
+ backlog 0b 0p requeues 0
+qdisc pfifo 20: parent 1:20 limit 100p
+ Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) 
+ backlog 0b 0p requeues 0
+--- vnf_fw nftables (antes)
+table inet fw {
+	counter voip {
+		packets 17689 bytes 3536960
+	}
+
+	counter video {
+		packets 12 bytes 552
+	}
+
+	counter dados {
+		packets 30 bytes 1800
+	}
+
+	counter ping {
+		packets 6 bytes 504
+	}
+
+	counter respostas {
+		packets 413122 bytes 470984804
+	}
+
+	counter bloqueado {
+		packets 0 bytes 0
+	}
+
+	counter acesso_vnf {
+		packets 0 bytes 0
+	}
+
+	chain forward {
+		type filter hook forward priority filter; policy drop;
+		ct state established,related counter name "respostas" accept
+		ct state invalid counter name "bloqueado" drop
+		iifname "fw-lan" jump lista_branca
+		counter name "bloqueado" drop
+	}
+
+	chain input {
+		type filter hook input priority filter; policy accept;
+		iifname != "fw-lan" accept
+		ct state established,related accept
+		ip saddr { 10.0.1.11, 10.0.1.12, 10.0.1.13 } ip daddr 10.0.1.1 icmp type echo-request accept
+		counter name "acesso_vnf" drop
+	}
+
+	chain lista_branca {
+		ip saddr 10.0.1.11 ip daddr 10.0.2.11 udp dport 10000-10099 counter name "voip" accept
+		ip saddr 10.0.1.11 ip daddr 10.0.2.11 tcp dport { 9000, 10000 } counter name "voip" accept
+		ip saddr 10.0.1.12 ip daddr 10.0.2.12 udp dport 5004 counter name "video" accept
+		ip saddr 10.0.1.12 ip daddr 10.0.2.12 tcp dport 5004 counter name "video" accept
+		ip saddr 10.0.1.13 ip daddr 10.0.2.13 tcp dport 5201 counter name "dados" accept
+		ip saddr 10.0.1.13 ip daddr 10.0.2.13 udp dport 5201 counter name "dados" accept
+		ip saddr { 10.0.1.11, 10.0.1.12, 10.0.1.13 } ip daddr 10.0.2.0/24 icmp type echo-request counter name "ping" accept
+		counter name "bloqueado" drop
+	}
+}
+--- vnf_cls nftables (antes)
+table inet cls {
+	counter ef {
+		packets 17683 bytes 3536600
+	}
+
+	counter af41 {
+		packets 136788 bytes 183835200
+	}
+
+	counter be {
+		packets 190151 bytes 282155097
+	}
+
+	chain marcar {
+		type filter hook forward priority mangle; policy accept;
+		iifname != "cls-in" return
+		udp dport 10000-10099 meta length < 300 ip dscp set ef counter name "ef" accept
+		udp dport 5004 ip dscp set af41 counter name "af41" accept
+		ip dscp set cs0 counter name "be"
+	}
+}
+--- vnf_tc config
+modo=htb total=9.5 ef_rate=1 ef_burst=10k policiamento=1 video=2/9/p1 be=6/9.5/p1
+--- núcleo
+r1: delay 10ms rate 100Mbit
+r2: delay 10ms rate 100Mbit
+--- vnf_tc tc-out (depois)
+qdisc htb 1: root refcnt 5 r2q 10 default 0x30 direct_packets_stat 0 direct_qlen 1000
+ Sent 77138867 bytes 55360 pkt (dropped 8576, overlimits 20790 requeues 0) 
+ backlog 0b 0p requeues 0
+qdisc fq_codel 30: parent 1:30 limit 10240p flows 1024 quantum 1514 target 5ms interval 100ms memory_limit 32Mb ecn drop_batch 64 
+ Sent 56222573 bytes 37475 pkt (dropped 717, overlimits 0 requeues 0) 
+ backlog 0b 0p requeues 0
+  maxpacket 1514 drop_overlimit 0 new_flow_count 3430 ecn_mark 0
+  new_flows_len 1 old_flows_len 1
+qdisc pfifo 10: parent 1:10 limit 50p
+ Sent 630444 bytes 2946 pkt (dropped 0, overlimits 0 requeues 0) 
+ backlog 0b 0p requeues 0
+qdisc pfifo 20: parent 1:20 limit 100p
+ Sent 20285850 bytes 14939 pkt (dropped 7859, overlimits 0 requeues 0) 
+ backlog 0b 0p requeues 0
+class htb 1:1 root rate 9500Kbit ceil 9500Kbit burst 1600b cburst 1600b 
+ Sent 77138867 bytes 55360 pkt (dropped 0, overlimits 9030 requeues 0) 
+ backlog 0b 0p requeues 0
+ lended: 9005 borrowed: 0 giants: 0
+ tokens: 20184 ctokens: 20184
+
+class htb 1:10 parent 1:1 leaf 10: prio 0 rate 1Mbit ceil 1500Kbit burst 1600b cburst 1600b 
+ Sent 630444 bytes 2946 pkt (dropped 0, overlimits 0 requeues 0) 
+ backlog 0b 0p requeues 0
+ lended: 2946 borrowed: 0 giants: 0
+ tokens: 173250 ctokens: 115500
+
+class htb 1:20 parent 1:1 leaf 20: prio 1 rate 2Mbit ceil 9Mbit burst 1600b cburst 1600b 
+ Sent 20285850 bytes 14939 pkt (dropped 7859, overlimits 1563 requeues 0) 
+ backlog 0b 0p requeues 0
+ lended: 11113 borrowed: 3826 giants: 0
+ tokens: -84454 ctokens: -8120
+
+class htb 1:30 parent 1:1 leaf 30: prio 1 rate 6Mbit ceil 9500Kbit burst 1600b cburst 1600b 
+ Sent 56222573 bytes 37475 pkt (dropped 0, overlimits 10197 requeues 0) 
+ backlog 0b 0p requeues 0
+ lended: 32296 borrowed: 5179 giants: 0
+ tokens: 31959 ctokens: 20184
+
+class fq_codel 30:87 parent 30: 
+ (dropped 0, overlimits 0 requeues 0) 
+ backlog 0b 0p requeues 0
+  deficit 0 count 1 lastcount 1 ldelay 29.6ms
+class fq_codel 30:2d8 parent 30: 
+ (dropped 0, overlimits 0 requeues 0) 
+ backlog 0b 0p requeues 0
+  deficit 483 count 0 lastcount 0 ldelay 1us
+--- vnf_tc policiamento (depois)
+filter parent ffff: protocol ip pref 1 u32 chain 0 
+filter parent ffff: protocol ip pref 1 u32 chain 0 fh 800: ht divisor 1 
+filter parent ffff: protocol ip pref 1 u32 chain 0 fh 800::800 order 2048 key ht 800 bkt 0 terminal flowid ??? not_in_hw 
+  match 00b80000/00fc0000 at 0
+	action order 1:  police 0x1 rate 1Mbit burst 10Kb mtu 2Kb action drop overhead 0b 
+	ref 1 bind 1  installed 71 sec used 5 sec firstused 65 sec
+	Action statistics:
+	Sent 589200 bytes 2946 pkt (dropped 0, overlimits 0 requeues 0) 
+	backlog 0b 0p requeues 0
+
+--- vnf_fw nftables (depois)
+table inet fw {
+	counter voip {
+		packets 20636 bytes 4126220
+	}
+
+	counter video {
+		packets 14 bytes 644
+	}
+
+	counter dados {
+		packets 35 bytes 2100
+	}
+
+	counter ping {
+		packets 7 bytes 588
+	}
+
+	counter respostas {
+		packets 490240 bytes 559327020
+	}
+
+	counter bloqueado {
+		packets 0 bytes 0
+	}
+
+	counter acesso_vnf {
+		packets 0 bytes 0
+	}
+
+	chain forward {
+		type filter hook forward priority filter; policy drop;
+		ct state established,related counter name "respostas" accept
+		ct state invalid counter name "bloqueado" drop
+		iifname "fw-lan" jump lista_branca
+		counter name "bloqueado" drop
+	}
+
+	chain input {
+		type filter hook input priority filter; policy accept;
+		iifname != "fw-lan" accept
+		ct state established,related accept
+		ip saddr { 10.0.1.11, 10.0.1.12, 10.0.1.13 } ip daddr 10.0.1.1 icmp type echo-request accept
+		counter name "acesso_vnf" drop
+	}
+
+	chain lista_branca {
+		ip saddr 10.0.1.11 ip daddr 10.0.2.11 udp dport 10000-10099 counter name "voip" accept
+		ip saddr 10.0.1.11 ip daddr 10.0.2.11 tcp dport { 9000, 10000 } counter name "voip" accept
+		ip saddr 10.0.1.12 ip daddr 10.0.2.12 udp dport 5004 counter name "video" accept
+		ip saddr 10.0.1.12 ip daddr 10.0.2.12 tcp dport 5004 counter name "video" accept
+		ip saddr 10.0.1.13 ip daddr 10.0.2.13 tcp dport 5201 counter name "dados" accept
+		ip saddr 10.0.1.13 ip daddr 10.0.2.13 udp dport 5201 counter name "dados" accept
+		ip saddr { 10.0.1.11, 10.0.1.12, 10.0.1.13 } ip daddr 10.0.2.0/24 icmp type echo-request counter name "ping" accept
+		counter name "bloqueado" drop
+	}
+}
+--- vnf_cls nftables (depois)
+table inet cls {
+	counter ef {
+		packets 20629 bytes 4125800
+	}
+
+	counter af41 {
+		packets 159586 bytes 214474400
+	}
+
+	counter be {
+		packets 228342 bytes 338928492
+	}
+
+	chain marcar {
+		type filter hook forward priority mangle; policy accept;
+		iifname != "cls-in" return
+		udp dport 10000-10099 meta length < 300 ip dscp set ef counter name "ef" accept
+		udp dport 5004 ip dscp set af41 counter name "af41" accept
+		ip dscp set cs0 counter name "be"
+	}
+}
+--- vnf_cls marcador (depois)
+{"rtp_ef": 0, "perfil_ef": 0, "nao_voz": 158122, "proc_ns": 48183021124}
+fim=2026-12-04T15:58:16+00:00

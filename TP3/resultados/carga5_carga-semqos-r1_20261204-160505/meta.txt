@@ -1,0 +1,29 @@
+mistura=carga
+etiqueta=carga-semqos-r1
+duracao_s=20
+inicio=2026-12-04T16:05:05+00:00
+ditg=1
+carga_mbps=5
+--- vnf_tc tc-out (antes)
+qdisc tbf 800f: root refcnt 5 rate 10Mbit burst 4Kb lat 100ms 
+ Sent 6659669 bytes 5569 pkt (dropped 0, overlimits 0 requeues 0) 
+ backlog 0b 0p requeues 0
+--- vnf_fw nftables (antes)
+--- vnf_cls nftables (antes)
+--- vnf_tc config
+sem QoS
+--- núcleo
+r1: delay 10ms rate 100Mbit
+r2: delay 10ms rate 100Mbit
+--- vnf_tc tc-out (depois)
+qdisc tbf 800f: root refcnt 5 rate 10Mbit burst 4Kb lat 100ms 
+ Sent 22975614 bytes 17837 pkt (dropped 0, overlimits 0 requeues 0) 
+ backlog 0b 0p requeues 0
+class tbf 800f:1 parent 800f: 
+
+--- vnf_tc policiamento (depois)
+--- vnf_fw nftables (depois)
+--- vnf_cls nftables (depois)
+--- vnf_cls marcador (depois)
+{"rtp_ef": 0, "perfil_ef": 0, "nao_voz": 158122, "proc_ns": 48183021124}
+fim=2026-12-04T16:05:37+00:00

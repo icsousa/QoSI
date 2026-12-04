@@ -1,0 +1,28 @@
+mistura=misto
+etiqueta=semqos-r1
+duracao_s=60
+inicio=2026-12-04T14:24:52+00:00
+ditg=1
+--- vnf_tc tc-out (antes)
+qdisc tbf 800e: root refcnt 5 rate 10Mbit burst 4Kb lat 100ms 
+ Sent 649158 bytes 3206 pkt (dropped 0, overlimits 0 requeues 0) 
+ backlog 0b 0p requeues 0
+--- vnf_fw nftables (antes)
+--- vnf_cls nftables (antes)
+--- vnf_tc config
+sem QoS
+--- núcleo
+r1: delay 10ms rate 100Mbit
+r2: delay 10ms rate 100Mbit
+--- vnf_tc tc-out (depois)
+qdisc tbf 800e: root refcnt 5 rate 10Mbit burst 4Kb lat 100ms 
+ Sent 82029024 bytes 62162 pkt (dropped 606, overlimits 175405 requeues 0) 
+ backlog 0b 0p requeues 0
+class tbf 800e:1 parent 800e: 
+
+--- vnf_tc policiamento (depois)
+--- vnf_fw nftables (depois)
+--- vnf_cls nftables (depois)
+--- vnf_cls marcador (depois)
+{"rtp_ef": 0, "perfil_ef": 0, "nao_voz": 158122, "proc_ns": 48183021124}
+fim=2026-12-04T14:26:04+00:00

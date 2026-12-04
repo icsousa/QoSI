@@ -1,0 +1,13 @@
+------------------------------------------------------------
+Client connecting to 10.0.2.11, UDP port 10001
+Sending 160 byte datagrams, IPG target: 203.45 us (kalman adjust)
+UDP buffer size:  208 KByte (default)
+------------------------------------------------------------
+[  1] local 10.0.1.11 port 54383 connected with 10.0.2.11 port 10001
+[ ID] Interval       Transfer     Bandwidth
+[  1] 0.0000-30.0001 sec  22.5 MBytes  6.29 Mbits/sec
+[  1] Sent 147460 datagrams
+[  1] Server Report:
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[  1] 0.0000-30.0007 sec  22.5 MBytes  6.29 Mbits/sec   0.179 ms 0/147459 (0%)
+[  1] 0.0000-30.0007 sec  27 datagrams received out-of-order

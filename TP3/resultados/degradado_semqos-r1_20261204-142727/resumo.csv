@@ -1,0 +1,12 @@
+execucao,fluxo,debito_mbps,atraso_ms,jitter_ms,perdas_pct,retransmissoes,rtt_medio_ms,rtt_max_ms,cpu_pct
+degradado_semqos-r1_20261204-142727,voip,0.067,67.207,9.532,0.65,,,,
+degradado_semqos-r1_20261204-142727,video,3.959,,3.184,1.018,,,,
+degradado_semqos-r1_20261204-142727,dados,3.774,,,,236,,,
+degradado_semqos-r1_20261204-142727,ping,,,,2.667,,121.519,203.359,
+degradado_semqos-r1_20261204-142727,cpu_vnf_fw,,,,,,,,0.022
+degradado_semqos-r1_20261204-142727,cpu_vnf_cls,,,,,,,,0.021
+degradado_semqos-r1_20261204-142727,cpu_vnf_tc,,,,,,,,0.021
+degradado_semqos-r1_20261204-142727,cpu_r1,,,,,,,,0.022
+degradado_semqos-r1_20261204-142727,cpu_r2,,,,,,,,0.022
+degradado_semqos-r1_20261204-142727,cpu_vm,,,,,,,,2.327
+degradado_semqos-r1_20261204-142727,cpu_vm_softirq,,,,,,,,0.971

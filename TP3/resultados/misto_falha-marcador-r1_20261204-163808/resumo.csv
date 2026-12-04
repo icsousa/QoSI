@@ -1,0 +1,12 @@
+execucao,fluxo,debito_mbps,atraso_ms,jitter_ms,perdas_pct,retransmissoes,rtt_medio_ms,rtt_max_ms,cpu_pct
+misto_falha-marcador-r1_20261204-163808,voip,0.068,11.406,0.615,0.0,,,,
+misto_falha-marcador-r1_20261204-163808,video,4.0,,0.083,0,,,,
+misto_falha-marcador-r1_20261204-163808,dados,5.526,,,,464,,,
+misto_falha-marcador-r1_20261204-163808,ping,,,,0.0,,21.823,25.38,
+misto_falha-marcador-r1_20261204-163808,cpu_vnf_fw,,,,,,,,1.458
+misto_falha-marcador-r1_20261204-163808,cpu_vnf_cls,,,,,,,,5.053
+misto_falha-marcador-r1_20261204-163808,cpu_vnf_tc,,,,,,,,1.874
+misto_falha-marcador-r1_20261204-163808,cpu_r1,,,,,,,,1.681
+misto_falha-marcador-r1_20261204-163808,cpu_r2,,,,,,,,1.355
+misto_falha-marcador-r1_20261204-163808,cpu_vm,,,,,,,,5.598
+misto_falha-marcador-r1_20261204-163808,cpu_vm_softirq,,,,,,,,1.638

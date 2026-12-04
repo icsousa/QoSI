@@ -1,0 +1,13 @@
+execucao,fluxo,debito_mbps,atraso_ms,jitter_ms,perdas_pct,retransmissoes,rtt_medio_ms,rtt_max_ms,cpu_pct
+ataque_semqos-r1_20261204-142610,voip,0.058,112.1,0.623,15.03,,,,
+ataque_semqos-r1_20261204-142610,video,0.983,,0.159,75.435,,,,
+ataque_semqos-r1_20261204-142610,dados,0.439,,,,166,,,
+ataque_semqos-r1_20261204-142610,intruso,4.45,,,100.0,,,,
+ataque_semqos-r1_20261204-142610,ping,,,,6.333,,122.471,137.594,
+ataque_semqos-r1_20261204-142610,cpu_vnf_fw,,,,,,,,0.022
+ataque_semqos-r1_20261204-142610,cpu_vnf_cls,,,,,,,,0.02
+ataque_semqos-r1_20261204-142610,cpu_vnf_tc,,,,,,,,0.021
+ataque_semqos-r1_20261204-142610,cpu_r1,,,,,,,,0.022
+ataque_semqos-r1_20261204-142610,cpu_r2,,,,,,,,0.02
+ataque_semqos-r1_20261204-142610,cpu_vm,,,,,,,,5.687
+ataque_semqos-r1_20261204-142610,cpu_vm_softirq,,,,,,,,3.886

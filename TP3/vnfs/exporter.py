@@ -113,7 +113,7 @@ RE_BACKLOG = re.compile(r'backlog (\S+) ')
 def tc(m):
     # O iproute2 5.15 (Ubuntu 22.04) só tem JSON fiável para "qdisc"; as classes
     # e os filtros lêem-se da saída em texto.
-    devs = [i for i in os.listdir('/sys/class/net') if i.endswith(('-out', '-in'))]
+    devs = [i for i in os.listdir('/sys/class/net') if i.endswith(('-out', '-in', '-core'))]
     for dev in devs:
         blocos = []
         for e in cmd_json(['tc', '-s', '-j', 'qdisc', 'show', 'dev', dev]) or []:

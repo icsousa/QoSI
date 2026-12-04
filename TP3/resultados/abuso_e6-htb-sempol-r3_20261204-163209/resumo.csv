@@ -1,0 +1,13 @@
+execucao,fluxo,debito_mbps,atraso_ms,jitter_ms,perdas_pct,retransmissoes,rtt_medio_ms,rtt_max_ms,cpu_pct
+abuso_e6-htb-sempol-r3_20261204-163209,voip,0.008,63.665,1.22,88.56,,,,
+abuso_e6-htb-sempol-r3_20261204-163209,video,4.0,,0.025,0,,,,
+abuso_e6-htb-sempol-r3_20261204-163209,dados,4.34,,,,515,,,
+abuso_e6-htb-sempol-r3_20261204-163209,abuso,1.18,,,81.0,,,,
+abuso_e6-htb-sempol-r3_20261204-163209,ping,,,,2.0,,22.471,27.444,
+abuso_e6-htb-sempol-r3_20261204-163209,cpu_vnf_fw,,,,,,,,0.916
+abuso_e6-htb-sempol-r3_20261204-163209,cpu_vnf_cls,,,,,,,,1.21
+abuso_e6-htb-sempol-r3_20261204-163209,cpu_vnf_tc,,,,,,,,1.226
+abuso_e6-htb-sempol-r3_20261204-163209,cpu_r1,,,,,,,,1.289
+abuso_e6-htb-sempol-r3_20261204-163209,cpu_r2,,,,,,,,0.813
+abuso_e6-htb-sempol-r3_20261204-163209,cpu_vm,,,,,,,,6.584
+abuso_e6-htb-sempol-r3_20261204-163209,cpu_vm_softirq,,,,,,,,3.6

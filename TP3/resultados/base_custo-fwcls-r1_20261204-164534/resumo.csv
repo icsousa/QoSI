@@ -1,0 +1,10 @@
+execucao,fluxo,debito_mbps,atraso_ms,jitter_ms,perdas_pct,retransmissoes,rtt_medio_ms,rtt_max_ms,cpu_pct
+base_custo-fwcls-r1_20261204-164534,voip,0.066,10.921,0.318,0.0,,,,
+base_custo-fwcls-r1_20261204-164534,ping,,,,0.0,,21.275,22.27,
+base_custo-fwcls-r1_20261204-164534,cpu_vnf_fw,,,,,,,,0.092
+base_custo-fwcls-r1_20261204-164534,cpu_vnf_cls,,,,,,,,0.091
+base_custo-fwcls-r1_20261204-164534,cpu_vnf_tc,,,,,,,,0.068
+base_custo-fwcls-r1_20261204-164534,cpu_r1,,,,,,,,0.067
+base_custo-fwcls-r1_20261204-164534,cpu_r2,,,,,,,,0.063
+base_custo-fwcls-r1_20261204-164534,cpu_vm,,,,,,,,1.096
+base_custo-fwcls-r1_20261204-164534,cpu_vm_softirq,,,,,,,,0.153

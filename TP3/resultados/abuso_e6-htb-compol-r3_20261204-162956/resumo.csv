@@ -1,0 +1,13 @@
+execucao,fluxo,debito_mbps,atraso_ms,jitter_ms,perdas_pct,retransmissoes,rtt_medio_ms,rtt_max_ms,cpu_pct
+abuso_e6-htb-compol-r3_20261204-162956,voip,0.004,10.317,0.244,93.82,,,,
+abuso_e6-htb-compol-r3_20261204-162956,video,4.0,,0.083,0,,,,
+abuso_e6-htb-compol-r3_20261204-162956,dados,4.696,,,,479,,,
+abuso_e6-htb-compol-r3_20261204-162956,abuso,0.849,,,87.0,,,,
+abuso_e6-htb-compol-r3_20261204-162956,ping,,,,0.0,,22.143,26.437,
+abuso_e6-htb-compol-r3_20261204-162956,cpu_vnf_fw,,,,,,,,0.876
+abuso_e6-htb-compol-r3_20261204-162956,cpu_vnf_cls,,,,,,,,1.178
+abuso_e6-htb-compol-r3_20261204-162956,cpu_vnf_tc,,,,,,,,1.134
+abuso_e6-htb-compol-r3_20261204-162956,cpu_r1,,,,,,,,1.074
+abuso_e6-htb-compol-r3_20261204-162956,cpu_r2,,,,,,,,0.782
+abuso_e6-htb-compol-r3_20261204-162956,cpu_vm,,,,,,,,5.558
+abuso_e6-htb-compol-r3_20261204-162956,cpu_vm_softirq,,,,,,,,2.976

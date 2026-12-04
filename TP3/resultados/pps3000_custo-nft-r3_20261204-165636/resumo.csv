@@ -1,0 +1,10 @@
+execucao,fluxo,debito_mbps,atraso_ms,jitter_ms,perdas_pct,retransmissoes,rtt_medio_ms,rtt_max_ms,cpu_pct
+pps3000_custo-nft-r3_20261204-165636,voip,1.023,10.243,0.065,0.0,,,,
+pps3000_custo-nft-r3_20261204-165636,ping,,,,0.0,,20.378,21.865,
+pps3000_custo-nft-r3_20261204-165636,cpu_vnf_fw,,,,,,,,0.071
+pps3000_custo-nft-r3_20261204-165636,cpu_vnf_cls,,,,,,,,0.079
+pps3000_custo-nft-r3_20261204-165636,cpu_vnf_tc,,,,,,,,0.066
+pps3000_custo-nft-r3_20261204-165636,cpu_r1,,,,,,,,0.065
+pps3000_custo-nft-r3_20261204-165636,cpu_r2,,,,,,,,0.065
+pps3000_custo-nft-r3_20261204-165636,cpu_vm,,,,,,,,5.531
+pps3000_custo-nft-r3_20261204-165636,cpu_vm_softirq,,,,,,,,3.336

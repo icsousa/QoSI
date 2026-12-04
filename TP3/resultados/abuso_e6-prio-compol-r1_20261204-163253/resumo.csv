@@ -1,0 +1,13 @@
+execucao,fluxo,debito_mbps,atraso_ms,jitter_ms,perdas_pct,retransmissoes,rtt_medio_ms,rtt_max_ms,cpu_pct
+abuso_e6-prio-compol-r1_20261204-163253,voip,0.005,10.806,0.408,93.21,,,,
+abuso_e6-prio-compol-r1_20261204-163253,video,4.0,,0.6,0,,,,
+abuso_e6-prio-compol-r1_20261204-163253,dados,4.688,,,,470,,,
+abuso_e6-prio-compol-r1_20261204-163253,abuso,0.849,,,87.0,,,,
+abuso_e6-prio-compol-r1_20261204-163253,ping,,,,0.0,,21.864,24.82,
+abuso_e6-prio-compol-r1_20261204-163253,cpu_vnf_fw,,,,,,,,0.879
+abuso_e6-prio-compol-r1_20261204-163253,cpu_vnf_cls,,,,,,,,1.087
+abuso_e6-prio-compol-r1_20261204-163253,cpu_vnf_tc,,,,,,,,1.167
+abuso_e6-prio-compol-r1_20261204-163253,cpu_r1,,,,,,,,1.083
+abuso_e6-prio-compol-r1_20261204-163253,cpu_r2,,,,,,,,0.789
+abuso_e6-prio-compol-r1_20261204-163253,cpu_vm,,,,,,,,5.838
+abuso_e6-prio-compol-r1_20261204-163253,cpu_vm_softirq,,,,,,,,3.212

@@ -2,7 +2,7 @@
  "uid": "qosi-vnfs",
  "title": "QoSI TP3 — cadeia de VNFs",
  "schemaVersion": 39,
- "version": 1,
+ "version": 2,
  "refresh": "5s",
  "time": {
   "from": "now-5m",
@@ -349,6 +349,82 @@
       "type": "prometheus",
       "uid": "prom"
      }
+    }
+   ]
+  },
+  {
+   "id": 10,
+   "type": "timeseries",
+   "title": "Routers: fila (backlog) no acesso e no núcleo",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prom"
+   },
+   "gridPos": {
+    "h": 8,
+    "w": 12,
+    "x": 12,
+    "y": 32
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "bytes"
+    },
+    "overrides": []
+   },
+   "options": {
+    "legend": {
+     "displayMode": "list",
+     "placement": "bottom"
+    }
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "prometheus",
+      "uid": "prom"
+     },
+     "expr": "qosi_tc_backlog_bytes{vnf=~\"r1|r2\",kind=~\"qdisc:.*\"}",
+     "legendFormat": "{{vnf}} {{dev}} {{kind}}"
+    }
+   ]
+  },
+  {
+   "id": 11,
+   "type": "timeseries",
+   "title": "Routers: descartes (netem do núcleo, tbf do acesso)",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prom"
+   },
+   "gridPos": {
+    "h": 8,
+    "w": 12,
+    "x": 0,
+    "y": 40
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "pps"
+    },
+    "overrides": []
+   },
+   "options": {
+    "legend": {
+     "displayMode": "list",
+     "placement": "bottom"
+    }
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "prometheus",
+      "uid": "prom"
+     },
+     "expr": "rate(qosi_tc_drops_total{vnf=~\"r1|r2\",kind=~\"qdisc:.*\"}[5s])",
+     "legendFormat": "{{vnf}} {{dev}} {{kind}}"
     }
    ]
   }

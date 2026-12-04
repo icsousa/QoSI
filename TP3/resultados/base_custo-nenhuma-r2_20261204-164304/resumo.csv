@@ -1,0 +1,10 @@
+execucao,fluxo,debito_mbps,atraso_ms,jitter_ms,perdas_pct,retransmissoes,rtt_medio_ms,rtt_max_ms,cpu_pct
+base_custo-nenhuma-r2_20261204-164304,voip,0.066,10.915,0.32,0.0,,,,
+base_custo-nenhuma-r2_20261204-164304,ping,,,,0.0,,21.199,23.802,
+base_custo-nenhuma-r2_20261204-164304,cpu_vnf_fw,,,,,,,,0.068
+base_custo-nenhuma-r2_20261204-164304,cpu_vnf_cls,,,,,,,,0.066
+base_custo-nenhuma-r2_20261204-164304,cpu_vnf_tc,,,,,,,,0.067
+base_custo-nenhuma-r2_20261204-164304,cpu_r1,,,,,,,,0.067
+base_custo-nenhuma-r2_20261204-164304,cpu_r2,,,,,,,,0.065
+base_custo-nenhuma-r2_20261204-164304,cpu_vm,,,,,,,,1.142
+base_custo-nenhuma-r2_20261204-164304,cpu_vm_softirq,,,,,,,,0.153

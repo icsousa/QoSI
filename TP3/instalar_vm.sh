@@ -16,7 +16,7 @@ echo ">> arquitetura: $(dpkg --print-architecture)"
 
 echo ">> dependências base"
 sudo apt-get update
-sudo apt-get install -y git ansible python3-venv
+sudo apt-get install -y git ansible python3-venv python3-matplotlib   # matplotlib: trafego/graficos.py
 
 echo ">> Containernet (Docker, Open vSwitch, Mininet)"
 [ -d "$CN" ] || git clone https://github.com/containernet/containernet.git "$CN"

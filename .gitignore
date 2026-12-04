@@ -17,3 +17,10 @@ venv/
 *.bbl
 *.blg
 *.vdi
+
+# TP3: o registo de cada execução das experiências entra (prova do que correu);
+# os outros *.log não (LaTeX e os voip_*.log binários do D-ITG, centenas de MB).
+!TP3/resultados/experiencias_*.log
+TP3/resultados/ensaio_rapido/
+TP3/resultados/descartado/
+TP3/resultados/incompletas/

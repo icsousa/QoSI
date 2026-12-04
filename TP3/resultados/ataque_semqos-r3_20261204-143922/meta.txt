@@ -1,0 +1,28 @@
+mistura=ataque
+etiqueta=semqos-r3
+duracao_s=60
+inicio=2026-12-04T14:39:22+00:00
+ditg=1
+--- vnf_tc tc-out (antes)
+qdisc tbf 800e: root refcnt 5 rate 10Mbit burst 4Kb lat 100ms 
+ Sent 536336431 bytes 395603 pkt (dropped 162834, overlimits 1204187 requeues 0) 
+ backlog 0b 0p requeues 0
+--- vnf_fw nftables (antes)
+--- vnf_cls nftables (antes)
+--- vnf_tc config
+sem QoS
+--- núcleo
+r1: delay 10ms rate 100Mbit
+r2: delay 10ms rate 100Mbit
+--- vnf_tc tc-out (depois)
+qdisc tbf 800e: root refcnt 5 rate 10Mbit burst 4Kb lat 100ms 
+ Sent 615424969 bytes 450965 pkt (dropped 243322, overlimits 1444818 requeues 0) 
+ backlog 0b 0p requeues 0
+class tbf 800e:1 parent 800e: 
+
+--- vnf_tc policiamento (depois)
+--- vnf_fw nftables (depois)
+--- vnf_cls nftables (depois)
+--- vnf_cls marcador (depois)
+{"rtp_ef": 0, "perfil_ef": 0, "nao_voz": 158122, "proc_ns": 48183021124}
+fim=2026-12-04T14:40:34+00:00

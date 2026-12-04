@@ -3,7 +3,7 @@
 TP3 QoSI — Topologia tipo ISP em Containernet.
 
   LAN clientes (s1) -> vnf_fw -> vnf_cls -> vnf_tc =[10 Mbit/s]=> r1 =[núcleo]=> r2 -> LAN servidores (s2)
-                         \\_________\\_________\\____ rede de gestão (s3) ____ vnf_mon
+                         \\_________\\_________\\___________________\\___________\\___ rede de gestão (s3) ___ vnf_mon
 
 Todos os nós são contentores Docker (imagem qosi/base). O repositório é montado
 em /tp3 dentro de cada contentor, para partilhar scripts e resultados.
@@ -44,6 +44,8 @@ GESTAO = {              # nome: IP na rede de gestão 10.0.100.0/24
     'vnf_fw':  '10.0.100.2',
     'vnf_cls': '10.0.100.3',
     'vnf_tc':  '10.0.100.4',
+    'r1':      '10.0.100.5',   # routers também monitorizados (fila e descartes do núcleo)
+    'r2':      '10.0.100.6',
     'vnf_mon': '10.0.100.10',
 }
 

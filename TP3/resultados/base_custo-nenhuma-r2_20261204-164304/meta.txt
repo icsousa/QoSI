@@ -1,0 +1,28 @@
+mistura=base
+etiqueta=custo-nenhuma-r2
+duracao_s=20
+inicio=2026-12-04T16:43:04+00:00
+ditg=1
+--- vnf_tc tc-out (antes)
+qdisc tbf 8013: root refcnt 5 rate 10Mbit burst 4Kb lat 100ms 
+ Sent 216798 bytes 1074 pkt (dropped 0, overlimits 0 requeues 0) 
+ backlog 0b 0p requeues 0
+--- vnf_fw nftables (antes)
+--- vnf_cls nftables (antes)
+--- vnf_tc config
+sem QoS
+--- núcleo
+r1: delay 10ms rate 100Mbit
+r2: delay 10ms rate 100Mbit
+--- vnf_tc tc-out (depois)
+qdisc tbf 8013: root refcnt 5 rate 10Mbit burst 4Kb lat 100ms 
+ Sent 432954 bytes 2145 pkt (dropped 0, overlimits 0 requeues 0) 
+ backlog 0b 0p requeues 0
+class tbf 8013:1 parent 8013: 
+
+--- vnf_tc policiamento (depois)
+--- vnf_fw nftables (depois)
+--- vnf_cls nftables (depois)
+--- vnf_cls marcador (depois)
+{"rtp_ef": 0, "perfil_ef": 595, "nao_voz": 4, "proc_ns": 579206178}
+fim=2026-12-04T16:43:31+00:00

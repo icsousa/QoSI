@@ -1,0 +1,12 @@
+execucao,fluxo,debito_mbps,atraso_ms,jitter_ms,perdas_pct,retransmissoes,rtt_medio_ms,rtt_max_ms,cpu_pct
+misto_e5-prio-r3_20261204-160316,voip,0.068,10.865,0.551,0.0,,,,
+misto_e5-prio-r3_20261204-160316,video,4.0,,0.615,0,,,,
+misto_e5-prio-r3_20261204-160316,dados,5.302,,,,863,,,
+misto_e5-prio-r3_20261204-160316,ping,,,,0.0,,21.744,31.234,
+misto_e5-prio-r3_20261204-160316,cpu_vnf_fw,,,,,,,,1.482
+misto_e5-prio-r3_20261204-160316,cpu_vnf_cls,,,,,,,,1.698
+misto_e5-prio-r3_20261204-160316,cpu_vnf_tc,,,,,,,,1.951
+misto_e5-prio-r3_20261204-160316,cpu_r1,,,,,,,,1.691
+misto_e5-prio-r3_20261204-160316,cpu_r2,,,,,,,,1.448
+misto_e5-prio-r3_20261204-160316,cpu_vm,,,,,,,,4.709
+misto_e5-prio-r3_20261204-160316,cpu_vm_softirq,,,,,,,,1.584

@@ -1,0 +1,71 @@
+mistura=pps
+etiqueta=custo-nft-r3
+duracao_s=20
+inicio=2026-12-04T16:58:06+00:00
+ditg=1
+pps=7000 tamanho=64
+--- vnf_tc tc-out (antes)
+qdisc tbf 8014: root refcnt 5 rate 10Mbit burst 4Kb lat 100ms 
+ Sent 96283532 bytes 908510 pkt (dropped 0, overlimits 0 requeues 0) 
+ backlog 0b 0p requeues 0
+--- vnf_fw nftables (antes)
+--- vnf_cls nftables (antes)
+table inet cls {
+	counter ef {
+		packets 906750 bytes 83421000
+	}
+
+	counter af41 {
+		packets 0 bytes 0
+	}
+
+	counter be {
+		packets 1760 bytes 143392
+	}
+
+	chain marcar {
+		type filter hook forward priority mangle; policy accept;
+		iifname != "cls-in" return
+		udp dport 10000-10099 meta length < 300 ip dscp set ef counter name "ef" accept
+		udp dport 5004 ip dscp set af41 counter name "af41" accept
+		ip dscp set cs0 counter name "be"
+	}
+}
+--- vnf_tc config
+sem QoS
+--- núcleo
+r1: delay 10ms rate 100Mbit
+r2: delay 10ms rate 100Mbit
+--- vnf_tc tc-out (depois)
+qdisc tbf 8014: root refcnt 5 rate 10Mbit burst 4Kb lat 100ms 
+ Sent 104780818 bytes 988684 pkt (dropped 0, overlimits 0 requeues 0) 
+ backlog 0b 0p requeues 0
+class tbf 8014:1 parent 8014: 
+
+--- vnf_tc policiamento (depois)
+--- vnf_fw nftables (depois)
+--- vnf_cls nftables (depois)
+table inet cls {
+	counter ef {
+		packets 986814 bytes 90786888
+	}
+
+	counter af41 {
+		packets 0 bytes 0
+	}
+
+	counter be {
+		packets 1870 bytes 152354
+	}
+
+	chain marcar {
+		type filter hook forward priority mangle; policy accept;
+		iifname != "cls-in" return
+		udp dport 10000-10099 meta length < 300 ip dscp set ef counter name "ef" accept
+		udp dport 5004 ip dscp set af41 counter name "af41" accept
+		ip dscp set cs0 counter name "be"
+	}
+}
+--- vnf_cls marcador (depois)
+{"rtp_ef": 0, "perfil_ef": 2827, "nao_voz": 12, "proc_ns": 2965407483}
+fim=2026-12-04T16:58:34+00:00

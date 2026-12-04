@@ -1,0 +1,12 @@
+execucao,fluxo,debito_mbps,atraso_ms,jitter_ms,perdas_pct,retransmissoes,rtt_medio_ms,rtt_max_ms,cpu_pct
+misto_semqos-r4_20261204-144302,voip,0.067,97.863,5.242,0.1,,,,
+misto_semqos-r4_20261204-144302,video,3.99,,2.372,0.241,,,,
+misto_semqos-r4_20261204-144302,dados,5.665,,,,515,,,
+misto_semqos-r4_20261204-144302,ping,,,,0.0,,108.036,122.748,
+misto_semqos-r4_20261204-144302,cpu_vnf_fw,,,,,,,,0.02
+misto_semqos-r4_20261204-144302,cpu_vnf_cls,,,,,,,,0.021
+misto_semqos-r4_20261204-144302,cpu_vnf_tc,,,,,,,,0.022
+misto_semqos-r4_20261204-144302,cpu_r1,,,,,,,,0.021
+misto_semqos-r4_20261204-144302,cpu_r2,,,,,,,,0.021
+misto_semqos-r4_20261204-144302,cpu_vm,,,,,,,,2.328
+misto_semqos-r4_20261204-144302,cpu_vm_softirq,,,,,,,,1.265

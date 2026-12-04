@@ -8,6 +8,10 @@ Uso: python3 trafego/resumo.py resultados/<pasta>
 
 Débito UDP = débito que chega ao recetor (enviado x (1 - perdas)); o
 bits_per_second do cliente iperf3 3.9 é a taxa enviada.
+
+CPU (cpu_inicio.txt / cpu_fim.txt): linhas cpu_<contentor> com a % de um
+núcleo gasta pelo contentor, cpu_vm com a ocupação da VM inteira (% do total)
+e cpu_vm_softirq com a parte em softirq, onde corre o encaminhamento e o tc.
 """
 import csv
 import json
@@ -16,7 +20,7 @@ import sys
 from pathlib import Path
 
 CAMPOS = ['execucao', 'fluxo', 'debito_mbps', 'atraso_ms', 'jitter_ms',
-          'perdas_pct', 'retransmissoes', 'rtt_medio_ms', 'rtt_max_ms']
+          'perdas_pct', 'retransmissoes', 'rtt_medio_ms', 'rtt_max_ms', 'cpu_pct']
 
 
 def iperf(path):
@@ -81,10 +85,40 @@ def ping(path):
             'perdas_pct': float(loss.group(1)) if loss else None}
 
 
+def ler_cpu(path):
+    try:
+        return {l.split()[0]: l.split()[1:] for l in path.read_text().splitlines() if l.strip()}
+    except OSError:
+        return None
+
+
+def cpu(d: Path):
+    """Linhas cpu_* a partir dos instantâneos do run_cenario.sh."""
+    a, b = ler_cpu(d / 'cpu_inicio.txt'), ler_cpu(d / 'cpu_fim.txt')
+    if not a or not b or 't' not in a or 't' not in b:
+        return []
+    dt = float(b['t'][0]) - float(a['t'][0])
+    linhas = []
+    for n in ('vnf_fw', 'vnf_cls', 'vnf_tc', 'r1', 'r2'):
+        try:
+            us = int(b[n][0]) - int(a[n][0])
+        except (KeyError, IndexError, ValueError):
+            continue
+        linhas.append({'fluxo': f'cpu_{n}', 'cpu_pct': us / 1e6 / dt * 100})
+    if 'vm' in a and 'vm' in b:
+        va, vb = [int(x) for x in a['vm']], [int(x) for x in b['vm']]
+        dif = [y - x for x, y in zip(va, vb)]       # user nice system idle iowait irq softirq
+        total = sum(dif) or 1
+        linhas.append({'fluxo': 'cpu_vm', 'cpu_pct': (total - dif[3] - dif[4]) / total * 100})
+        linhas.append({'fluxo': 'cpu_vm_softirq', 'cpu_pct': dif[6] / total * 100})
+    return linhas
+
+
 def resumir(d: Path):
     linhas = []
     fontes = [('voip', itgdec, 'voip_itgdec.txt'), ('voip', iperf, 'voip.json'),
               ('video', iperf, 'video.json'), ('dados', iperf, 'bulk.json'),
+              ('carga', iperf, 'carga.json'), ('abuso', iperf2_srv, 'abuso_srv.txt'),
               ('intruso', iperf2_srv, 'intruso_srv.txt'), ('ping', ping, 'ping.txt')]
     vistos = set()
     for fluxo, fn, nome in fontes:
@@ -99,6 +133,8 @@ def resumir(d: Path):
             r = {}
         linhas.append({'execucao': d.name, 'fluxo': fluxo,
                        **{k: (round(v, 3) if isinstance(v, float) else v) for k, v in r.items()}})
+    for r in cpu(d):
+        linhas.append({'execucao': d.name, 'fluxo': r['fluxo'], 'cpu_pct': round(r['cpu_pct'], 3)})
     return linhas
 
 

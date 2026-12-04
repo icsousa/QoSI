@@ -1,0 +1,11 @@
+execucao,fluxo,debito_mbps,atraso_ms,jitter_ms,perdas_pct,retransmissoes,rtt_medio_ms,rtt_max_ms,cpu_pct
+carga9_carga-semqos-r2_20261204-161011,voip,0.067,10.299,0.09,0.0,,,,
+carga9_carga-semqos-r2_20261204-161011,carga,9.0,,0.065,0,,,,
+carga9_carga-semqos-r2_20261204-161011,ping,,,,0.0,,20.426,21.257,
+carga9_carga-semqos-r2_20261204-161011,cpu_vnf_fw,,,,,,,,0.063
+carga9_carga-semqos-r2_20261204-161011,cpu_vnf_cls,,,,,,,,0.054
+carga9_carga-semqos-r2_20261204-161011,cpu_vnf_tc,,,,,,,,0.055
+carga9_carga-semqos-r2_20261204-161011,cpu_r1,,,,,,,,0.057
+carga9_carga-semqos-r2_20261204-161011,cpu_r2,,,,,,,,0.055
+carga9_carga-semqos-r2_20261204-161011,cpu_vm,,,,,,,,1.242
+carga9_carga-semqos-r2_20261204-161011,cpu_vm_softirq,,,,,,,,0.308

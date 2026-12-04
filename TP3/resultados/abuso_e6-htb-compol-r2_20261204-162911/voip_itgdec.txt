@@ -1,0 +1,39 @@
+|\-/|\-/|\-/|\-/|\-/|\-/|\-/|\-/|\-/|\-/|\-/|\-/|\-/|\-/|\-/|\-/|\-/|\-/|\-/|\-/|\-/|\-/|\-/|\-/|\-/|\ITGDec version 2.8.1 (r1023)
+Compile-time options: sctp dccp bursty multiport
+----------------------------------------------------------
+Flow number: 1
+From 10.0.1.11:49576
+To    10.0.2.11:10000
+----------------------------------------------------------
+Total time               =     29.963377 s
+Total packets            =           102
+Minimum delay            =      0.010073 s
+Maximum delay            =      0.040142 s
+Average delay            =      0.010644 s
+Average jitter           =      0.000588 s
+Delay standard deviation =      0.002948 s
+Bytes received           =         17544
+Average bitrate          =      4.684118 Kbit/s
+Average packet rate      =      3.404156 pkt/s
+Packets dropped          =          1385 (93.14 %)
+Average loss-burst size  =     14.278351 pkt
+----------------------------------------------------------
+
+__________________________________________________________
+****************  TOTAL RESULTS   ******************
+__________________________________________________________
+Number of flows          =             1
+Total time               =     29.963377 s
+Total packets            =           102
+Minimum delay            =      0.010073 s
+Maximum delay            =      0.040142 s
+Average delay            =      0.010644 s
+Average jitter           =      0.000588 s
+Delay standard deviation =      0.002948 s
+Bytes received           =         17544
+Average bitrate          =      4.684118 Kbit/s
+Average packet rate      =      3.404156 pkt/s
+Packets dropped          =          1385 (93.14 %)
+Average loss-burst size  =     14.278351 pkt
+Error lines              =             0
+----------------------------------------------------------

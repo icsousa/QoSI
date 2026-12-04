@@ -1,0 +1,10 @@
+execucao,fluxo,debito_mbps,atraso_ms,jitter_ms,perdas_pct,retransmissoes,rtt_medio_ms,rtt_max_ms,cpu_pct
+base_custo-fwcls-scapy-r1_20261204-164705,voip,0.067,12.055,0.415,0.0,,,,
+base_custo-fwcls-scapy-r1_20261204-164705,ping,,,,0.0,,21.095,22.174,
+base_custo-fwcls-scapy-r1_20261204-164705,cpu_vnf_fw,,,,,,,,0.09
+base_custo-fwcls-scapy-r1_20261204-164705,cpu_vnf_cls,,,,,,,,4.985
+base_custo-fwcls-scapy-r1_20261204-164705,cpu_vnf_tc,,,,,,,,0.067
+base_custo-fwcls-scapy-r1_20261204-164705,cpu_r1,,,,,,,,0.067
+base_custo-fwcls-scapy-r1_20261204-164705,cpu_r2,,,,,,,,0.065
+base_custo-fwcls-scapy-r1_20261204-164705,cpu_vm,,,,,,,,2.46
+base_custo-fwcls-scapy-r1_20261204-164705,cpu_vm_softirq,,,,,,,,0.388

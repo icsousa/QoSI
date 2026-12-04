@@ -1,0 +1,128 @@
+mistura=ataque
+etiqueta=semfw-r1
+duracao_s=60
+inicio=2026-12-04T15:43:24+00:00
+ditg=1
+--- vnf_tc tc-out (antes)
+qdisc htb 1: root refcnt 5 r2q 10 default 0x30 direct_packets_stat 0 direct_qlen 1000
+ Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) 
+ backlog 0b 0p requeues 0
+qdisc fq_codel 30: parent 1:30 limit 10240p flows 1024 quantum 1514 target 5ms interval 100ms memory_limit 32Mb ecn drop_batch 64 
+ Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) 
+ backlog 0b 0p requeues 0
+  maxpacket 0 drop_overlimit 0 new_flow_count 0 ecn_mark 0
+  new_flows_len 0 old_flows_len 0
+qdisc pfifo 10: parent 1:10 limit 50p
+ Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) 
+ backlog 0b 0p requeues 0
+qdisc pfifo 20: parent 1:20 limit 100p
+ Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) 
+ backlog 0b 0p requeues 0
+--- vnf_fw nftables (antes)
+--- vnf_cls nftables (antes)
+table inet cls {
+	counter ef {
+		packets 0 bytes 0
+	}
+
+	counter af41 {
+		packets 0 bytes 0
+	}
+
+	counter be {
+		packets 0 bytes 0
+	}
+
+	chain marcar {
+		type filter hook forward priority mangle; policy accept;
+		iifname != "cls-in" return
+		udp dport 10000-10099 meta length < 300 ip dscp set ef counter name "ef" accept
+		udp dport 5004 ip dscp set af41 counter name "af41" accept
+		ip dscp set cs0 counter name "be"
+	}
+}
+--- vnf_tc config
+modo=htb total=9.5 ef_rate=1 ef_burst=10k policiamento=1 video=5/9/p1 be=2/9.5/p2
+--- núcleo
+r1: delay 10ms rate 100Mbit
+r2: delay 10ms rate 100Mbit
+--- vnf_tc tc-out (depois)
+qdisc htb 1: root refcnt 5 r2q 10 default 0x30 direct_packets_stat 0 direct_qlen 1000
+ Sent 80621964 bytes 58521 pkt (dropped 99487, overlimits 32806 requeues 0) 
+ backlog 0b 0p requeues 0
+qdisc fq_codel 30: parent 1:30 limit 10240p flows 1024 quantum 1514 target 5ms interval 100ms memory_limit 32Mb ecn drop_batch 64 
+ Sent 49028440 bytes 32755 pkt (dropped 99487, overlimits 0 requeues 0) 
+ backlog 0b 0p requeues 0
+  maxpacket 1514 drop_overlimit 14016 new_flow_count 2677 ecn_mark 0
+  new_flows_len 0 old_flows_len 1
+qdisc pfifo 10: parent 1:10 limit 50p
+ Sent 635152 bytes 2968 pkt (dropped 0, overlimits 0 requeues 0) 
+ backlog 0b 0p requeues 0
+qdisc pfifo 20: parent 1:20 limit 100p
+ Sent 30958372 bytes 22798 pkt (dropped 0, overlimits 0 requeues 0) 
+ backlog 0b 0p requeues 0
+class htb 1:1 root rate 9500Kbit ceil 9500Kbit burst 1600b cburst 1600b 
+ Sent 80621964 bytes 58521 pkt (dropped 0, overlimits 21335 requeues 0) 
+ backlog 0b 0p requeues 0
+ lended: 21413 borrowed: 0 giants: 0
+ tokens: -17535 ctokens: -17535
+
+class htb 1:10 parent 1:1 leaf 10: prio 0 rate 1Mbit ceil 1500Kbit burst 1600b cburst 1600b 
+ Sent 635152 bytes 2968 pkt (dropped 0, overlimits 0 requeues 0) 
+ backlog 0b 0p requeues 0
+ lended: 2968 borrowed: 0 giants: 0
+ tokens: 173250 ctokens: 115500
+
+class htb 1:20 parent 1:1 leaf 20: prio 1 rate 5Mbit ceil 9Mbit burst 1600b cburst 1600b 
+ Sent 30958372 bytes 22798 pkt (dropped 0, overlimits 40 requeues 0) 
+ backlog 0b 0p requeues 0
+ lended: 22788 borrowed: 10 giants: 0
+ tokens: 2001 ctokens: 3361
+
+class htb 1:30 parent 1:1 leaf 30: prio 2 rate 2Mbit ceil 9500Kbit burst 1600b cburst 1600b 
+ Sent 49028440 bytes 32755 pkt (dropped 172, overlimits 11431 requeues 0) 
+ backlog 0b 0p requeues 0
+ lended: 11352 borrowed: 21403 giants: 0
+ tokens: -14916 ctokens: -17535
+
+class fq_codel 30:71 parent 30: 
+ (dropped 0, overlimits 0 requeues 0) 
+ backlog 0b 0p requeues 0
+  deficit -1004 count 26418 lastcount 525 ldelay 3.11s
+--- vnf_tc policiamento (depois)
+filter parent ffff: protocol ip pref 1 u32 chain 0 
+filter parent ffff: protocol ip pref 1 u32 chain 0 fh 800: ht divisor 1 
+filter parent ffff: protocol ip pref 1 u32 chain 0 fh 800::800 order 2048 key ht 800 bkt 0 terminal flowid ??? not_in_hw 
+  match 00b80000/00fc0000 at 0
+	action order 1:  police 0x2 rate 1Mbit burst 10Kb mtu 2Kb action drop overhead 0b 
+	ref 1 bind 1  installed 74 sec used 6 sec firstused 66 sec
+	Action statistics:
+	Sent 593600 bytes 2968 pkt (dropped 0, overlimits 0 requeues 0) 
+	backlog 0b 0p requeues 0
+
+--- vnf_fw nftables (depois)
+--- vnf_cls nftables (depois)
+table inet cls {
+	counter ef {
+		packets 2968 bytes 593600
+	}
+
+	counter af41 {
+		packets 22798 bytes 30639200
+	}
+
+	counter be {
+		packets 132241 bytes 197603104
+	}
+
+	chain marcar {
+		type filter hook forward priority mangle; policy accept;
+		iifname != "cls-in" return
+		udp dport 10000-10099 meta length < 300 ip dscp set ef counter name "ef" accept
+		udp dport 5004 ip dscp set af41 counter name "af41" accept
+		ip dscp set cs0 counter name "be"
+	}
+}
+--- vnf_cls marcador (depois)
+{"rtp_ef": 0, "perfil_ef": 0, "nao_voz": 158122, "proc_ns": 48183021124}
+fim=2026-12-04T15:44:35+00:00

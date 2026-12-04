@@ -7,7 +7,8 @@
 #
 # Modos e parâmetros por variáveis de ambiente (passar com sudo -E ou antes do sudo):
 #   CLS_MODO=nft|scapy      TC_MODO=htb|prio
-#   TOTAL EF_RATE EF_BURST EF_CEIL VIDEO_RATE VIDEO_CEIL BE_RATE BE_CEIL   (ver vnfs/tc/start.sh)
+#   TOTAL EF_RATE EF_BURST EF_CEIL EF_POLICE VIDEO_RATE VIDEO_CEIL VIDEO_PRIO
+#   BE_RATE BE_CEIL BE_PRIO                                 (ver vnfs/tc/start.sh)
 #
 # Exemplos:
 #   sudo ./vnfs/cadeia.sh up                            # cadeia completa (E2)
@@ -23,8 +24,10 @@ TODAS=(fw cls tc mon)
 
 docker inspect mn.vnf_fw >/dev/null 2>&1 || { echo "A topologia não está a correr (topologia.py)"; exit 1; }
 
+SONDAS=(vnf_fw vnf_cls vnf_tc r1 r2)    # contentores com exporter (vnfs/exporter.py)
+
 ENV_TC=()
-for v in TOTAL EF_RATE EF_BURST EF_CEIL VIDEO_RATE VIDEO_CEIL BE_RATE BE_CEIL ACCESS_BW; do
+for v in TOTAL EF_RATE EF_BURST EF_CEIL EF_POLICE VIDEO_RATE VIDEO_CEIL VIDEO_PRIO BE_RATE BE_CEIL BE_PRIO ACCESS_BW; do
   [ -n "${!v:-}" ] && ENV_TC+=(-e "$v=${!v}")
 done
 
@@ -40,6 +43,9 @@ case "$ACAO" in
       case $v in
         cls) run cls start.sh "${CLS_MODO:-nft}" ;;
         tc)  run tc  start.sh "${TC_MODO:-htb}" ;;
+        mon) # os routers não são VNFs: só levam a sonda, arrancada com a vnf_mon
+             for r in r1 r2; do docker exec "mn.$r" bash -c '. /tp3/vnfs/comum.sh; iniciar_exporter'; done
+             run mon start.sh ;;
         *)   run "$v" start.sh ;;
       esac
     done ;;
@@ -49,7 +55,7 @@ case "$ACAO" in
       run "$v" stop.sh
     done
     if [ ${#VNFS[@]} -eq ${#TODAS[@]} ]; then   # tudo em baixo: pára também as sondas
-      for v in fw cls tc; do docker exec "mn.vnf_$v" bash -c '. /tp3/vnfs/comum.sh; parar_exporter'; done
+      for n in "${SONDAS[@]}"; do docker exec "mn.$n" bash -c '. /tp3/vnfs/comum.sh; parar_exporter'; done
     fi ;;
   estado)
     echo "=== vnf_fw";  docker exec mn.vnf_fw  nft list table inet fw  2>/dev/null || echo "(sem regras)"
@@ -57,8 +63,8 @@ case "$ACAO" in
     docker exec mn.vnf_cls pgrep -af marcador.py || true
     echo "=== vnf_tc";  docker exec mn.vnf_tc bash -c 'cat /tmp/vnf_tc.conf 2>/dev/null; tc -s qdisc show dev tc-out; tc -s class show dev tc-out; tc -s filter show dev tc-in ingress'
     echo "=== sondas"
-    for v in fw cls tc; do
-      printf '  vnf_%-4s ' "$v"; docker exec "mn.vnf_$v" pgrep -f vnfs/exporter.py >/dev/null && echo ativa || echo parada
+    for n in "${SONDAS[@]}"; do
+      printf '  %-8s ' "$n"; docker exec "mn.$n" pgrep -f vnfs/exporter.py >/dev/null && echo ativa || echo parada
     done
     echo "=== vnf_mon"
     docker exec mn.vnf_mon curl -sf localhost:9090/api/v1/targets 2>/dev/null \

@@ -1,0 +1,13 @@
+execucao,fluxo,debito_mbps,atraso_ms,jitter_ms,perdas_pct,retransmissoes,rtt_medio_ms,rtt_max_ms,cpu_pct
+ataque_comqos-r4_20261204-150851,voip,0.068,10.2,0.085,0.0,,,,
+ataque_comqos-r4_20261204-150851,video,4.0,,0.082,0,,,,
+ataque_comqos-r4_20261204-150851,dados,5.297,,,,830,,,
+ataque_comqos-r4_20261204-150851,intruso,0.0,,,100.0,,,,
+ataque_comqos-r4_20261204-150851,ping,,,,0.0,,21.803,25.607,
+ataque_comqos-r4_20261204-150851,cpu_vnf_fw,,,,,,,,1.134
+ataque_comqos-r4_20261204-150851,cpu_vnf_cls,,,,,,,,1.31
+ataque_comqos-r4_20261204-150851,cpu_vnf_tc,,,,,,,,1.482
+ataque_comqos-r4_20261204-150851,cpu_r1,,,,,,,,1.417
+ataque_comqos-r4_20261204-150851,cpu_r2,,,,,,,,1.059
+ataque_comqos-r4_20261204-150851,cpu_vm,,,,,,,,14.2
+ataque_comqos-r4_20261204-150851,cpu_vm_softirq,,,,,,,,4.059

@@ -1,0 +1,12 @@
+execucao,fluxo,debito_mbps,atraso_ms,jitter_ms,perdas_pct,retransmissoes,rtt_medio_ms,rtt_max_ms,cpu_pct
+misto_e5-htb-v2b6-iguais-r1_20261204-155705,voip,0.068,10.256,0.1,0.0,,,,
+misto_e5-htb-v2b6-iguais-r1_20261204-155705,video,2.629,,1.661,34.272,,,,
+misto_e5-htb-v2b6-iguais-r1_20261204-155705,dados,6.587,,,,717,,,
+misto_e5-htb-v2b6-iguais-r1_20261204-155705,ping,,,,0.0,,21.448,25.438,
+misto_e5-htb-v2b6-iguais-r1_20261204-155705,cpu_vnf_fw,,,,,,,,1.373
+misto_e5-htb-v2b6-iguais-r1_20261204-155705,cpu_vnf_cls,,,,,,,,1.898
+misto_e5-htb-v2b6-iguais-r1_20261204-155705,cpu_vnf_tc,,,,,,,,1.991
+misto_e5-htb-v2b6-iguais-r1_20261204-155705,cpu_r1,,,,,,,,1.787
+misto_e5-htb-v2b6-iguais-r1_20261204-155705,cpu_r2,,,,,,,,1.51
+misto_e5-htb-v2b6-iguais-r1_20261204-155705,cpu_vm,,,,,,,,4.931
+misto_e5-htb-v2b6-iguais-r1_20261204-155705,cpu_vm_softirq,,,,,,,,1.759

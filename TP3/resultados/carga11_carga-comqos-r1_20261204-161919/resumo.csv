@@ -1,0 +1,11 @@
+execucao,fluxo,debito_mbps,atraso_ms,jitter_ms,perdas_pct,retransmissoes,rtt_medio_ms,rtt_max_ms,cpu_pct
+carga11_carga-comqos-r1_20261204-161919,voip,0.067,10.245,0.086,0.0,,,,
+carga11_carga-comqos-r1_20261204-161919,carga,9.163,,0.41,16.699,,,,
+carga11_carga-comqos-r1_20261204-161919,ping,,,,0.0,,21.031,22.614,
+carga11_carga-comqos-r1_20261204-161919,cpu_vnf_fw,,,,,,,,1.577
+carga11_carga-comqos-r1_20261204-161919,cpu_vnf_cls,,,,,,,,1.832
+carga11_carga-comqos-r1_20261204-161919,cpu_vnf_tc,,,,,,,,1.973
+carga11_carga-comqos-r1_20261204-161919,cpu_r1,,,,,,,,1.579
+carga11_carga-comqos-r1_20261204-161919,cpu_r2,,,,,,,,1.501
+carga11_carga-comqos-r1_20261204-161919,cpu_vm,,,,,,,,5.009
+carga11_carga-comqos-r1_20261204-161919,cpu_vm_softirq,,,,,,,,1.704

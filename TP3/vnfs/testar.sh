@@ -59,6 +59,10 @@ testar_fw() {
   local rec; rec=$(dx srv_bulk "grep -c 'sec' /tmp/iperf2_5202.txt" || true)
   verifica "UDP 20 Mbit/s do intruso não chega ao servidor" "$([ "${rec:-0}" -eq 0 ] && echo 0 || echo 1)"
 
+  dx h_voip "ping -c 2 -W 1 10.0.1.1" >/dev/null;                 verifica "h_voip ping ao gateway (vnf_fw) passa" $?
+  dx h_intruso "curl -s -m 2 http://10.0.100.2:9101/metrics" >/dev/null 2>&1
+  verifica "h_intruso não chega à sonda da vnf_fw (cadeia input)" $((! $?))
+
   local scan; scan=$(dx h_intruso "nmap -Pn -sT -p 20-30 --max-retries 1 $SRV_VOIP" 2>/dev/null)
   echo "$scan" | grep -q "filtered" && ! echo "$scan" | grep -qE "^[0-9]+/tcp +(open|closed)"
   verifica "varrimento de portas: todas 'filtered'" $?
@@ -133,18 +137,20 @@ testar_tc() {
 testar_mon() {
   echo "### vnf_mon — Prometheus + Grafana"
   "$CADEIA" down >/dev/null
+  "$CADEIA" up mon || { verifica "vnf_mon arranca" 1; return; }      # arranca também as sondas de r1 e r2
   for v in fw cls tc; do dx "vnf_$v" ". /tp3/vnfs/comum.sh; iniciar_exporter" >/dev/null; done
-  "$CADEIA" up mon || { verifica "vnf_mon arranca" 1; return; }
   local up=0
   for _ in $(seq 1 15); do     # o Prometheus marca os alvos como "unknown" até à 1.ª recolha
     sleep 1
     up=$(dx vnf_mon "curl -sf localhost:9090/api/v1/targets" | python3 -c 'import json,sys; print(sum(t["health"]=="up" for t in json.load(sys.stdin)["data"]["activeTargets"]))')
-    [ "$up" = 3 ] && break
+    [ "$up" = 5 ] && break
   done
-  echo "  alvos 'up' no Prometheus: $up/3"; verifica "Prometheus recolhe as 3 sondas" "$([ "$up" = 3 ] && echo 0 || echo 1)"
+  echo "  alvos 'up' no Prometheus: $up/5"; verifica "Prometheus recolhe as 5 sondas (3 VNFs + r1 + r2)" "$([ "$up" = 5 ] && echo 0 || echo 1)"
   local n
   n=$(dx vnf_mon "curl -sf 'localhost:9090/api/v1/query?query=qosi_cpu_seconds_total'" | python3 -c 'import json,sys; print(len(json.load(sys.stdin)["data"]["result"]))')
-  verifica "métrica de CPU disponível para as 3 VNFs ($n)" "$([ "$n" = 3 ] && echo 0 || echo 1)"
+  verifica "métrica de CPU disponível para as 5 sondas ($n)" "$([ "$n" = 5 ] && echo 0 || echo 1)"
+  n=$(dx vnf_mon "curl -sf 'localhost:9090/api/v1/query?query=qosi_tc_packets_total%7Bdev%3D%22r1-core%22%7D'" | python3 -c 'import json,sys; print(len(json.load(sys.stdin)["data"]["result"]))')
+  verifica "fila do núcleo (r1-core) monitorizada ($n séries)" "$([ "$n" -ge 1 ] && echo 0 || echo 1)"
   dx vnf_mon "curl -sf localhost:3000/api/search?query=QoSI" | grep -q qosi-vnfs
   verifica "Grafana com o dashboard 'QoSI TP3' provisionado" $?
 }

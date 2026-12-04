@@ -1,0 +1,10 @@
+execucao,fluxo,debito_mbps,atraso_ms,jitter_ms,perdas_pct,retransmissoes,rtt_medio_ms,rtt_max_ms,cpu_pct
+pps7000_custo-scapy-r3_20261204-170709,voip,2.003,217.633,0.036,1.94,,,,
+pps7000_custo-scapy-r3_20261204-170709,ping,,,,0.0,,20.084,21.027,
+pps7000_custo-scapy-r3_20261204-170709,cpu_vnf_fw,,,,,,,,0.065
+pps7000_custo-scapy-r3_20261204-170709,cpu_vnf_cls,,,,,,,,94.116
+pps7000_custo-scapy-r3_20261204-170709,cpu_vnf_tc,,,,,,,,0.067
+pps7000_custo-scapy-r3_20261204-170709,cpu_r1,,,,,,,,0.066
+pps7000_custo-scapy-r3_20261204-170709,cpu_r2,,,,,,,,0.064
+pps7000_custo-scapy-r3_20261204-170709,cpu_vm,,,,,,,,29.939
+pps7000_custo-scapy-r3_20261204-170709,cpu_vm_softirq,,,,,,,,6.6

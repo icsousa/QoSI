@@ -1,0 +1,39 @@
+|\-/|\-/|\-/|\-/|\-/|\-/|\-/|\-/|\-/|\-/|\-/|\-/|\-/|\-/|\-/|\-/|\-/|\-/|\-/|\-/|\-/|\-/|\-/|\-/|\-/|\-/|\-/|\-/|\-/|\-/|\-/|\-/|\-/|\-/|\-/|\-/|\-/|\-/|\-/|\-/|\-/|\-/|\-/|\-/ITGDec version 2.8.1 (r1023)
+Compile-time options: sctp dccp bursty multiport
+----------------------------------------------------------
+Flow number: 1
+From 10.0.1.11:45341
+To    10.0.2.11:10000
+----------------------------------------------------------
+Total time               =     29.909201 s
+Total packets            =           176
+Minimum delay            =      0.016278 s
+Maximum delay            =      0.066711 s
+Average delay            =      0.063423 s
+Average jitter           =      0.001405 s
+Delay standard deviation =      0.004508 s
+Bytes received           =         30272
+Average bitrate          =      8.097040 Kbit/s
+Average packet rate      =      5.884477 pkt/s
+Packets dropped          =          1311 (88.16 %)
+Average loss-burst size  =      7.993902 pkt
+----------------------------------------------------------
+
+__________________________________________________________
+****************  TOTAL RESULTS   ******************
+__________________________________________________________
+Number of flows          =             1
+Total time               =     29.909201 s
+Total packets            =           176
+Minimum delay            =      0.016278 s
+Maximum delay            =      0.066711 s
+Average delay            =      0.063423 s
+Average jitter           =      0.001405 s
+Delay standard deviation =      0.004508 s
+Bytes received           =         30272
+Average bitrate          =      8.097040 Kbit/s
+Average packet rate      =      5.884477 pkt/s
+Packets dropped          =          1311 (88.16 %)
+Average loss-burst size  =      7.993902 pkt
+Error lines              =             0
+----------------------------------------------------------

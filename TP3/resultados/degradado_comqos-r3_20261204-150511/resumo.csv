@@ -1,0 +1,12 @@
+execucao,fluxo,debito_mbps,atraso_ms,jitter_ms,perdas_pct,retransmissoes,rtt_medio_ms,rtt_max_ms,cpu_pct
+degradado_comqos-r3_20261204-150511,voip,0.067,61.688,6.893,0.75,,,,
+degradado_comqos-r3_20261204-150511,video,3.96,,4.147,1.0,,,,
+degradado_comqos-r3_20261204-150511,dados,3.569,,,,250,,,
+degradado_comqos-r3_20261204-150511,ping,,,,2.333,,117.541,144.972,
+degradado_comqos-r3_20261204-150511,cpu_vnf_fw,,,,,,,,1.456
+degradado_comqos-r3_20261204-150511,cpu_vnf_cls,,,,,,,,1.823
+degradado_comqos-r3_20261204-150511,cpu_vnf_tc,,,,,,,,1.875
+degradado_comqos-r3_20261204-150511,cpu_r1,,,,,,,,1.798
+degradado_comqos-r3_20261204-150511,cpu_r2,,,,,,,,1.346
+degradado_comqos-r3_20261204-150511,cpu_vm,,,,,,,,4.904
+degradado_comqos-r3_20261204-150511,cpu_vm_softirq,,,,,,,,1.401
