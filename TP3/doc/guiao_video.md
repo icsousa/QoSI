@@ -8,21 +8,19 @@ Cada parte tem um orador (A, B ou C): distribuam como quiserem. Os tempos de esp
 
 ## Antes de gravar
 
-1. Na VM, num terminal (terminal 1), a topologia a correr:
-   ```bash
-   source ~/containernet/venv/bin/activate
-   sudo -E env PATH=$PATH python3 topologia.py
-   ```
+1. Na VM, a topologia a correr a partir de `~/QoSI_limpo/TP3` (ver `doc/como_gravar_video.md`, passo 1).
 2. No Mac, outro terminal (terminal 2) com SSH para a VM e o túnel para o Grafana:
    ```bash
    ssh -L 3000:localhost:3000 qosi        # ou: ssh -p 2222 -L 3000:localhost:3000 <utilizador>@localhost
-   cd ~/QoSI/TP3
+   cd ~/QoSI_limpo/TP3
    ```
 3. Cadeia em baixo, para a mostrar a subir: `sudo ./vnfs/cadeia.sh down`.
 4. Browser em `http://localhost:3000` (só abre depois do passo 3 da Parte 2, quando a `vnf_mon` arranca).
 5. Letra grande no terminal (Cmd +), browser em ecrã inteiro, notificações desligadas.
 6. Ter abertos os gráficos de `resultados/graficos/` e a Figura 1 do relatório (topologia).
-7. Usar a etiqueta `demo` nas execuções ao vivo: as pastas `misto_demo_*` não entram nos agregados.
+7. Usar etiquetas `demo-*` nas execuções ao vivo, uma diferente por execução (com a mesma etiqueta, a segunda é saltada como "já feita"). As pastas `*_demo-*` não entram nos agregados.
+
+Passo a passo dos comandos, com o que esperar e o que fazer se algo falhar: `doc/como_gravar_video.md`.
 
 ---
 
@@ -72,20 +70,20 @@ No fim: `sudo ./vnfs/cadeia.sh up` (o teste desliga a cadeia).
 1. Sem QoS (a monitorização fica ligada, só as três VNFs do caminho param):
    ```bash
    sudo ./vnfs/cadeia.sh down fw cls tc
-   sudo ./trafego/run_cenario.sh misto demo 40
+   sudo ./trafego/run_cenario.sh misto demo-semqos 40
    ```
    **Ecrã:** Grafana durante a execução (painel "Fila (backlog) na vnf_tc": é a fila única do tbf); no fim, o resumo no terminal, onde aparece o `atraso_ms` do VoIP (o atraso vem do D-ITG, não está no Grafana).
    > "Sem QoS, as VNFs só encaminham. O VoIP, o vídeo e quatro fluxos TCP disputam os 10 Mbit/s numa única fila, que se vê aqui a encher: no resumo, o atraso do VoIP sobe para perto de 100 ms."
 2. Com QoS:
    ```bash
    sudo ./vnfs/cadeia.sh up
-   sudo ./trafego/run_cenario.sh misto demo 40
+   sudo ./trafego/run_cenario.sh misto demo-comqos 40
    ```
    **Ecrã:** painéis "Débito à saída da vnf_tc por classe" e "Fila (backlog) na vnf_tc"; no fim, o `atraso_ms` no resumo do terminal.
    > "Com a cadeia ativa, cada classe recebe o que lhe cabe: o vídeo mantém os 4 Mbit/s, o best effort fica com o resto e o VoIP volta aos 10 ms do núcleo. A fila forma-se na vnf_tc, e o Grafana mostra-o em tempo real, porque o Prometheus recolhe as sondas de cada VNF e dos routers a cada segundo."
 3. Ataque (opcional se o tempo apertar):
    ```bash
-   sudo ./trafego/run_cenario.sh ataque demo 30
+   sudo ./trafego/run_cenario.sh ataque demo-ataque 30
    ```
    **Ecrã:** painel "vnf_fw: pacotes por regra" (a série `bloqueado` a subir).
    > "O intruso envia 20 Mbit/s e faz um varrimento de portas: tudo é descartado na primeira VNF, e as outras classes nem dão por ele."
@@ -114,5 +112,5 @@ No fim: `sudo ./vnfs/cadeia.sh up` (o teste desliga a cadeia).
 
 ## Depois de gravar
 
-- Apagar as pastas da demonstração: `sudo rm -rf resultados/*_demo_*`.
+- Apagar as pastas da demonstração: `sudo rm -rf resultados/*_demo-*`.
 - Pôr o link no relatório e recompilar (`cd doc && latexmk -pdf relatorio.tex`).

@@ -78,6 +78,8 @@ Cada teste desliga a cadeia, ativa só a VNF em teste, gera tráfego controlado 
 
 Os parsers dos resultados (`trafego/resumo.py`) e o intervalo de confiança (`trafego/agregar.py`) têm um autoteste com saídas reais das ferramentas: `python3 trafego/teste_resumo.py`.
 
+As pastas em `resultados/` são criadas como root. O `experiencias.sh` devolve-as ao utilizador no fim; as de execuções soltas do `run_cenario.sh` têm de ser apagadas ou processadas com `sudo`.
+
 ## Experiências (fases 3 e 4)
 
 Tudo de uma vez, com a topologia a correr (≈ 2 h 15; põe a cadeia no estado certo antes de cada experiência):

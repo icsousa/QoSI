@@ -20,23 +20,9 @@ Estado a 04/12/2026: experiências todas corridas e validadas, resultados e grá
 ## 3. Revisão do relatório pelo grupo
 
 - [ ] Ler `doc/relatorio.pdf` do princípio ao fim. Números e figuras já foram conferidos com `resultados/agregado_*.csv`.
-- [ ] Confirmar que a tabela das metas e o texto do E1 dizem o que o grupo quer defender: sem QoS, o `misto` ainda cumpre as metas à justa (97,6 ms < 150 ms); a diferença decisiva está no ataque e na margem de atraso.
+- [ ] Confirmar que a tabela das metas e o texto do E1 dizem o que queremos defender: sem QoS, o `misto` ainda cumpre as metas à justa (97,6 ms < 150 ms); a diferença decisiva está no ataque e na margem de atraso.
 - [ ] Limite: 10 a 15 páginas (está em 14; o link do vídeo não muda isto).
 
-## 4. Repositório
-
-- [ ] Decidir o que fica de fora do repositório: `Changed.md` (notas internas) e `doc/relatorio.pdf`.
-- [x] Renomear os commits antigos (feito a 04/12).
-- [x] Commit de tudo o que estava por submeter (`5e5d84f`): código, `trafego/experiencias.sh`, `graficos.py`, `teste_resumo.py`, `resultados/` (~25 MB, sem os registos binários do D-ITG, já excluídos pelo `.gitignore`), relatório, guião, `CONTRIBUICOES.md` e este ficheiro.
-- [x] Push do histórico reescrito para o GitHub (04/12).
-- [ ] Avisar o grupo: quem tiver cópia local tem de guardar o que tiver por submeter e fazer `git fetch && git reset --hard origin/main` (ou voltar a clonar). Um `git pull` com a cópia antiga traz de volta os commits com os nomes antigos.
-- [ ] Confirmar que o docente tem acesso a `https://github.com/icsousa/QoSI` (público ou convidado).
-- [ ] Opcional, mas boa prova de reprodutibilidade: clonar o repositório limpo na VM e correr `sudo ./vnfs/testar.sh todas`.
-
-## 5. Entrega
+## 4. Entrega
 
 - [ ] Confirmar o formato da submissão (plataforma, PDF e/ou links) e submeter até 17/12: relatório, link do repositório e link do vídeo.
-
-## Depois da entrega (opcional)
-
-- Na VM: `resultados/incompletas/`, `resultados/descartado/` e `resultados/ensaio_rapido/` podem ser apagados. Não entram no repositório nem nos agregados.
