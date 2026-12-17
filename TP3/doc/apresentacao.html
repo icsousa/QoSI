@@ -130,7 +130,6 @@ Eu faço a introdução e a topologia, o João Afonso explica a cadeia de VNFs, 
 <div class="card accent rise d3"><p class="eyebrow">Intruso</p><p class="big">100 %</p><p class="small">do tráfego não autorizado descartado na primeira VNF</p></div>
 </div>
 <p class="lead" style="font-size:30px">Os cinco aspetos de QoS do enunciado estão cobertos, cada um numa VNF: classificação, controlo de acesso, policiamento, agendamento e monitorização.</p>
-<p class="footer"><span>Orador A · Introdução</span><span>2</span></p>
 <aside>ORADOR A (Ivo) · ~45 s
 Antes de implementar, fixámos na proposta o que a cadeia tinha de garantir quando a ligação de acesso de 10 Mbit/s está congestionada.
 Para o VoIP, um atraso num sentido abaixo de 150 ms, que é o limite da recomendação G.114, jitter abaixo de 30 ms e perdas abaixo de 1 %.
@@ -174,14 +173,13 @@ O enunciado pedia pelo menos três aspetos de QoS; cobrimos os cinco.</aside>
 <p class="lbl" style="left:1410px;top:657px;color:#A86A1E;font-weight:600">estrangulamento</p>
 <p class="lbl" style="left:968px;top:745px">núcleo 100 Mbit/s</p>
 <p class="lbl" style="left:968px;top:808px">10 ms de atraso</p>
-<p class="footer"><span>Orador A · Topologia · a tracejado, a rede de gestão</span><span>3</span></p>
 <aside>ORADOR A (Ivo) · ~1 min
 A topologia imita um ISP. À esquerda, a LAN de clientes com quatro máquinas: VoIP, vídeo, dados e um intruso, que está na mesma LAN que os clientes legítimos.
 O tráfego passa pela firewall, pelo classificador e pelo controlo de tráfego, e só depois pela ligação de acesso de 10 Mbit/s, que é o estrangulamento.
 Dois routers de borda e um núcleo de 100 Mbit/s com 10 ms de atraso levam-no à LAN de servidores.
-Todos os nós são contentores Docker criados pelo topologia.py, em Containernet, numa única VM.
+Todos os nós são contentores Docker criados pelo nosso script de topologia com o Containernet, numa única máquina virtual.
 A monitorização vive numa rede de gestão à parte, a tracejado, por isso as métricas nunca passam pelo caminho de dados.
-A vnf_tc está a destaque porque é aí que se forma a fila quando há congestionamento. O João Afonso explica porquê.</aside>
+A VNF de controlo de tráfego está em destaque porque é aí que se forma a fila quando há congestionamento. O João Afonso explica porquê.</aside>
 </section>
 
 <section id="cadeia" class="alt foot">
@@ -201,13 +199,12 @@ A vnf_tc está a destaque porque é aí que se forma a fila quando há congestio
 <p class="muted">Cada VNF é um salto IP, encadeado por rotas estáticas. Trocar HTB por PRIO é uma variável de ambiente e demora menos de 1 s.</p>
 </div>
 </div>
-<p class="footer"><span>Orador B · Cadeia de VNFs</span><span>4</span></p>
 <aside>ORADOR B (João Afonso) · ~1 min
 A cadeia é firewall, classificador e controlo de tráfego, por esta ordem, e a ordem não é arbitrária.
 A firewall vem primeiro para que o tráfego não autorizado seja descartado antes de gastar CPU nas outras VNFs. O classificador vem antes do controlo de tráfego porque o policiamento e as filas decidem pela marca DSCP.
 Cada VNF é um salto IP, e o encadeamento faz-se com rotas estáticas: cada uma aponta para a seguinte.
-O cadeia.sh faz de orquestrador: up liga as funções pela ordem da cadeia, down desliga-as e estado mostra regras, classes e sondas.
-A configuração muda por variáveis de ambiente, sem reconstruir imagens. Por exemplo, TC_MODO=prio troca o agendador em menos de um segundo.
+O script da cadeia faz de orquestrador: um comando liga as funções pela ordem certa, outro desliga-as, e um terceiro mostra o estado de cada uma.
+A configuração muda por variáveis de ambiente, sem reconstruir imagens. Por exemplo, basta mudar uma variável para trocar o agendador de HTB para PRIO, em menos de um segundo.
 Um detalhe importante: com a cadeia em baixo, as VNFs continuam no caminho e só encaminham. É esse o nosso "sem QoS", por isso a comparação tem sempre o mesmo número de saltos.</aside>
 </section>
 
@@ -226,7 +223,6 @@ Um detalhe importante: com a cadeia em baixo, as VNFs continuam no caminho e só
 <tr><td><b>Vídeo</b></td><td>UDP 5004</td><td>porta</td><td class="mono">AF41 34</td><td>HTB 5 Mbit/s garantidos, prio 1</td></tr>
 <tr><td><b>Best effort</b></td><td>o resto</td><td>por omissão, apaga a marca do cliente</td><td class="mono">BE 0</td><td>HTB 2 Mbit/s, prio 2, fq_codel</td></tr>
 </table>
-<p class="footer"><span>Orador B · Controlo de acesso e classificação</span><span>5</span></p>
 <aside>ORADOR B (João Afonso) · ~1 min 15 s
 A firewall é uma lista branca nftables com estado e política por omissão drop. Cada fluxo legítimo é definido pelo IP de origem, o IP de destino e a porta. O intruso está na mesma LAN que os clientes, por isso filtrar só pela porta não chegava. Tudo o resto é descartado e contado num contador com nome, que a sonda lê. Há também uma cadeia input que protege a própria VNF: o intruso nem chega à sonda.
 O classificador marca o DSCP com três classes DiffServ. VoIP pequeno na gama RTP passa a EF, vídeo a AF41, e o resto a best effort, apagando qualquer marca que o cliente tenha posto.
@@ -248,9 +244,8 @@ Se o marcador Scapy morrer, a NFQUEUE tem bypass e os pacotes passam sem marca, 
 <div class="card"><p class="eyebrow">1:20 · AF41 · prio 1</p><p class="big">5 Mbit/s</p><p class="small">garantidos, teto 9 Mbit/s</p></div>
 <div class="card"><p class="eyebrow">1:30 · BE · prio 2</p><p class="big">2 Mbit/s</p><p class="small">garantidos, teto 9,5 Mbit/s, fq_codel</p></div>
 </div>
-<p class="footer"><span>Orador B · Policiamento e agendamento</span><span>6</span></p>
 <aside>ORADOR B (João Afonso) · ~1 min
-A vnf_tc faz duas coisas.
+A VNF de controlo de tráfego faz duas coisas.
 À entrada, um token bucket de 1 Mbit/s com rajada de 10 kB policia a classe EF. Sem isto, qualquer fluxo marcado EF podia usar a prioridade para esmagar as outras classes.
 À saída, um HTB limita o total a 9,5 Mbit/s, um pouco abaixo dos 10 do acesso. É um truque importante: assim a fila forma-se dentro da VNF, onde o agendador decide quem sai primeiro, e não no buffer do enlace, onde seria uma FIFO.
 O EF tem prioridade 0, o vídeo 5 Mbit/s garantidos e o best effort 2, com fq_codel para isolar os fluxos TCP entre si.
@@ -281,11 +276,10 @@ Em alternativa ao HTB, há um modo PRIO de prioridade estrita. Tudo isto é conf
 </table>
 </div>
 </div>
-<p class="footer"><span>Orador B · Monitorização e testes</span><span>7</span></p>
 <aside>ORADOR B (João Afonso) · ~1 min
 A monitorização é a quarta VNF. Em cada VNF e nos dois routers corre uma sonda, um exporter em Python, que publica na rede de gestão o CPU do contentor, os contadores do nftables e as classes e filas do tc. O Prometheus recolhe-as a cada segundo e o Grafana mostra um dashboard que é provisionado automaticamente.
-Aqui está uma execução com QoS: o vídeo nos 4 Mbit/s, o best effort com o resto, e a fila na vnf_tc. Como também monitorizamos r1 e r2, conseguimos confirmar que a fila se forma na VNF e não depois dela.
-Como pede o enunciado, cada VNF foi testada isoladamente com tráfego controlado. O testar.sh desliga a cadeia, liga só a VNF em teste, gera o tráfego e verifica o resultado. São 27 verificações, e passam todas.
+Aqui está uma execução com QoS: o vídeo nos 4 Mbit/s, o best effort com o resto, e a fila na VNF de controlo de tráfego. Como também monitorizamos os dois routers de borda, conseguimos confirmar que a fila se forma na VNF e não depois dela.
+Como pede o enunciado, cada VNF foi testada isoladamente com tráfego controlado. O script de testes desliga a cadeia, liga só a VNF em teste, gera o tráfego e verifica o resultado. São 27 verificações, e passam todas.
 Agora o João Neiva mostra o que medimos com a cadeia completa.</aside>
 </section>
 
@@ -306,9 +300,8 @@ Agora o João Neiva mostra o que medimos com a cadeia completa.</aside>
 <tr><td class="mono">Falhas</td><td>marcador morto 7 s; ligação cortada 5 s</td><td>como recupera?</td><td class="num">3 × 30 s</td></tr>
 <tr><td class="mono">Custo</td><td>VNFs ligadas uma a uma; nft vs. Scapy</td><td>quanto custa cada VNF?</td><td class="num">3 × 20 s</td></tr>
 </table>
-<p class="footer"><span>Orador C · Experiências</span><span>8</span></p>
 <aside>ORADOR C (João Neiva) · ~1 min
-Para avaliar a cadeia corremos nove experiências, todas a partir do experiencias.sh, que põe a cadeia no estado certo antes de cada uma.
+Para avaliar a cadeia corremos nove experiências, todas a partir do script de experiências, que põe a cadeia no estado certo antes de cada uma.
 As E0 a E5 são as da proposta: linha de base, a mistura completa sem e com QoS, um núcleo degradado com perdas e atraso, o ataque do intruso, e a comparação de agendadores e pesos.
 Acrescentámos quatro que o enunciado pedia e a proposta não cobria: latência em função da carga, o policiamento perante um fluxo EF abusivo, falhas a meio da execução, e o custo de cada VNF.
 O VoIP é gerado com D-ITG, que mede o atraso num sentido; isto é fiável porque todos os contentores partilham o relógio da mesma VM. Vídeo e dados usam iperf3.
@@ -323,7 +316,7 @@ As campanhas principais têm 5 repetições de 60 s, e os gráficos mostram a m�
 <aside>ORADOR C (João Neiva) · ~30 s
 O resultado principal cabe num número. Com a mistura completa e sem QoS, o VoIP partilha uma única fila FIFO com o vídeo e quatro fluxos TCP e o atraso sobe para 97,6 ms.
 Ainda cumpre a meta dos 150 ms, mas só à justa: dois terços do orçamento gastos antes de o tráfego sair da rede de acesso.
-Com a cadeia ativa, a fila passa para a vnf_tc, o VoIP vai à frente e volta aos 10,3 ms, que é praticamente o atraso do núcleo.</aside>
+Com a cadeia ativa, a fila passa para a VNF de controlo de tráfego, o VoIP vai à frente e volta aos 10,3 ms, que é praticamente o atraso do núcleo.</aside>
 </section>
 
 <section id="metas" class="alt foot">
@@ -343,9 +336,8 @@ Com a cadeia ativa, a fila passa para a vnf_tc, o VoIP vai à frente e volta aos
 <tr><td>Intruso que chega, Mbit/s (0)</td><td class="num">–</td><td class="num">–</td><td class="num bad">4,17 falha</td><td class="num good">0</td><td class="num bad">1,26 falha</td></tr>
 </table>
 <div class="take"><p>Sem firewall, o HTB ainda protege VoIP e vídeo: quem paga é o TCP.</p></div>
-<p class="footer"><span>Orador C · Resultados principais · média de 5 × 60 s</span><span>10</span></p>
 <aside>ORADOR C (João Neiva) · ~1 min 15 s
-Esta tabela tem os números das metas. Com a mistura misto, mesmo sem QoS as metas cumprem-se à justa. Com QoS, o jitter desce de 5,5 para 0,12 ms e o vídeo tem os 4 Mbit/s sem perdas.
+Esta tabela tem os números das metas. Com o tráfego misto, mesmo sem QoS as metas cumprem-se à justa. Com QoS, o jitter desce de 5,5 para 0,12 ms e o vídeo tem os 4 Mbit/s sem perdas.
 O ataque é onde a diferença é decisiva. O intruso envia 20 Mbit/s de UDP e faz um varrimento de portas. Sem QoS esmaga a ligação: o VoIP perde 14 % e o vídeo 77 %.
 Com a cadeia, a firewall descarta-o todo e os resultados ficam iguais aos do misto.
 A última coluna é interessante: com o QoS ativo mas sem firewall, o HTB continua a proteger o VoIP e o vídeo, porque o intruso cai na classe best effort. Quem paga é o TCP, que desce de 5,3 para 4,2 Mbit/s, e ainda chegam 1,26 Mbit/s do intruso ao servidor. Só a firewall o corta a zero.
@@ -359,10 +351,9 @@ No núcleo degradado, a E3, o QoS não remove as perdas do próprio núcleo: só
 </div>
 <img class="chart rise" src="../resultados/graficos/carga_latencia.png" alt="Atraso do VoIP e RTT do ping em função da carga UDP best effort de 2 a 13 Mbit/s, sem e com QoS" style="width:1664px;height:442px">
 <div class="take rise d1"><p>Sem QoS, o atraso salta de 10,3 para 111,5 ms quando a carga passa os 10 Mbit/s do acesso. Com QoS fica entre 10,25 e 10,37 ms, sem perdas.</p></div>
-<p class="footer"><span>Orador C · Carga · 3 × 20 s por ponto, IC 95 %</span><span>11</span></p>
 <aside>ORADOR C (João Neiva) · ~45 s
 O enunciado pedia gráficos de latência em função da carga. Aqui variamos a carga UDP best effort de 2 a 13 Mbit/s.
-Sem QoS, o atraso do VoIP fica nos 10 ms até 9 Mbit/s e salta para 111 ms aos 10 Mbit/s, quando a carga passa a capacidade do acesso. O salto é o tempo de esvaziar o buffer cheio do tbf, e fica igual a 11 e 13 Mbit/s porque a fila já está no máximo.
+Sem QoS, o atraso do VoIP fica nos 10 ms até 9 Mbit/s e salta para 111 ms aos 10 Mbit/s, quando a carga passa a capacidade do acesso. O salto é o tempo de esvaziar o buffer cheio do limitador da ligação de acesso, e fica igual a 11 e 13 Mbit/s porque a fila já está no máximo.
 Com QoS, o VoIP fica plano, entre 10,25 e 10,37 ms, em toda a gama e sem perdas: a carga vai para a classe best effort e nunca atrasa o EF.</aside>
 </section>
 
@@ -379,9 +370,8 @@ Com QoS, o VoIP fica plano, entre 10,25 e 10,37 ms, em toda a gama e sem perdas:
 <div class="take rise d3"><p><b>O preço:</b> o VoIP legítimo partilha as fichas com o abusivo e perde 93 %.</p></div>
 </div>
 </div>
-<p class="footer"><span>Orador C · E6 · 3 × 30 s</span><span>12</span></p>
 <aside>ORADOR C (João Neiva) · ~1 min
-Na E6, o h_voip envia, além do VoIP legítimo, 6 Mbit/s marcados EF: um fluxo prioritário mal comportado.
+Na E6, o cliente VoIP envia, além do VoIP legítimo, 6 Mbit/s marcados EF: um fluxo prioritário mal comportado.
 Com prioridade estrita e sem policiamento, o abusivo passa quase todo. O vídeo cai para 1,5 Mbit/s, o TCP para 0,8 e o ping, na banda best effort, chega a 14,5 segundos de RTT.
 Com policiamento, o abusivo fica em 0,85 Mbit/s e o vídeo volta aos 4. No HTB, o teto da classe EF já o limita mesmo sem policiamento.
 Mas há um preço: o policiamento é por classe, por isso o VoIP legítimo partilha o token bucket com o abusivo e perde 93 % dos pacotes. Protege as classes, não os fluxos dentro da mesma classe. Um policiamento por fluxo resolveria isto, à custa de mais estado na VNF.
@@ -404,10 +394,9 @@ Na E5, a comparação de agendadores, o HTB por omissão e o PRIO dão ambos os 
 <div class="take rise d2"><p>A marcação em massa tem de ficar no kernel; o Python só para uma fração pequena do tráfego.</p></div>
 </div>
 </div>
-<p class="footer"><span>Orador C · Falhas e custo · 3 × 30 s e 3 × 20 s</span><span>13</span></p>
 <aside>ORADOR C (João Neiva) · ~1 min
 Testámos duas falhas a meio da execução. Se o marcador Scapy morre, a NFQUEUE tem bypass: os pacotes passam sem marca e ninguém perde nada. Se a ligação entre o classificador e o controlo de tráfego cai 5 segundos, que é o gráfico da esquerda, o VoIP e o vídeo recuperam logo no segundo seguinte, e o TCP em cerca de 4 segundos, por causa do timeout de retransmissão.
-À direita, o custo. Sem carga, a firewall e o classificador em nftables não acrescentam nada mensurável, e a vnf_tc acrescenta meio milissegundo. O classificador em Scapy é outra história: gasta 48 % de CPU a 1000 pacotes por segundo e satura entre 6000 e 7000, com o atraso do VoIP a saltar para 221 ms.
+À direita, o custo. Sem carga, a firewall e o classificador em nftables não acrescentam nada mensurável, e a VNF de controlo de tráfego acrescenta meio milissegundo. O classificador em Scapy é outra história: gasta 48 % de CPU a 1000 pacotes por segundo e satura entre 6000 e 7000, com o atraso do VoIP a saltar para 221 ms.
 A conclusão prática: a marcação em massa tem de ficar no kernel.
 Passo agora ao Ivo para a discussão.</aside>
 </section>
@@ -423,7 +412,6 @@ Passo agora ao Ivo para a discussão.</aside>
 <div class="card rise d2"><h3>Medir o custo é difícil</h3><p class="small">Encaminhamento, firewall e filas correm em softirq e não contam no CPU do contentor. Foi preciso medir o softirq da VM.</p></div>
 <div class="card rise d3"><h3>Escalabilidade</h3><p class="small">Tudo numa VM e em série. Para mais débito, replicar as VNFs e distribuir os fluxos, mantendo cada fluxo na mesma réplica.</p></div>
 </div>
-<p class="footer"><span>Orador A · Discussão</span><span>14</span></p>
 <aside>ORADOR A (Ivo) · ~1 min 15 s
 O enunciado pede para discutir as VNFs face às abordagens não virtualizadas.
 A maior vantagem que vimos foi a flexibilidade. Trocar o agendador, mudar os pesos, desligar o policiamento ou passar o classificador do kernel para Python foi sempre uma variável de ambiente, aplicada em menos de um segundo. Foi isso que nos deixou correr nove configurações de forma automática. Num router dedicado, cada mudança é configuração de um equipamento, e uma função nova, como a inspeção por perfil de voz, depende do fabricante.
@@ -444,13 +432,13 @@ Quanto à escalabilidade, tudo corre numa VM e em série. Para débitos maiores 
 </div>
 <p class="lead" style="font-size:30px">Trabalho futuro: classificação por aprendizagem automática, policiamento por fluxo e encadeamento por OpenFlow para replicar VNFs.</p>
 <div class="row" style="gap:64px;margin-top:auto;align-items:flex-end;justify-content:space-between">
-<p class="mono" style="font-size:24px;color:#BCCAD6">github.com/icsousa/QoSI · pasta TP3<br>youtube.com/watch?v=kpttfZ9ppBs</p>
+<p class="mono" style="font-size:24px;color:#BCCAD6">github.com/icsousa/QoSI<br>youtube.com/watch?v=kpttfZ9ppBs</p>
 <h2 style="color:#F5F3EE">Obrigado. Perguntas?</h2>
 </div>
 <aside>ORADOR A (Ivo) · ~45 s
 Em resumo: implementámos uma cadeia de VNFs que cobre os cinco aspetos de QoS do enunciado, com orquestração por scripts, testes isolados de cada função e uma bateria de experiências reprodutível.
 Com congestionamento, a cadeia cumpre todas as metas: o VoIP fica nos 10,3 ms contra 97,6 sem QoS, o vídeo mantém os 4 Mbit/s sem perdas e o tráfego do intruso é todo descartado na primeira VNF.
-Como trabalho futuro ficam a classificação por aprendizagem automática, que o marcador.py já prepara porque calcula o tamanho e o intervalo entre pacotes de cada fluxo, o policiamento por fluxo e o encadeamento por OpenFlow.
+Como trabalho futuro ficam a classificação por aprendizagem automática, que o nosso classificador em Python já prepara, porque calcula o tamanho e o intervalo entre pacotes de cada fluxo, o policiamento por fluxo e o encadeamento por OpenFlow.
 O código, os dados e o relatório estão no repositório, e o vídeo de demonstração está no link. Obrigado, ficamos para perguntas.</aside>
 </section>
 
