@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QoS com VNFs: apresentação do TP3 (Grupo 6)</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400..700&family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+html, body { margin: 0; height: 100%; background: #0B141C; overflow: hidden; }
+#deck { position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px; transform-origin: center; }
+#deck > section { position: absolute; inset: 0; box-sizing: border-box; width: 1920px; height: 1080px; overflow: hidden; }
+#deck > section:not(.on) { display: none; }
+p, li, ul, ol { margin: 0; }
+aside { display: none; }
+body.notes aside { display: block; position: absolute; left: 0; right: 0; bottom: 0; max-height: 45%; overflow: auto; background: rgba(11,20,28,.94); color: #F5F3EE; font: 26px/1.45 Inter, Arial, sans-serif; padding: 24px 40px; white-space: pre-line; z-index: 9; }
+</style>
+<style>
+:root {
+  --dark: #13212E;
+  --light: #F5F3EE;
+  --light2: #E6ECF1;
+  --accent: #E39B3B;
+  --blue: #2B6A9E;
+  --body: #46535F;
+  --body-dk: #BCCAD6;
+  --line: #C9D3DC;
+}
+section {
+  padding: 128px;
+  background: var(--light);
+  color: var(--dark);
+  font-family: 'Inter', Arial, sans-serif;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+section.alt { background: var(--light2); }
+section.dark { background: var(--dark); color: var(--light); }
+section.foot { padding: 128px 128px 160px; }
+h1, h2, h3 { font-family: 'Space Grotesk', Georgia, sans-serif; margin: 0; }
+h1 { font-size: 96px; line-height: 1.05; font-weight: 700; letter-spacing: -1px; }
+h2 { font-size: 60px; line-height: 1.1; font-weight: 700; }
+h3 { font-size: 36px; line-height: 1.2; font-weight: 600; }
+p, li, td, th { font-size: 28px; line-height: 1.45; margin: 0; }
+.eyebrow { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 24px; color: var(--blue); letter-spacing: 2px; text-transform: uppercase; }
+section.dark .eyebrow { color: var(--accent); }
+.lead { font-size: 36px; line-height: 1.4; color: var(--body); max-width: 1500px; }
+section.dark .lead { color: var(--body-dk); }
+.muted { color: var(--body); }
+.mono { font-family: 'JetBrains Mono', 'Courier New', monospace; }
+.head { display: flex; flex-direction: column; gap: 16px; }
+
+/* cards */
+.row { display: flex; gap: 32px; }
+.card { flex: 1; background: #FBFAF7; border: 2px solid var(--line); border-radius: 16px; padding: 36px; display: flex; flex-direction: column; gap: 14px; }
+section.alt .card { background: #F7F9FB; }
+.card .big { font-family: 'Space Grotesk', Georgia, sans-serif; font-size: 60px; font-weight: 700; line-height: 1.05; color: var(--dark); }
+.card .small { font-size: 24px; color: var(--body); line-height: 1.4; }
+.card.accent { border-color: var(--accent); border-width: 3px; }
+
+/* footer */
+.footer { position: absolute; left: 128px; bottom: 64px; width: 1664px; display: flex; justify-content: space-between; font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 24px; color: var(--body); margin: 0; }
+section.dark .footer { color: var(--body-dk); }
+
+/* tables */
+table { border-collapse: collapse; width: 100%; }
+th { font-family: 'Space Grotesk', Georgia, sans-serif; font-weight: 600; text-align: left; border-bottom: 3px solid var(--dark); padding: 14px 18px; font-size: 26px; }
+td { border-bottom: 1px solid var(--line); padding: 14px 18px; font-size: 26px; vertical-align: top; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.good { color: #1F6B45; font-weight: 600; }
+.bad { color: #A83A26; font-weight: 600; }
+
+/* chart slides */
+.chart { box-sizing: border-box; background: #FFFFFF; border: 2px solid var(--line); border-radius: 12px; padding: 16px; object-fit: contain; }
+.take { border-left: 6px solid var(--accent); padding-left: 28px; }
+.take p { font-size: 30px; }
+
+/* code */
+.code { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 24px; background: var(--dark); color: var(--light); border-radius: 12px; padding: 28px 32px; line-height: 1.6; }
+
+/* topology */
+.node { position: absolute; background: #FBFAF7; border: 2px solid #8C9AA8; border-radius: 14px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; gap: 4px; padding: 12px; box-sizing: border-box; }
+.node h3 { font-size: 30px; }
+.node p { font-size: 24px; line-height: 1.3; color: var(--body); }
+.node.vnf { background: #EAF1F7; border-color: var(--blue); }
+.node.hot { background: #FCEFDC; border-color: var(--accent); border-width: 3px; }
+.lbl { position: absolute; margin: 0; font-size: 24px; color: var(--body); white-space: nowrap; }
+
+/* motion */
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } }
+.rise { animation: rise 0.5s ease-out both; }
+.d1 { animation-delay: 0.15s; } .d2 { animation-delay: 0.3s; } .d3 { animation-delay: 0.45s; } .d4 { animation-delay: 0.6s; }
+
+/* compact tables and statement slide */
+table.tight th, table.tight td { padding: 9px 16px; font-size: 24px; }
+section.accentbg { background: var(--accent); color: var(--dark); }
+section.accentbg .eyebrow { color: var(--dark); }
+.huge { font-family: 'Space Grotesk', Georgia, sans-serif; font-size: 168px; font-weight: 700; line-height: 1; letter-spacing: -3px; margin: 0; }
+
+</style>
+</head>
+<body>
+<div id="deck">
+<section id="cover" class="dark" style="justify-content:space-between">
+<p class="eyebrow">Qualidade de Serviço na Internet · TP3 · Grupo 6</p>
+<div class="head" style="gap:32px">
+<h1 class="rise" style="max-width:1500px">QoS com funções de rede virtualizadas</h1>
+<p class="lead rise d1">Uma cadeia de VNFs em contentores Docker que protege VoIP e vídeo numa ligação de acesso congestionada</p>
+</div>
+<div class="row rise d2" style="gap:64px">
+<p style="font-size:28px">Ivo Costa Sousa<br><span class="mono" style="color:#BCCAD6;font-size:24px">pg63976</span></p>
+<p style="font-size:28px">João Afonso Almeida Sousa<br><span class="mono" style="color:#BCCAD6;font-size:24px">pg62405</span></p>
+<p style="font-size:28px">João Carlos Teixeira Neiva<br><span class="mono" style="color:#BCCAD6;font-size:24px">pg63978</span></p>
+</div>
+<aside>ORADOR A (Ivo) · ~30 s
+Bom dia. Somos o grupo 6 e vamos apresentar o TP3: implementação de mecanismos de QoS com funções de rede virtualizadas.
+A ideia é simples: em vez de pôr o QoS dentro de um router dedicado, cada mecanismo é um programa num contentor Docker, e o tráfego atravessa-os em cadeia.
+Eu faço a introdução e a topologia, o João Afonso explica a cadeia de VNFs, e o João Neiva mostra os resultados. No fim volto para a discussão e a conclusão.</aside>
+</section>
+
+<section id="objetivos" class="foot">
+<div class="head">
+<p class="eyebrow">O objetivo</p>
+<h2>Metas fixadas na proposta, com o acesso de 10 Mbit/s congestionado</h2>
+</div>
+<div class="row" style="flex:1">
+<div class="card rise"><p class="eyebrow">VoIP · EF</p><p class="big">&lt; 150 ms</p><p class="small">atraso num sentido (ITU-T G.114), jitter &lt; 30 ms, perdas &lt; 1 %</p></div>
+<div class="card rise d1"><p class="eyebrow">Vídeo · AF41</p><p class="big">≥ 4 Mbit/s</p><p class="small">débito garantido, perdas &lt; 1 %</p></div>
+<div class="card rise d2"><p class="eyebrow">Best effort</p><p class="big">o resto</p><p class="small">usa a capacidade que sobra sem esgotar as outras classes</p></div>
+<div class="card accent rise d3"><p class="eyebrow">Intruso</p><p class="big">100 %</p><p class="small">do tráfego não autorizado descartado na primeira VNF</p></div>
+</div>
+<p class="lead" style="font-size:30px">Os cinco aspetos de QoS do enunciado estão cobertos, cada um numa VNF: classificação, controlo de acesso, policiamento, agendamento e monitorização.</p>
+<p class="footer"><span>Orador A · Introdução</span><span>2</span></p>
+<aside>ORADOR A (Ivo) · ~45 s
+Antes de implementar, fixámos na proposta o que a cadeia tinha de garantir quando a ligação de acesso de 10 Mbit/s está congestionada.
+Para o VoIP, um atraso num sentido abaixo de 150 ms, que é o limite da recomendação G.114, jitter abaixo de 30 ms e perdas abaixo de 1 %.
+Para o vídeo, pelo menos 4 Mbit/s sem perdas.
+O best effort fica com o que sobra, e o tráfego não autorizado tem de ser todo descartado logo na primeira VNF.
+O enunciado pedia pelo menos três aspetos de QoS; cobrimos os cinco.</aside>
+</section>
+
+<section id="topologia" class="foot">
+<svg aria-label="Topologia: LAN de clientes, vnf_fw, vnf_cls, vnf_tc, ligação de acesso a r1, núcleo até r2 e LAN de servidores; a tracejado, a rede de gestão até à vnf_mon" style="position:absolute;left:0;top:0;width:1920px;height:1080px" width="1920" height="1080" viewBox="0 0 1920 1080">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#13212E"/></marker></defs>
+<g stroke="#13212E" stroke-width="3" fill="none" marker-end="url(#ah)">
+<line x1="428" y1="515" x2="518" y2="515"/>
+<line x1="820" y1="515" x2="878" y2="515"/>
+<line x1="1180" y1="515" x2="1238" y2="515"/>
+<line x1="1390" y1="600" x2="1390" y2="718"/>
+<line x1="1240" y1="795" x2="942" y2="795"/>
+<line x1="680" y1="795" x2="550" y2="795"/>
+</g>
+<g stroke="#8C9AA8" stroke-width="2" stroke-dasharray="8 8" fill="none">
+<line x1="670" y1="380" x2="670" y2="430"/>
+<line x1="1030" y1="380" x2="1030" y2="430"/>
+<line x1="1390" y1="380" x2="1390" y2="430"/>
+<polyline points="1540,795 1700,795 1700,335 1540,335"/>
+<polyline points="810,870 810,930 1700,930 1700,795"/>
+</g>
+</svg>
+<div class="head">
+<p class="eyebrow">A topologia</p>
+<h2>Um ISP em Containernet: todos os nós são contentores</h2>
+</div>
+<div class="node vnf" style="left:520px;top:290px;width:1020px;height:90px;flex-direction:row;gap:16px"><h3 style="font-size:28px">vnf_mon</h3><p>Prometheus + Grafana · rede de gestão 10.0.100.0/24</p></div>
+<div class="node" style="left:128px;top:430px;width:300px;height:170px"><h3>LAN de clientes</h3><p>h_voip · h_video<br>h_bulk · h_intruso</p></div>
+<div class="node vnf" style="left:520px;top:430px;width:300px;height:170px"><h3>vnf_fw</h3><p>controlo de acesso<br>nftables</p></div>
+<div class="node vnf" style="left:880px;top:430px;width:300px;height:170px"><h3>vnf_cls</h3><p>classificação DSCP<br>nftables ou Scapy</p></div>
+<div class="node hot" style="left:1240px;top:430px;width:300px;height:170px"><h3>vnf_tc</h3><p>policiamento + HTB<br>9,5 Mbit/s</p></div>
+<div class="node" style="left:1240px;top:720px;width:300px;height:150px"><h3>r1</h3><p>borda A</p></div>
+<div class="node" style="left:680px;top:720px;width:260px;height:150px"><h3>r2</h3><p>borda B</p></div>
+<div class="node" style="left:128px;top:700px;width:420px;height:190px"><h3>LAN de servidores</h3><p>srv_voip · srv_video<br>srv_bulk</p></div>
+<p class="lbl" style="left:1410px;top:625px">acesso 10 Mbit/s</p>
+<p class="lbl" style="left:1410px;top:657px;color:#A86A1E;font-weight:600">estrangulamento</p>
+<p class="lbl" style="left:968px;top:745px">núcleo 100 Mbit/s</p>
+<p class="lbl" style="left:968px;top:808px">10 ms de atraso</p>
+<p class="footer"><span>Orador A · Topologia · a tracejado, a rede de gestão</span><span>3</span></p>
+<aside>ORADOR A (Ivo) · ~1 min
+A topologia imita um ISP. À esquerda, a LAN de clientes com quatro máquinas: VoIP, vídeo, dados e um intruso, que está na mesma LAN que os clientes legítimos.
+O tráfego passa pela firewall, pelo classificador e pelo controlo de tráfego, e só depois pela ligação de acesso de 10 Mbit/s, que é o estrangulamento.
+Dois routers de borda e um núcleo de 100 Mbit/s com 10 ms de atraso levam-no à LAN de servidores.
+Todos os nós são contentores Docker criados pelo topologia.py, em Containernet, numa única VM.
+A monitorização vive numa rede de gestão à parte, a tracejado, por isso as métricas nunca passam pelo caminho de dados.
+A vnf_tc está a destaque porque é aí que se forma a fila quando há congestionamento. O João Afonso explica porquê.</aside>
+</section>
+
+<section id="cadeia" class="alt foot">
+<div class="head">
+<p class="eyebrow">A cadeia de serviço</p>
+<h2>A ordem fw → cls → tc tem uma razão</h2>
+</div>
+<div class="row" style="flex:1;gap:56px">
+<div style="flex:1;display:flex;flex-direction:column;gap:28px">
+<div class="card rise" style="padding:28px 32px"><h3>1 · vnf_fw primeiro</h3><p class="small">O tráfego não autorizado é descartado antes de gastar recursos nas VNFs seguintes.</p></div>
+<div class="card rise d1" style="padding:28px 32px"><h3>2 · vnf_cls depois</h3><p class="small">O policiamento e as filas da vnf_tc decidem pela marca DSCP, por isso a marca tem de vir antes.</p></div>
+<div class="card rise d2" style="padding:28px 32px"><h3>3 · vnf_tc no fim</h3><p class="small">Fica junto ao acesso, onde a fila se forma.</p></div>
+</div>
+<div style="flex:1.1;display:flex;flex-direction:column;gap:24px">
+<p class="muted">O orquestrador é o <span class="mono">vnfs/cadeia.sh</span>:</p>
+<p class="code">sudo ./vnfs/cadeia.sh up<br>sudo ./vnfs/cadeia.sh estado<br>sudo ./vnfs/cadeia.sh down<br><br>sudo TC_MODO=prio ./vnfs/cadeia.sh up tc</p>
+<p class="muted">Cada VNF é um salto IP, encadeado por rotas estáticas. Trocar HTB por PRIO é uma variável de ambiente e demora menos de 1 s.</p>
+</div>
+</div>
+<p class="footer"><span>Orador B · Cadeia de VNFs</span><span>4</span></p>
+<aside>ORADOR B (João Afonso) · ~1 min
+A cadeia é firewall, classificador e controlo de tráfego, por esta ordem, e a ordem não é arbitrária.
+A firewall vem primeiro para que o tráfego não autorizado seja descartado antes de gastar CPU nas outras VNFs. O classificador vem antes do controlo de tráfego porque o policiamento e as filas decidem pela marca DSCP.
+Cada VNF é um salto IP, e o encadeamento faz-se com rotas estáticas: cada uma aponta para a seguinte.
+O cadeia.sh faz de orquestrador: up liga as funções pela ordem da cadeia, down desliga-as e estado mostra regras, classes e sondas.
+A configuração muda por variáveis de ambiente, sem reconstruir imagens. Por exemplo, TC_MODO=prio troca o agendador em menos de um segundo.
+Um detalhe importante: com a cadeia em baixo, as VNFs continuam no caminho e só encaminham. É esse o nosso "sem QoS", por isso a comparação tem sempre o mesmo número de saltos.</aside>
+</section>
+
+<section id="diffserv" class="alt foot">
+<div class="head">
+<p class="eyebrow">vnf_fw e vnf_cls</p>
+<h2>Quem entra, e com que marca</h2>
+</div>
+<div class="card rise" style="flex:none;padding:28px 36px;flex-direction:row;gap:36px;align-items:center">
+<h3 style="white-space:nowrap">vnf_fw</h3>
+<p style="font-size:28px">Lista branca nftables com estado e política <span class="mono">drop</span>: cada fluxo é IP de origem + IP de destino + porta, porque o intruso está na mesma LAN.</p>
+</div>
+<table class="rise d1">
+<tr><th>Classe</th><th>Tráfego</th><th>Critério na vnf_cls</th><th>DSCP</th><th>Tratamento na vnf_tc</th></tr>
+<tr><td><b>VoIP</b></td><td>UDP 10000–10099</td><td>porta e &lt; 300 B, ou RTP / perfil de voz (Scapy)</td><td class="mono">EF 46</td><td>policiado a 1 Mbit/s; HTB prio 0</td></tr>
+<tr><td><b>Vídeo</b></td><td>UDP 5004</td><td>porta</td><td class="mono">AF41 34</td><td>HTB 5 Mbit/s garantidos, prio 1</td></tr>
+<tr><td><b>Best effort</b></td><td>o resto</td><td>por omissão, apaga a marca do cliente</td><td class="mono">BE 0</td><td>HTB 2 Mbit/s, prio 2, fq_codel</td></tr>
+</table>
+<p class="footer"><span>Orador B · Controlo de acesso e classificação</span><span>5</span></p>
+<aside>ORADOR B (João Afonso) · ~1 min 15 s
+A firewall é uma lista branca nftables com estado e política por omissão drop. Cada fluxo legítimo é definido pelo IP de origem, o IP de destino e a porta. O intruso está na mesma LAN que os clientes, por isso filtrar só pela porta não chegava. Tudo o resto é descartado e contado num contador com nome, que a sonda lê. Há também uma cadeia input que protege a própria VNF: o intruso nem chega à sonda.
+O classificador marca o DSCP com três classes DiffServ. VoIP pequeno na gama RTP passa a EF, vídeo a AF41, e o resto a best effort, apagando qualquer marca que o cliente tenha posto.
+Tem dois modos. Em nftables, no kernel, por porta e tamanho. Em Python com Scapy, que inspeciona os pacotes e reconhece a voz pelo cabeçalho RTP ou pelo perfil do fluxo: pacotes pequenos com intervalo entre 10 e 60 ms. Isto foi preciso porque o D-ITG não escreve um cabeçalho RTP real.
+Se o marcador Scapy morrer, a NFQUEUE tem bypass e os pacotes passam sem marca, em vez de se perderem.</aside>
+</section>
+
+<section id="vnftc" class="foot">
+<div class="head">
+<p class="eyebrow">vnf_tc</p>
+<h2>Policiar à entrada, agendar à saída</h2>
+</div>
+<div class="row rise" style="align-items:stretch">
+<div class="card" style="flex:none;width:520px;border-color:#2B6A9E"><p class="eyebrow">Entrada</p><h3>Token bucket</h3><p class="small">1 Mbit/s, rajada de 10 kB, só na classe EF. O excesso é descartado, para a prioridade do VoIP não esmagar as outras classes.</p></div>
+<div class="card accent"><p class="eyebrow">Saída</p><h3>HTB a 9,5 Mbit/s</h3><p class="small">Ligeiramente abaixo dos 10 Mbit/s do acesso: a fila forma-se dentro da VNF, onde o agendador decide, e não no buffer da ligação.</p></div>
+</div>
+<div class="row rise d1">
+<div class="card"><p class="eyebrow">1:10 · EF · prio 0</p><p class="big">1 Mbit/s</p><p class="small">teto 1,5 Mbit/s</p></div>
+<div class="card"><p class="eyebrow">1:20 · AF41 · prio 1</p><p class="big">5 Mbit/s</p><p class="small">garantidos, teto 9 Mbit/s</p></div>
+<div class="card"><p class="eyebrow">1:30 · BE · prio 2</p><p class="big">2 Mbit/s</p><p class="small">garantidos, teto 9,5 Mbit/s, fq_codel</p></div>
+</div>
+<p class="footer"><span>Orador B · Policiamento e agendamento</span><span>6</span></p>
+<aside>ORADOR B (João Afonso) · ~1 min
+A vnf_tc faz duas coisas.
+À entrada, um token bucket de 1 Mbit/s com rajada de 10 kB policia a classe EF. Sem isto, qualquer fluxo marcado EF podia usar a prioridade para esmagar as outras classes.
+À saída, um HTB limita o total a 9,5 Mbit/s, um pouco abaixo dos 10 do acesso. É um truque importante: assim a fila forma-se dentro da VNF, onde o agendador decide quem sai primeiro, e não no buffer do enlace, onde seria uma FIFO.
+O EF tem prioridade 0, o vídeo 5 Mbit/s garantidos e o best effort 2, com fq_codel para isolar os fluxos TCP entre si.
+O teto do EF é 1,5 e não 1 porque o HTB conta o cabeçalho Ethernet e o police não; com o mesmo valor, o VoIP era limitado duas vezes.
+Em alternativa ao HTB, há um modo PRIO de prioridade estrita. Tudo isto é configurável por variáveis de ambiente, o que nos permitiu testar nove configurações de forma automática.</aside>
+</section>
+
+<section id="monitorizacao" class="alt foot">
+<div class="head">
+<p class="eyebrow">vnf_mon e testes isolados</p>
+<h2>Ver a cadeia ao vivo, e testar cada VNF sozinha</h2>
+</div>
+<div class="row" style="gap:48px;flex:1">
+<div style="display:flex;flex-direction:column;gap:20px;width:1040px">
+<img class="chart rise" src="../resultados/capturas/grafana_misto_topo.png" alt="Dashboard do Grafana durante a mistura misto com QoS: débito por classe à saída da vnf_tc, descartes do fq_codel, fila na vnf_tc e policiamento EF" style="width:1040px;height:398px">
+<p class="muted" style="font-size:26px">Prometheus recolhe a cada segundo um exporter em Python em cada VNF, r1 e r2: CPU do contentor, contadores nftables, classes e filas do tc.</p>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:16px">
+<p class="big rise d1" style="font-family:'Space Grotesk',Georgia,sans-serif;font-size:96px;font-weight:700;line-height:1">27/27</p>
+<p class="muted">verificações passam (<span class="mono">vnfs/testar.sh</span>)</p>
+<table class="rise d2">
+<tr><th>VNF</th><th class="num">N.º</th></tr>
+<tr><td>vnf_fw</td><td class="num">11</td></tr>
+<tr><td>vnf_cls (nft)</td><td class="num">4</td></tr>
+<tr><td>vnf_cls (Scapy)</td><td class="num">5</td></tr>
+<tr><td>vnf_tc</td><td class="num">3</td></tr>
+<tr><td>vnf_mon</td><td class="num">4</td></tr>
+</table>
+</div>
+</div>
+<p class="footer"><span>Orador B · Monitorização e testes</span><span>7</span></p>
+<aside>ORADOR B (João Afonso) · ~1 min
+A monitorização é a quarta VNF. Em cada VNF e nos dois routers corre uma sonda, um exporter em Python, que publica na rede de gestão o CPU do contentor, os contadores do nftables e as classes e filas do tc. O Prometheus recolhe-as a cada segundo e o Grafana mostra um dashboard que é provisionado automaticamente.
+Aqui está uma execução com QoS: o vídeo nos 4 Mbit/s, o best effort com o resto, e a fila na vnf_tc. Como também monitorizamos r1 e r2, conseguimos confirmar que a fila se forma na VNF e não depois dela.
+Como pede o enunciado, cada VNF foi testada isoladamente com tráfego controlado. O testar.sh desliga a cadeia, liga só a VNF em teste, gera o tráfego e verifica o resultado. São 27 verificações, e passam todas.
+Agora o João Neiva mostra o que medimos com a cadeia completa.</aside>
+</section>
+
+<section id="experiencias" class="foot">
+<div class="head">
+<p class="eyebrow">Metodologia</p>
+<h2>Nove experiências, todas automáticas</h2>
+</div>
+<table class="tight rise">
+<tr><th>Id</th><th>O que se junta ao tráfego</th><th>Pergunta</th><th class="num">Execuções</th></tr>
+<tr><td class="mono">E0</td><td>só VoIP e ping</td><td>linha de base</td><td class="num">5 × 60 s</td></tr>
+<tr><td class="mono">E1/E2</td><td>VoIP, vídeo, 4 fluxos TCP e ping</td><td>as metas cumprem-se?</td><td class="num">5 × 60 s</td></tr>
+<tr><td class="mono">E3</td><td>núcleo com 1 % de perdas e 50 ± 10 ms</td><td>aguenta condições de Internet?</td><td class="num">5 × 60 s</td></tr>
+<tr><td class="mono">E4</td><td>intruso: 20 Mbit/s UDP e varrimento</td><td>o controlo de acesso protege?</td><td class="num">5 × 60 s</td></tr>
+<tr><td class="mono">E5</td><td>HTB com 3 pares de taxas, e PRIO</td><td>que agendador e que pesos?</td><td class="num">3 × 60 s</td></tr>
+<tr><td class="mono">Carga</td><td>UDP best effort de 2 a 13 Mbit/s</td><td>latência em função da carga</td><td class="num">3 × 20 s</td></tr>
+<tr><td class="mono">E6</td><td>fluxo abusivo de 6 Mbit/s marcado EF</td><td>o policiamento protege?</td><td class="num">3 × 30 s</td></tr>
+<tr><td class="mono">Falhas</td><td>marcador morto 7 s; ligação cortada 5 s</td><td>como recupera?</td><td class="num">3 × 30 s</td></tr>
+<tr><td class="mono">Custo</td><td>VNFs ligadas uma a uma; nft vs. Scapy</td><td>quanto custa cada VNF?</td><td class="num">3 × 20 s</td></tr>
+</table>
+<p class="footer"><span>Orador C · Experiências</span><span>8</span></p>
+<aside>ORADOR C (João Neiva) · ~1 min
+Para avaliar a cadeia corremos nove experiências, todas a partir do experiencias.sh, que põe a cadeia no estado certo antes de cada uma.
+As E0 a E5 são as da proposta: linha de base, a mistura completa sem e com QoS, um núcleo degradado com perdas e atraso, o ataque do intruso, e a comparação de agendadores e pesos.
+Acrescentámos quatro que o enunciado pedia e a proposta não cobria: latência em função da carga, o policiamento perante um fluxo EF abusivo, falhas a meio da execução, e o custo de cada VNF.
+O VoIP é gerado com D-ITG, que mede o atraso num sentido; isto é fiável porque todos os contentores partilham o relógio da mesma VM. Vídeo e dados usam iperf3.
+As campanhas principais têm 5 repetições de 60 s, e os gráficos mostram a média com intervalo de confiança a 95 %.</aside>
+</section>
+
+<section id="destaque" class="accentbg" style="justify-content:center;gap:48px">
+<p class="eyebrow">Atraso do VoIP com a mistura completa</p>
+<p class="huge rise">97,6 ms → 10,3 ms</p>
+<p class="rise d1" style="font-size:40px;line-height:1.35;max-width:1500px">Sem QoS, a fila do acesso gasta dois terços do orçamento de 150 ms. Com a cadeia, o VoIP volta ao atraso do núcleo.</p>
+<p class="mono" style="font-size:24px">5 execuções de 60 s · IC 95 %: ± 1,2 ms e ± 0,03 ms</p>
+<aside>ORADOR C (João Neiva) · ~30 s
+O resultado principal cabe num número. Com a mistura completa e sem QoS, o VoIP partilha uma única fila FIFO com o vídeo e quatro fluxos TCP e o atraso sobe para 97,6 ms.
+Ainda cumpre a meta dos 150 ms, mas só à justa: dois terços do orçamento gastos antes de o tráfego sair da rede de acesso.
+Com a cadeia ativa, a fila passa para a vnf_tc, o VoIP vai à frente e volta aos 10,3 ms, que é praticamente o atraso do núcleo.</aside>
+</section>
+
+<section id="metas" class="alt foot">
+<div class="head">
+<p class="eyebrow">E1, E2 e E4</p>
+<h2>Com QoS, todas as metas se cumprem</h2>
+</div>
+<table class="tight rise">
+<tr><th>Métrica (meta)</th><th class="num">misto sem QoS</th><th class="num">misto com QoS</th><th class="num">ataque sem QoS</th><th class="num">ataque com QoS</th><th class="num">ataque sem fw</th></tr>
+<tr><td>VoIP atraso, ms (&lt; 150)</td><td class="num">97,6</td><td class="num">10,26</td><td class="num">112,0</td><td class="num">10,21</td><td class="num">10,20</td></tr>
+<tr><td>VoIP jitter, ms (&lt; 30)</td><td class="num">5,5</td><td class="num">0,12</td><td class="num">0,60</td><td class="num">0,10</td><td class="num">0,09</td></tr>
+<tr><td>VoIP perdas, % (&lt; 1)</td><td class="num">0,13</td><td class="num">0</td><td class="num bad">14,1 falha</td><td class="num">0</td><td class="num">0</td></tr>
+<tr><td>Vídeo débito, Mbit/s (≥ 4)</td><td class="num">3,99</td><td class="num">4,00</td><td class="num bad">0,94 falha</td><td class="num">4,00</td><td class="num">4,00</td></tr>
+<tr><td>Vídeo perdas, % (&lt; 1)</td><td class="num">0,27</td><td class="num">0</td><td class="num bad">76,6 falha</td><td class="num">0</td><td class="num">0</td></tr>
+<tr><td>Dados TCP, Mbit/s</td><td class="num">5,75</td><td class="num">5,29</td><td class="num">0,47</td><td class="num">5,29</td><td class="num">4,19</td></tr>
+<tr><td>RTT do ping, ms</td><td class="num">107,6</td><td class="num">21,9</td><td class="num">122,5</td><td class="num">21,9</td><td class="num">21,8</td></tr>
+<tr><td>Intruso que chega, Mbit/s (0)</td><td class="num">–</td><td class="num">–</td><td class="num bad">4,17 falha</td><td class="num good">0</td><td class="num bad">1,26 falha</td></tr>
+</table>
+<div class="take"><p>Sem firewall, o HTB ainda protege VoIP e vídeo: quem paga é o TCP.</p></div>
+<p class="footer"><span>Orador C · Resultados principais · média de 5 × 60 s</span><span>10</span></p>
+<aside>ORADOR C (João Neiva) · ~1 min 15 s
+Esta tabela tem os números das metas. Com a mistura misto, mesmo sem QoS as metas cumprem-se à justa. Com QoS, o jitter desce de 5,5 para 0,12 ms e o vídeo tem os 4 Mbit/s sem perdas.
+O ataque é onde a diferença é decisiva. O intruso envia 20 Mbit/s de UDP e faz um varrimento de portas. Sem QoS esmaga a ligação: o VoIP perde 14 % e o vídeo 77 %.
+Com a cadeia, a firewall descarta-o todo e os resultados ficam iguais aos do misto.
+A última coluna é interessante: com o QoS ativo mas sem firewall, o HTB continua a proteger o VoIP e o vídeo, porque o intruso cai na classe best effort. Quem paga é o TCP, que desce de 5,3 para 4,2 Mbit/s, e ainda chegam 1,26 Mbit/s do intruso ao servidor. Só a firewall o corta a zero.
+No núcleo degradado, a E3, o QoS não remove as perdas do próprio núcleo: só resolve a parte do problema que acontece no acesso.</aside>
+</section>
+
+<section id="carga" class="foot">
+<div class="head">
+<p class="eyebrow">Latência em função da carga</p>
+<h2>Com QoS, o VoIP fica plano em toda a gama</h2>
+</div>
+<img class="chart rise" src="../resultados/graficos/carga_latencia.png" alt="Atraso do VoIP e RTT do ping em função da carga UDP best effort de 2 a 13 Mbit/s, sem e com QoS" style="width:1664px;height:442px">
+<div class="take rise d1"><p>Sem QoS, o atraso salta de 10,3 para 111,5 ms quando a carga passa os 10 Mbit/s do acesso. Com QoS fica entre 10,25 e 10,37 ms, sem perdas.</p></div>
+<p class="footer"><span>Orador C · Carga · 3 × 20 s por ponto, IC 95 %</span><span>11</span></p>
+<aside>ORADOR C (João Neiva) · ~45 s
+O enunciado pedia gráficos de latência em função da carga. Aqui variamos a carga UDP best effort de 2 a 13 Mbit/s.
+Sem QoS, o atraso do VoIP fica nos 10 ms até 9 Mbit/s e salta para 111 ms aos 10 Mbit/s, quando a carga passa a capacidade do acesso. O salto é o tempo de esvaziar o buffer cheio do tbf, e fica igual a 11 e 13 Mbit/s porque a fila já está no máximo.
+Com QoS, o VoIP fica plano, entre 10,25 e 10,37 ms, em toda a gama e sem perdas: a carga vai para a classe best effort e nunca atrasa o EF.</aside>
+</section>
+
+<section id="policiamento" class="alt foot">
+<div class="head">
+<p class="eyebrow">E6 · policiamento e agendamento</p>
+<h2>O policiamento protege as classes, não os fluxos</h2>
+</div>
+<div class="row" style="gap:48px;align-items:flex-start">
+<img class="chart rise" src="../resultados/graficos/e6_policiamento.png" alt="E6: fluxo abusivo de 6 Mbit/s marcado EF, com HTB e PRIO, com e sem policiamento" style="width:1000px;height:512px">
+<div style="flex:1;display:flex;flex-direction:column;gap:28px">
+<div class="take rise d1"><p><b>PRIO sem policiamento:</b> o abusivo passa todo, o vídeo cai para 1,5 Mbit/s e o ping chega a 14,5 s.</p></div>
+<div class="take rise d2"><p><b>Com policiamento:</b> o abusivo fica em 0,85 Mbit/s e as outras classes recuperam.</p></div>
+<div class="take rise d3"><p><b>O preço:</b> o VoIP legítimo partilha as fichas com o abusivo e perde 93 %.</p></div>
+</div>
+</div>
+<p class="footer"><span>Orador C · E6 · 3 × 30 s</span><span>12</span></p>
+<aside>ORADOR C (João Neiva) · ~1 min
+Na E6, o h_voip envia, além do VoIP legítimo, 6 Mbit/s marcados EF: um fluxo prioritário mal comportado.
+Com prioridade estrita e sem policiamento, o abusivo passa quase todo. O vídeo cai para 1,5 Mbit/s, o TCP para 0,8 e o ping, na banda best effort, chega a 14,5 segundos de RTT.
+Com policiamento, o abusivo fica em 0,85 Mbit/s e o vídeo volta aos 4. No HTB, o teto da classe EF já o limita mesmo sem policiamento.
+Mas há um preço: o policiamento é por classe, por isso o VoIP legítimo partilha o token bucket com o abusivo e perde 93 % dos pacotes. Protege as classes, não os fluxos dentro da mesma classe. Um policiamento por fluxo resolveria isto, à custa de mais estado na VNF.
+Na E5, a comparação de agendadores, o HTB por omissão e o PRIO dão ambos os 4 Mbit/s ao vídeo; o PRIO acrescenta 0,6 ms ao VoIP.</aside>
+</section>
+
+<section id="falhas" class="foot">
+<div class="head">
+<p class="eyebrow">Falhas e custo</p>
+<h2>Recupera depressa e custa pouco</h2>
+</div>
+<div class="row" style="gap:48px;align-items:flex-start">
+<div style="display:flex;flex-direction:column;gap:20px;width:608px">
+<img class="chart rise" src="../resultados/graficos/falha_ligacao.png" alt="Ligação vnf_cls para vnf_tc cortada durante 5 s a meio da mistura misto com QoS, séries de 1 s" style="width:608px;height:480px">
+<p class="muted" style="font-size:24px">Ligação cls → tc cortada 5 s: UDP volta no segundo seguinte, TCP em cerca de 4 s.</p>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:20px">
+<img class="chart rise d1" src="../resultados/graficos/custo_classificador.png" alt="Classificador nft vs. Scapy em função dos pacotes por segundo na gama VoIP" style="width:1008px;height:268px">
+<p class="muted" style="font-size:24px">nftables: VoIP estável até 8000 pacotes/s, CPU &lt; 0,1 %. Scapy: satura entre 6000 e 7000 pacotes/s.</p>
+<div class="take rise d2"><p>A marcação em massa tem de ficar no kernel; o Python só para uma fração pequena do tráfego.</p></div>
+</div>
+</div>
+<p class="footer"><span>Orador C · Falhas e custo · 3 × 30 s e 3 × 20 s</span><span>13</span></p>
+<aside>ORADOR C (João Neiva) · ~1 min
+Testámos duas falhas a meio da execução. Se o marcador Scapy morre, a NFQUEUE tem bypass: os pacotes passam sem marca e ninguém perde nada. Se a ligação entre o classificador e o controlo de tráfego cai 5 segundos, que é o gráfico da esquerda, o VoIP e o vídeo recuperam logo no segundo seguinte, e o TCP em cerca de 4 segundos, por causa do timeout de retransmissão.
+À direita, o custo. Sem carga, a firewall e o classificador em nftables não acrescentam nada mensurável, e a vnf_tc acrescenta meio milissegundo. O classificador em Scapy é outra história: gasta 48 % de CPU a 1000 pacotes por segundo e satura entre 6000 e 7000, com o atraso do VoIP a saltar para 221 ms.
+A conclusão prática: a marcação em massa tem de ficar no kernel.
+Passo agora ao Ivo para a discussão.</aside>
+</section>
+
+<section id="discussao" class="alt foot">
+<div class="head">
+<p class="eyebrow">Discussão</p>
+<h2>VNFs face a equipamento dedicado</h2>
+</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:32px;flex:1">
+<div class="card rise"><h3>Flexibilidade</h3><p class="small">Trocar o agendador, mudar pesos ou passar o classificador para Python é uma variável de ambiente, em menos de 1 s. Acrescentar uma VNF é um contentor e duas rotas.</p></div>
+<div class="card rise d1"><h3>Sobrecarga</h3><p class="small">No kernel, menos de 0,1 ms por VNF em nftables e 0,5 ms com o agendador, face aos 10 ms do núcleo. Fora do kernel, o Scapy custa 1,3 ms e satura.</p></div>
+<div class="card rise d2"><h3>Medir o custo é difícil</h3><p class="small">Encaminhamento, firewall e filas correm em softirq e não contam no CPU do contentor. Foi preciso medir o softirq da VM.</p></div>
+<div class="card rise d3"><h3>Escalabilidade</h3><p class="small">Tudo numa VM e em série. Para mais débito, replicar as VNFs e distribuir os fluxos, mantendo cada fluxo na mesma réplica.</p></div>
+</div>
+<p class="footer"><span>Orador A · Discussão</span><span>14</span></p>
+<aside>ORADOR A (Ivo) · ~1 min 15 s
+O enunciado pede para discutir as VNFs face às abordagens não virtualizadas.
+A maior vantagem que vimos foi a flexibilidade. Trocar o agendador, mudar os pesos, desligar o policiamento ou passar o classificador do kernel para Python foi sempre uma variável de ambiente, aplicada em menos de um segundo. Foi isso que nos deixou correr nove configurações de forma automática. Num router dedicado, cada mudança é configuração de um equipamento, e uma função nova, como a inspeção por perfil de voz, depende do fabricante.
+O preço é a sobrecarga: com nftables e tc no kernel é desprezável, mas quando a função sai do kernel, como o Scapy, o custo aparece e satura.
+Uma lição que não esperávamos: medir o custo de VNFs em contentores é difícil, porque o trabalho de rede corre em softirq no kernel partilhado e não aparece no CPU do contentor.
+Quanto à escalabilidade, tudo corre numa VM e em série. Para débitos maiores seria preciso replicar VNFs e distribuir os fluxos, por exemplo com OpenFlow, mantendo cada fluxo na mesma réplica por causa do estado da firewall.</aside>
+</section>
+
+<section id="conclusao" class="dark">
+<div class="head">
+<p class="eyebrow">Conclusão</p>
+<h2>Os cinco aspetos de QoS, cada um numa VNF, e as metas cumpridas</h2>
+</div>
+<div class="row" style="gap:64px">
+<div class="rise"><p class="huge" style="font-size:96px;color:#E39B3B">10,3 ms</p><p style="color:#BCCAD6">VoIP, contra 97,6 sem QoS</p></div>
+<div class="rise d1"><p class="huge" style="font-size:96px;color:#E39B3B">4 Mbit/s</p><p style="color:#BCCAD6">vídeo, sem perdas</p></div>
+<div class="rise d2"><p class="huge" style="font-size:96px;color:#E39B3B">0</p><p style="color:#BCCAD6">tráfego do intruso que passa</p></div>
+</div>
+<p class="lead" style="font-size:30px">Trabalho futuro: classificação por aprendizagem automática, policiamento por fluxo e encadeamento por OpenFlow para replicar VNFs.</p>
+<div class="row" style="gap:64px;margin-top:auto;align-items:flex-end;justify-content:space-between">
+<p class="mono" style="font-size:24px;color:#BCCAD6">github.com/icsousa/QoSI · pasta TP3<br>youtube.com/watch?v=kpttfZ9ppBs</p>
+<h2 style="color:#F5F3EE">Obrigado. Perguntas?</h2>
+</div>
+<aside>ORADOR A (Ivo) · ~45 s
+Em resumo: implementámos uma cadeia de VNFs que cobre os cinco aspetos de QoS do enunciado, com orquestração por scripts, testes isolados de cada função e uma bateria de experiências reprodutível.
+Com congestionamento, a cadeia cumpre todas as metas: o VoIP fica nos 10,3 ms contra 97,6 sem QoS, o vídeo mantém os 4 Mbit/s sem perdas e o tráfego do intruso é todo descartado na primeira VNF.
+Como trabalho futuro ficam a classificação por aprendizagem automática, que o marcador.py já prepara porque calcula o tamanho e o intervalo entre pacotes de cada fluxo, o policiamento por fluxo e o encadeamento por OpenFlow.
+O código, os dados e o relatório estão no repositório, e o vídeo de demonstração está no link. Obrigado, ficamos para perguntas.</aside>
+</section>
+
+</div>
+<script>
+// setas/espaço/clique: navegar · N: notas do orador · F: ecrã inteiro
+const s = [...document.querySelectorAll('#deck > section')], deck = document.getElementById('deck');
+let i = Math.min(Math.max((parseInt(location.hash.slice(1)) || 1) - 1, 0), s.length - 1);
+function show(n) { s[i].classList.remove('on'); i = Math.min(Math.max(n, 0), s.length - 1); s[i].classList.add('on'); history.replaceState(null, '', '#' + (i + 1)); }
+function fit() { const k = Math.min(innerWidth / 1920, innerHeight / 1080); deck.style.transform = `translate(-50%,-50%) scale(${k})`; }
+addEventListener('resize', fit); fit(); s[i].classList.add('on');
+addEventListener('keydown', e => {
+  if (['ArrowRight', 'ArrowDown', 'PageDown', ' '].includes(e.key)) show(i + 1);
+  else if (['ArrowLeft', 'ArrowUp', 'PageUp'].includes(e.key)) show(i - 1);
+  else if (e.key === 'Home') show(0); else if (e.key === 'End') show(s.length - 1);
+  else if (e.key === 'n' || e.key === 'N') document.body.classList.toggle('notes');
+  else if (e.key === 'f' || e.key === 'F') document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+});
+addEventListener('click', e => show(e.clientX < innerWidth / 3 ? i - 1 : i + 1));
+</script>
+</body>
+</html>

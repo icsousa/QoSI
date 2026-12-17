@@ -8,7 +8,7 @@ Estado a 04/12/2026: experiências todas corridas e validadas, resultados e grá
 - [ ] Publicar no YouTube ("não listado") ou no Vimeo.
 - [ ] Pôr o link no resumo do relatório: `doc/relatorio.tex`, linha com `\pend{link do YouTube/Vimeo}`.
 - [ ] Recompilar: `cd doc && latexmk -pdf relatorio.tex`. Depois disto o PDF não deve ter nada a vermelho.
-- [ ] Na VM, apagar as execuções da demonstração: `sudo rm -rf resultados/*_demo_*`.
+- [ ] Na VM, apagar as execuções da demonstração: `sudo rm -rf resultados/*_demo-*`.
 
 ## 2. `CONTRIBUICOES.md`
 

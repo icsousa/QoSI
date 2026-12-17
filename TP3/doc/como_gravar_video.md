@@ -18,13 +18,13 @@ cd ~/QoSI_limpo/TP3
 
 **c) Ver se a topologia está a correr:**
 ```bash
-tmux ls                # deve aparecer "topo: 1 windows"
-sudo docker ps -q | wc -l    # deve dar 13
+tmux ls                
+sudo docker ps -q | wc -l  
 ```
 Se não aparecer o `topo` (por exemplo, depois de reiniciar a VM), arrancá-la:
 ```bash
 source ~/containernet/venv/bin/activate
-sudo -E env PATH=$PATH mn -c                  # limpa restos de uma execução anterior
+sudo -E env PATH=$PATH mn -c                  
 tmux new -d -s topo "bash -c 'source ~/containernet/venv/bin/activate && cd ~/QoSI_limpo/TP3 && sudo -E env PATH=\$PATH python3 topologia.py'"
 ```
 Esperar até `sudo docker ps -q | wc -l` dar 13 (cerca de 30 s). Para ver a consola da topologia: `tmux attach -t topo` (sair sem a parar: `Ctrl+B` e depois `D`).
