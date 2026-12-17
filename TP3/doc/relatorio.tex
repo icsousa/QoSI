@@ -94,11 +94,11 @@ O trabalho cobre os cinco aspetos do enunciado: classificação, controlo de ace
 % =====================================================================
 \section{Enquadramento}
 
-\textbf{DiffServ.} O modelo de Serviços Diferenciados~\cite{rfc2475} agrega o tráfego em poucas classes, identificadas pelo campo DSCP do cabeçalho IP~\cite{rfc2474}. Na fronteira da rede, um classificador marca cada pacote; nos nós seguintes, o tratamento (\textit{per-hop behaviour}) depende só da marca. Usam-se aqui três classes: \textit{Expedited Forwarding} (EF, DSCP 46)~\cite{rfc3246} para o VoIP, que pede atraso e \textit{jitter} mínimos; \textit{Assured Forwarding} AF41 (DSCP 34)~\cite{rfc2597} para o vídeo, que pede débito garantido; e \textit{best effort} (BE) para o resto.
+\textbf{DiffServ.} O modelo de Serviços Diferenciados~\cite{rfc2475} agrega o tráfego em poucas classes, identificadas pelo campo DSCP do cabeçalho IP~\cite{rfc2474}. Na fronteira da rede, um classificador marca cada pacote; nos nós seguintes, o tratamento (\textit{per-hop behaviour}) depende só da marca. Usam-se aqui três classes: \textit{Expedited Forwarding} (EF, DSCP 46)~\cite{rfc3246} para o VoIP, que pede atraso e \textit{jitter} mínimos; \textit{Assured Forwarding} AF41 (DSCP 34) para o vídeo, que pede débito garantido; e \textit{best effort} (BE) para o resto.
 
-\textbf{Policiamento e agendamento.} O policiamento limita a taxa de uma classe com um \textit{token bucket}: os pacotes que encontram fichas passam, os outros são descartados. É o que impede que uma classe prioritária, mal comportada, esgote as restantes. O agendamento decide qual fila transmite a seguir. O PRIO serve sempre primeiro a banda mais prioritária (prioridade estrita); o HTB~\cite{htb} dá a cada classe uma taxa garantida (\texttt{rate}) e um teto (\texttt{ceil}), e reparte o excedente pelas classes que o pedem, primeiro por prioridade e, entre classes da mesma prioridade, na proporção das taxas. Na classe BE usa-se o fq\_codel~\cite{rfc8290}, que isola os fluxos entre si e controla o atraso de fila.
+\textbf{Policiamento e agendamento.} O policiamento limita a taxa de uma classe com um \textit{token bucket}: os pacotes que encontram fichas passam, os outros são descartados. É o que impede que uma classe prioritária, mal comportada, esgote as restantes. O agendamento decide qual fila transmite a seguir. O PRIO serve sempre primeiro a banda mais prioritária (prioridade estrita); o HTB~\cite{htb} dá a cada classe uma taxa garantida (\texttt{rate}) e um teto (\texttt{ceil}), e reparte o excedente pelas classes que o pedem, primeiro por prioridade e, entre classes da mesma prioridade, na proporção das taxas. Na classe BE usa-se o fq\_codel, que isola os fluxos entre si e controla o atraso de fila.
 
-\textbf{NFV.} A arquitetura de referência ETSI~\cite{etsi002} distingue as VNFs, a infraestrutura que as executa e a orquestração (MANO). Neste trabalho, a infraestrutura é uma VM com Containernet~\cite{medicine}, as VNFs são contentores e a orquestração é feita por \textit{scripts} que ligam, desligam e reconfiguram cada função.
+\textbf{NFV.} A arquitetura de referência ETSI~\cite{etsi002} distingue as VNFs, a infraestrutura que as executa e a orquestração (MANO). Neste trabalho, a infraestrutura é uma VM com Containernet, as VNFs são contentores e a orquestração é feita por \textit{scripts} que ligam, desligam e reconfiguram cada função.
 
 % =====================================================================
 \section{Arquitetura e Implementação}
@@ -253,7 +253,7 @@ vnf\_mon & 4 & Prometheus recolhe as 5 sondas (3 VNFs, r1, r2); CPU das 5 sondas
 
 \subsection{Fluxos de tráfego}
 
-Os fluxos da Tabela~\ref{tab:fluxos} somam mais de 10~Mbit/s e congestionam a ligação de acesso. O VoIP é gerado com D-ITG~\cite{ditg}, que mede o atraso num sentido; isso é fiável aqui porque todos os contentores partilham o relógio da mesma VM. O vídeo e os dados usam iperf3. O intruso usa o iperf versão~2 e o \texttt{nmap}. Em paralelo, um \textit{ping} (classe BE) mede o RTT visto por uma aplicação sem prioridade.
+Os fluxos da Tabela~\ref{tab:fluxos} somam mais de 10~Mbit/s e congestionam a ligação de acesso. O VoIP é gerado com D-ITG, que mede o atraso num sentido; isso é fiável aqui porque todos os contentores partilham o relógio da mesma VM. O vídeo e os dados usam iperf3. O intruso usa o iperf versão~2 e o \texttt{nmap}. Em paralelo, um \textit{ping} (classe BE) mede o RTT visto por uma aplicação sem prioridade.
 
 \begin{table}[H]
 \centering
@@ -433,19 +433,15 @@ Implementou-se uma cadeia de VNFs que cobre os cinco aspetos de QoS do enunciado
 Como trabalho futuro ficam a classificação por aprendizagem automática (o \texttt{marcador.py} já calcula o tamanho e o intervalo entre pacotes de cada fluxo, que seriam as características de uma árvore de decisão), o policiamento por fluxo e o encaminhamento da cadeia por regras OpenFlow, que permitiria replicar VNFs e escalá-las dinamicamente.
 
 
-\begin{thebibliography}{11}
+\begin{thebibliography}{7}
 \small
 \setlength{\itemsep}{0pt}
 \bibitem{rfc2475} S. Blake \textit{et al.}, ``An Architecture for Differentiated Services,'' RFC 2475, IETF, 1998.
 \bibitem{rfc2474} K. Nichols \textit{et al.}, ``Definition of the Differentiated Services Field (DS Field) in the IPv4 and IPv6 Headers,'' RFC 2474, IETF, 1998.
 \bibitem{rfc3246} B. Davie \textit{et al.}, ``An Expedited Forwarding PHB (Per-Hop Behavior),'' RFC 3246, IETF, 2002.
-\bibitem{rfc2597} J. Heinanen \textit{et al.}, ``Assured Forwarding PHB Group,'' RFC 2597, IETF, 1999.
-\bibitem{rfc8290} T. Høiland-Jørgensen \textit{et al.}, ``The Flow Queue CoDel Packet Scheduler and Active Queue Management Algorithm,'' RFC 8290, IETF, 2018.
 \bibitem{htb} M. Devera, ``Hierarchical Token Bucket theory,'' 2002. [Em linha]. Disponível: \url{http://luxik.cdi.cz/~devik/qos/htb/manual/theory.htm}
 \bibitem{etsi002} ETSI, ``Network Functions Virtualisation (NFV); Architectural Framework,'' ETSI GS NFV 002 V1.2.1, 2014.
 \bibitem{g114} ITU-T, ``One-way transmission time,'' Recomendação G.114, 2003.
-\bibitem{medicine} M. Peuster, H. Karl e S. van Rossem, ``MeDICINE: Rapid prototyping of production-ready network services in multi-PoP environments,'' em \textit{Proc. IEEE NFV-SDN}, 2016.
-\bibitem{ditg} A. Botta, A. Dainotti e A. Pescapè, ``A tool for the generation of realistic network workload for emerging networking scenarios,'' \textit{Computer Networks}, vol. 56, n.º 15, 2012.
 \bibitem{prometheus} Prometheus Authors, ``Prometheus: monitoring system and time series database,'' [Em linha]. Disponível: \url{https://prometheus.io}
 \end{thebibliography}
 
